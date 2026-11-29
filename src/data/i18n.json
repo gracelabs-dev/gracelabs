@@ -163,6 +163,13 @@
      "Up to 8 pages, 2 languages"
     ],
     [
+     "Built for AI assistants",
+     "ChatGPT, Gemini and Claude can read your business",
+     "ChatGPT, Gemini and Claude can read your business",
+     "Plus questions and answers they can quote",
+     "Plus a check every quarter of what they say about you"
+    ],
+    [
      "Edit your content yourself (products, prices, news, opening hours)",
      0,
      0,
@@ -170,53 +177,18 @@
      1
     ],
     [
-     "Domain connected, SSL, hosting",
-     1,
-     1,
-     1,
-     1
-    ],
-    [
-     "Email",
-     "info@ forwarding",
-     "info@ forwarding",
-     "1 mailbox",
-     "3 mailboxes"
-    ],
-    [
-     "Google Business profile",
+     "Online booking",
      0,
      0,
      1,
      1
     ],
     [
-     "Photos",
-     "Your photos, edited",
-     "Your photos, edited",
-     "Your photos, edited",
-     "Product and staff photo shoot included"
-    ],
-    [
-     "Booking / ordering link",
+     "Small webshop",
      0,
      0,
      0,
      1
-    ],
-    [
-     "Wallet loyalty card",
-     0,
-     0,
-     0,
-     1
-    ],
-    [
-     "Website statistics in your portal",
-     "Visitor numbers",
-     "Visitor numbers",
-     "Visitor numbers",
-     "Full: inquiries, sources, busy times"
     ],
     [
      "Changes by me",
@@ -242,7 +214,7 @@
      "Everything in small and medium, plus a fresh design or bigger reworks when your business changes."
     ]
    ],
-   "quoted": "New features like a shop or an app are quoted separately.",
+   "quoted": "Bigger shops, apps and other new features are quoted separately.",
    "extrasTitle": "Extras",
    "extrasNote": "All prices are negotiable if your budget is tight.",
    "extras": [
@@ -276,7 +248,62 @@
     ]
    ],
    "choice": "Your choice",
-   "remove": "Remove choice"
+   "remove": "Remove choice",
+   "more": [
+    [
+     "Domain connected, SSL, hosting",
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     "Email",
+     "info@ forwarding",
+     "info@ forwarding",
+     "1 mailbox",
+     "3 mailboxes"
+    ],
+    [
+     "Google Business profile",
+     0,
+     0,
+     1,
+     1
+    ],
+    [
+     "Photos",
+     "Your photos, edited",
+     "Your photos, edited",
+     "Your photos, edited",
+     "Product and staff photo shoot included"
+    ],
+    [
+     "Wallet loyalty card",
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     "Website statistics in your portal",
+     "Visitor numbers",
+     "Visitor numbers",
+     "Visitor numbers",
+     "Full: inquiries, sources, busy times"
+    ],
+    [
+     "Pay yearly",
+     "Free",
+     "CHF 290",
+     "CHF 590",
+     "CHF 990"
+    ]
+   ],
+   "moreTitle": "Compare everything",
+   "shopNote": "Up to 20 products, payment by card or TWINT. The payment provider's fees are paid by you.",
+   "aiTitle": "Built for AI assistants.",
+   "aiBody": "More and more people ask ChatGPT, Gemini or Claude instead of searching. Most websites are hard for them to read. I build yours so they can read your opening hours, services and prices and quote them correctly. No one can promise that an assistant recommends you, but it has to be able to read you first."
   }
  },
  "de": {
@@ -443,6 +470,13 @@
      "Bis 8 Seiten, 2 Sprachen"
     ],
     [
+     "Für KI-Assistenten gebaut",
+     "ChatGPT, Gemini und Claude können dein Angebot lesen",
+     "ChatGPT, Gemini und Claude können dein Angebot lesen",
+     "Plus Fragen und Antworten, die sie zitieren können",
+     "Plus alle drei Monate ein Check, was sie über dich sagen"
+    ],
+    [
      "Inhalte selbst bearbeiten (Produkte, Preise, News, Öffnungszeiten)",
      0,
      0,
@@ -450,53 +484,18 @@
      1
     ],
     [
-     "Domain verbunden, SSL, Hosting",
-     1,
-     1,
-     1,
-     1
-    ],
-    [
-     "E-Mail",
-     "Weiterleitung info@",
-     "Weiterleitung info@",
-     "1 Postfach",
-     "3 Postfächer"
-    ],
-    [
-     "Google-Unternehmensprofil",
+     "Online-Buchung",
      0,
      0,
      1,
      1
     ],
     [
-     "Fotos",
-     "Deine Fotos, bearbeitet",
-     "Deine Fotos, bearbeitet",
-     "Deine Fotos, bearbeitet",
-     "Fotoshooting für Produkte und Team inklusive"
-    ],
-    [
-     "Buchungs- oder Bestelllink",
+     "Kleiner Webshop",
      0,
      0,
      0,
      1
-    ],
-    [
-     "Wallet-Treuekarte",
-     0,
-     0,
-     0,
-     1
-    ],
-    [
-     "Website-Statistik in deinem Portal",
-     "Besucherzahlen",
-     "Besucherzahlen",
-     "Besucherzahlen",
-     "Komplett: Anfragen, Quellen, Stosszeiten"
     ],
     [
      "Änderungen durch mich",
@@ -522,7 +521,7 @@
      "Alles aus klein und mittel, dazu ein frisches Design oder grössere Umbauten, wenn sich dein Geschäft verändert."
     ]
    ],
-   "quoted": "Neue Funktionen wie ein Shop oder eine App offeriere ich separat.",
+   "quoted": "Grössere Shops, Apps und andere neue Funktionen offeriere ich separat.",
    "extrasTitle": "Extras",
    "extrasNote": "Alle Preise sind verhandelbar, wenn das Budget knapp ist.",
    "extras": [
@@ -556,7 +555,62 @@
     ]
    ],
    "choice": "Deine Wahl",
-   "remove": "Wahl entfernen"
+   "remove": "Wahl entfernen",
+   "more": [
+    [
+     "Domain verbunden, SSL, Hosting",
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     "E-Mail",
+     "Weiterleitung info@",
+     "Weiterleitung info@",
+     "1 Postfach",
+     "3 Postfächer"
+    ],
+    [
+     "Google-Unternehmensprofil",
+     0,
+     0,
+     1,
+     1
+    ],
+    [
+     "Fotos",
+     "Deine Fotos, bearbeitet",
+     "Deine Fotos, bearbeitet",
+     "Deine Fotos, bearbeitet",
+     "Fotoshooting für Produkte und Team inklusive"
+    ],
+    [
+     "Wallet-Treuekarte",
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     "Website-Statistik in deinem Portal",
+     "Besucherzahlen",
+     "Besucherzahlen",
+     "Besucherzahlen",
+     "Komplett: Anfragen, Quellen, Stosszeiten"
+    ],
+    [
+     "Jährlich zahlen",
+     "Kostenlos",
+     "CHF 290",
+     "CHF 590",
+     "CHF 990"
+    ]
+   ],
+   "moreTitle": "Alles vergleichen",
+   "shopNote": "Bis 20 Produkte, Zahlung mit Karte oder TWINT. Die Gebühren des Zahlungsanbieters trägst du.",
+   "aiTitle": "Für KI-Assistenten gebaut.",
+   "aiBody": "Immer mehr Menschen fragen ChatGPT, Gemini oder Claude, statt zu suchen. Die meisten Websites sind für sie schwer zu lesen. Ich baue deine so, dass sie deine Öffnungszeiten, Angebote und Preise lesen und richtig wiedergeben können. Niemand kann versprechen, dass ein Assistent dich empfiehlt, aber zuerst muss er dich lesen können."
   }
  },
  "hu": {
@@ -723,6 +777,13 @@
      "Legfeljebb 8 oldal, 2 nyelv"
     ],
     [
+     "MI-asszisztensekre építve",
+     "A ChatGPT, a Gemini és a Claude el tudja olvasni a kínálatodat",
+     "A ChatGPT, a Gemini és a Claude el tudja olvasni a kínálatodat",
+     "Plusz kérdések és válaszok, amelyeket idézni tudnak",
+     "Plusz negyedévente ellenőrzöm, mit mondanak rólad"
+    ],
+    [
      "Tartalmak saját szerkesztése (termékek, árak, hírek, nyitvatartás)",
      0,
      0,
@@ -730,53 +791,18 @@
      1
     ],
     [
-     "Domain bekötése, SSL, tárhely",
-     1,
-     1,
-     1,
-     1
-    ],
-    [
-     "E-mail",
-     "info@ továbbítás",
-     "info@ továbbítás",
-     "1 postafiók",
-     "3 postafiók"
-    ],
-    [
-     "Google Cégprofil",
+     "Online időpontfoglalás",
      0,
      0,
      1,
      1
     ],
     [
-     "Fotók",
-     "A te fotóid, szerkesztve",
-     "A te fotóid, szerkesztve",
-     "A te fotóid, szerkesztve",
-     "Termék- és csapatfotózás benne van"
-    ],
-    [
-     "Foglalási / rendelési link",
+     "Kis webshop",
      0,
      0,
      0,
      1
-    ],
-    [
-     "Wallet hűségkártya",
-     0,
-     0,
-     0,
-     1
-    ],
-    [
-     "Weboldal-statisztika a portálodon",
-     "Látogatószámok",
-     "Látogatószámok",
-     "Látogatószámok",
-     "Teljes: érdeklődők, források, csúcsidők"
     ],
     [
      "Módosítások tőlem",
@@ -802,7 +828,7 @@
      "Minden, ami a kicsiben és a közepesben, plusz friss dizájn vagy nagyobb átalakítás, ha változik a vállalkozásod."
     ]
    ],
-   "quoted": "Új funkciókra, például webshopra vagy appra, külön árajánlatot adok.",
+   "quoted": "Nagyobb webshopra, appra és más új funkciókra külön árajánlatot adok.",
    "extrasTitle": "Extrák",
    "extrasNote": "Ha szűkös a költségvetés, minden ár megbeszélhető.",
    "extras": [
@@ -836,7 +862,62 @@
     ]
    ],
    "choice": "Választásod",
-   "remove": "Választás törlése"
+   "remove": "Választás törlése",
+   "more": [
+    [
+     "Domain bekötése, SSL, tárhely",
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     "E-mail",
+     "info@ továbbítás",
+     "info@ továbbítás",
+     "1 postafiók",
+     "3 postafiók"
+    ],
+    [
+     "Google Cégprofil",
+     0,
+     0,
+     1,
+     1
+    ],
+    [
+     "Fotók",
+     "A te fotóid, szerkesztve",
+     "A te fotóid, szerkesztve",
+     "A te fotóid, szerkesztve",
+     "Termék- és csapatfotózás benne van"
+    ],
+    [
+     "Wallet hűségkártya",
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     "Weboldal-statisztika a portálodon",
+     "Látogatószámok",
+     "Látogatószámok",
+     "Látogatószámok",
+     "Teljes: érdeklődők, források, csúcsidők"
+    ],
+    [
+     "Éves fizetés",
+     "Ingyenes",
+     "79 900 Ft",
+     "159 900 Ft",
+     "269 900 Ft"
+    ]
+   ],
+   "moreTitle": "Teljes összehasonlítás",
+   "shopNote": "Legfeljebb 20 termék, bankkártyás fizetéssel. A fizetési szolgáltató díját te fizeted.",
+   "aiTitle": "MI-asszisztensekre építve.",
+   "aiBody": "Egyre többen a ChatGPT-t, a Geminit vagy a Claude-ot kérdezik keresés helyett. A legtöbb weboldalt nehezen tudják olvasni. A tiédet úgy építem meg, hogy el tudják olvasni és pontosan vissza tudják adni a nyitvatartásodat, a szolgáltatásaidat és az áraidat. Azt senki sem ígérheti, hogy egy asszisztens téged ajánl, de először el kell tudnia olvasni téged."
   }
  }
 }
