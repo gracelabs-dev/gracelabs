@@ -4,9 +4,9 @@
   "amount": { "de": 62, "en": 62, "hu": 25 },
   "hufRate": 407,
   "goal": 10000,
-  "raised": 60,
-  "updated": "2026-11-27",
-  "names": [],
+  "raised": 1060,
+  "updated": "2026-12-01",
+  "names": ["David", "David", "Geza"],
   "updates": [
     {
       "date": "2026-11-23",
