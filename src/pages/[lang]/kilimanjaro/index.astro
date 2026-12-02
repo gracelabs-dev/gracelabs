@@ -42,6 +42,7 @@ const T = {
     ctaA: 'Mutter und Baby unterstützen',
     ctaSub: 'CHF 62 sichern einer Mutter und ihrem Baby einen Monat im Überlebensprogramm von Compassion.',
     hint: 'Im nächsten Schritt wählst du den Betrag. Bezahlt wird sicher bei Compassion Schweiz.',
+    waTop: 'Live mitverfolgen auf WhatsApp',
     g: { k: 'Deine Spende', h: 'Wie viel möchtest du geben?', own: 'Eigener Betrag', go: 'Weiter zur Zahlung', min: 'Mindestens CHF 5', month: '1 Monat',
       note: 'Du landest direkt bei der Zahlung von Compassion Schweiz. Dort gibst du deine Angaben ein.',
       sponsor: `Lieber eine Patenschaft? Sie zählt mit CHF ${num(1000)} für mein Ziel.`,
@@ -123,6 +124,7 @@ const T = {
     ctaA: 'Support a mum and her baby',
     ctaSub: 'CHF 62 keeps a mother and her baby in Compassion\'s survival programme for one month.',
     hint: 'Next you choose the amount. Payment is handled securely by Compassion Switzerland.',
+    waTop: 'Follow along live on WhatsApp',
     g: { k: 'Your donation', h: 'How much would you like to give?', own: 'Your own amount', go: 'Continue to payment', min: 'Minimum CHF 5', month: '1 month',
       note: 'You go straight to Compassion Switzerland\'s payment page, where you enter your details.',
       sponsor: `Rather sponsor a child? It counts as CHF ${num(1000)} towards my goal.`,
@@ -204,6 +206,7 @@ const T = {
     ctaA: 'Támogatok egy anyát és a babáját',
     ctaSub: `Már ${FLAG_CHF} CHF (kb. ${ft(FLAG_CHF)} Ft) is segít. 62 CHF (kb. ${ft(62)} Ft) egy teljes hónapig biztosít helyet egy anyának és a babájának a Compassion túlélési programjában.`,
     hint: 'A következő lépésben kiválasztod az összeget. A fizetés biztonságosan, a svájci Compassion angol nyelvű oldalán történik.',
+    waTop: 'Kövesd élőben WhatsAppon',
     g: { k: 'Az adományod', h: 'Mennyivel támogatod?', own: 'Más összeg', go: 'Tovább a fizetéshez', min: 'Legalább 5 CHF', month: '1 hónap',
       note: 'Egyenesen a svájci Compassion angol nyelvű fizetési oldalára jutsz, ott adod meg az adataidat.',
       sponsor: `Inkább gyermeket támogatnál? Az ${num(1000)} CHF-nak számít a célomban.`,
@@ -294,6 +297,7 @@ const PLINE = profile.pts.map(([k, e], i) => `${i ? 'L' : 'M'}${px(k)} ${py(e)}`
 const PAREA = `${PLINE} L1000 220 L0 220 Z`;
 const DAY_KM = [0, ...[1, 2, 3, 4, 5, 6, 7].map(d => Math.max(...profile.stops.filter(s => s.day === d).map(s => s.km)))]; // end of each day
 const TZ = [125551, 1621, 604];
+const WA = (data as { whatsappChannel?: string }).whatsappChannel;
 
 // Kibo silhouette in a 600x300 box; the fill rises with the amount raised.
 const MOUNTAIN = 'M0 300 L120 228 L170 205 L215 168 L250 120 L272 92 L300 80 L338 78 L362 86 L392 118 L430 160 L480 200 L540 240 L600 268 L600 300 Z';
@@ -328,6 +332,7 @@ const UPDATES = ((data as { updates?: Update[] }).updates ?? []).map(u => ({ ...
         </div>
         <p class="cta-sub">{T.ctaSub}</p>
         <p class="cta-hint">{T.hint}</p>
+        {WA && <a class="wa-top" href={WA} target="_blank" rel="noopener" data-track="kili-wa-hero"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></svg>{T.waTop} ↗</a>}
         <ul class="facts">{T.facts.map(f => <li>{f}</li>)}</ul>
       </div>
       <div class="count" data-start={START} data-one={T.dayOne} data-many={T.dayMany} data-started={T.started}>
@@ -884,6 +889,9 @@ const UPDATES = ((data as { updates?: Update[] }).updates ?? []).map(u => ({ ...
   .btn.primary { background: var(--gold); color: #1a1208; box-shadow: 0 10px 30px -10px rgba(255,208,107,.6); }
   .btn.ghost { border: 1px solid rgba(255,255,255,.5); color: #fff; background: rgba(0,0,0,.15); backdrop-filter: blur(6px); }
   .cta-sub { margin: 16px 0 0; max-width: 46ch; font-size: 15px; line-height: 1.5; color: #fff; text-shadow: 0 1px 12px rgba(0,0,0,.5); }
+  .wa-top { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; font: 600 15px 'Inter Variable', sans-serif; color: var(--ink); text-decoration: underline; text-decoration-color: rgba(255,255,255,.4); text-underline-offset: 4px; text-shadow: 0 1px 12px rgba(0,0,0,.5); }
+  .wa-top svg { width: 20px; height: 20px; color: #25d366; flex: none; }
+  .wa-top:hover { text-decoration-color: currentColor; }
   .cta-hint { margin: 6px 0 0; max-width: 52ch; font-size: 13px; line-height: 1.5; color: #e6e0d6; text-shadow: 0 1px 12px rgba(0,0,0,.5); }
   .explain .card h3 { font-size: 21px; }
   .grid.three { grid-template-columns: repeat(3, 1fr); }
