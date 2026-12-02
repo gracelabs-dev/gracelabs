@@ -1,0 +1,371 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.4 2390de5a",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-02T10:10:36Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 32059197,
+  "lat": -3.0764084,
+  "lon": 37.3539987,
+  "tags": {
+    "description": "Highest peak in Africa",
+    "description:cs": "Nejvyšší vrchol Afriky",
+    "description:de": "Höchster Punkt Afrikas",
+    "description:sk": "Najvyšší bod Afriky",
+    "ele": "5895",
+    "int_name": "Kilimanjaro (Uhuru Peak)",
+    "is_in:country": "Tanzania",
+    "isolation": "5510",
+    "loc_name": "Freedom Peak",
+    "loc_name:cs": "Vrchol svobody",
+    "loc_name:de": "Gipdel der Freiheit",
+    "loc_name:sk": "Vrchol slobody",
+    "name": "Uhuru Peak",
+    "name:cs": "Uhuru",
+    "name:de": "Uhuru-Gipfel",
+    "name:en": "Uhuru Peak",
+    "name:ja": "キリマンジャロ",
+    "name:ru": "Ухуру",
+    "name:sk": "Uhuru",
+    "natural": "peak",
+    "old_name": "Kaiser-Wilhelm-Spitze",
+    "old_name:cs": "Vrch císaře Viléma",
+    "old_name:en": "Kaiser Wilhelm Peak",
+    "old_name:sk": "Vrch císara Viléma",
+    "prominence": "5885",
+    "sorting_name:cs": "Uhuru",
+    "sorting_name:sk": "Uhuru",
+    "source:prominence": "5895-10 (Isthmus of Suez)",
+    "volcano:status": "dormant",
+    "volcano:type": "stratovolcano"
+  }
+},
+{
+  "type": "node",
+  "id": 32059198,
+  "lat": -3.2195002,
+  "lon": 37.3414862,
+  "tags": {
+    "barrier": "bollard",
+    "name": "Mweka Gate"
+  }
+},
+{
+  "type": "node",
+  "id": 282616380,
+  "lat": -3.0684425,
+  "lon": 37.3265699,
+  "tags": {
+    "ele": "4689",
+    "name": "Lava Tower",
+    "name:cs": "Lávová věž",
+    "name:de": "Lava-Turm",
+    "name:sk": "Lávová veža",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 296908520,
+  "lat": -2.9594533,
+  "lon": 37.4951130,
+  "tags": {
+    "barrier": "gate",
+    "name": "Rongai Gate",
+    "name:cs": "brána Rongai",
+    "name:de": "Rongai-Tor",
+    "name:sk": "brána Rongai",
+    "sorting_name:cs": "Rongai",
+    "sorting_name:sk": "Rongai"
+  }
+},
+{
+  "type": "node",
+  "id": 296909465,
+  "lat": -2.9736683,
+  "lon": 37.4748009,
+  "tags": {
+    "name": "Sekimba Camp",
+    "name:cs": "tábor Sekimba",
+    "name:de": "Sekimba-Lager",
+    "name:sk": "tábor Sekimba",
+    "sorting_name:cs": "Sekimba",
+    "sorting_name:sk": "Sekimba",
+    "tourism": "camp_site"
+  }
+},
+{
+  "type": "node",
+  "id": 296911105,
+  "lat": -3.0534340,
+  "lon": 37.4477896,
+  "tags": {
+    "name": "Kikeleva Caves Camp",
+    "name:cs": "tábor Jeskyně Kikeleva",
+    "name:de": "Kikeleva-Höhlen-Lager",
+    "name:sk": "tábor Jaskyne Kikeleva",
+    "sorting_name:cs": "Jeskyně Kikeleva",
+    "sorting_name:sk": "Jaskyňa Kikeleva",
+    "tourism": "camp_site"
+  }
+},
+{
+  "type": "node",
+  "id": 296912071,
+  "lat": -3.0800013,
+  "lon": 37.4565018,
+  "tags": {
+    "name": "Mawenzi Tarn Huts Camp",
+    "name:cs": "tábor Boudy Mawenzi Tarn",
+    "name:de": "Mawenzi-Tarn-Hütten-Lager",
+    "name:sk": "tábor Búdy Mawenzi Tarn",
+    "tourism": "camp_site"
+  }
+},
+{
+  "type": "node",
+  "id": 652426823,
+  "lat": -3.0978525,
+  "lon": 37.4487198,
+  "tags": {
+    "ele": "4530",
+    "name": "Mawenzi Hut",
+    "tourism": "camp_site"
+  }
+},
+{
+  "type": "node",
+  "id": 1455926579,
+  "lat": -2.9619274,
+  "lon": 37.1350309,
+  "tags": {
+    "information": "office",
+    "name": "Londoros gate",
+    "tourism": "information"
+  }
+},
+{
+  "type": "node",
+  "id": 2125813264,
+  "lat": -2.9839604,
+  "lon": 37.4481832,
+  "tags": {
+    "name": "Simba (First) Camp",
+    "tourism": "camp_site"
+  }
+},
+{
+  "type": "node",
+  "id": 2125821921,
+  "lat": -3.0169010,
+  "lon": 37.4173006,
+  "tags": {
+    "name": "Second Cave Camp",
+    "tourism": "camp_site"
+  }
+},
+{
+  "type": "node",
+  "id": 2125844166,
+  "lat": -3.1400138,
+  "lon": 37.4392595,
+  "tags": {
+    "alt_name": "Horombo;Horombo Hut",
+    "ele": "3720",
+    "name": "Horombo Huts",
+    "name:cs": "boudy Horombo",
+    "name:de": "Horombo-Hütten",
+    "name:sk": "búdy Horombo",
+    "place": "locality",
+    "sorting_name:cs": "Horombo",
+    "sorting_name:sk": "Horombo",
+    "tourism": "camp_site"
+  }
+},
+{
+  "type": "node",
+  "id": 2142573962,
+  "lat": -3.2436469,
+  "lon": 37.5176549,
+  "tags": {
+    "barrier": "gate",
+    "name": "Marangu Gate",
+    "name:cs": "brána Marangu",
+    "name:de": "Marangu-Tor",
+    "name:sk": "brána Marangu",
+    "place": "locality",
+    "sorting_name:cs": "Marangu",
+    "sorting_name:sk": "Marangu",
+    "source": "Bing"
+  }
+},
+{
+  "type": "node",
+  "id": 2459196680,
+  "lat": -3.0684789,
+  "lon": 37.3864174,
+  "tags": {
+    "name": "School Hut Camp",
+    "name:cs": "tábor Školní bouda",
+    "name:de": "Schule-Hütte-Lager",
+    "name:sk": "tábor Školská búda",
+    "sorting_name:cs": "Školní bouda",
+    "sorting_name:sk": "Školská búda",
+    "tourism": "camp_site"
+  }
+},
+{
+  "type": "node",
+  "id": 4935165425,
+  "lat": -3.2447427,
+  "lon": 37.3521640,
+  "tags": {
+    "name": "Ngumeni Campsite",
+    "name:en": "Ngumeni Campsite",
+    "tourism": "camp_site"
+  }
+},
+{
+  "type": "node",
+  "id": 6252257213,
+  "lat": -3.2195362,
+  "lon": 37.3415610,
+  "tags": {
+    "ele": "1640",
+    "information": "guidepost",
+    "name": "Mweka Gate",
+    "tourism": "information"
+  }
+},
+{
+  "type": "node",
+  "id": 9405140190,
+  "lat": -3.0727061,
+  "lon": 37.3359717,
+  "tags": {
+    "height": "4903",
+    "name": "Arrow glacier camp",
+    "tourism": "camp_site"
+  }
+},
+{
+  "type": "node",
+  "id": 10088754917,
+  "lat": -3.0202423,
+  "lon": 37.3684578,
+  "tags": {
+    "name": "Pofu",
+    "tourism": "camp_site"
+  }
+},
+{
+  "type": "node",
+  "id": 10088755017,
+  "lat": -3.0444638,
+  "lon": 37.4109549,
+  "tags": {
+    "name": "Third cave camp",
+    "name:de": "Dritte Höhle Camp",
+    "tourism": "camp_site"
+  }
+},
+{
+  "type": "node",
+  "id": 11361555616,
+  "lat": -2.9697550,
+  "lon": 37.4671693,
+  "tags": {
+    "name": "Rongai Gate (New)",
+    "tourism": "camp_pitch"
+  }
+},
+{
+  "type": "node",
+  "id": 11917135970,
+  "lat": -3.1734709,
+  "lon": 37.2392243,
+  "tags": {
+    "ele": "1800",
+    "information": "guidepost",
+    "name": "Machame Gate",
+    "tourism": "information"
+  }
+},
+{
+  "type": "node",
+  "id": 12223874664,
+  "lat": -2.9618818,
+  "lon": 37.1351376,
+  "tags": {
+    "ele": "2250",
+    "information": "guidepost",
+    "name": "Londorosi Gate",
+    "tourism": "information"
+  }
+},
+{
+  "type": "node",
+  "id": 12223874665,
+  "lat": -3.0029446,
+  "lon": 37.1468992,
+  "tags": {
+    "ele": "2100",
+    "information": "guidepost",
+    "name": "Lemosho Gate",
+    "tourism": "information"
+  }
+},
+{
+  "type": "node",
+  "id": 12229692534,
+  "lat": -3.1898265,
+  "lon": 37.2795699,
+  "tags": {
+    "ele": "1800",
+    "information": "guidepost",
+    "name": "Umbwe Gate",
+    "tourism": "information"
+  }
+},
+{
+  "type": "node",
+  "id": 12229936231,
+  "lat": -2.9703457,
+  "lon": 37.4669429,
+  "tags": {
+    "ele": "2364",
+    "information": "guidepost",
+    "name": "Rongai Gate",
+    "tourism": "information"
+  }
+},
+{
+  "type": "node",
+  "id": 12231039689,
+  "lat": -3.2433091,
+  "lon": 37.4615416,
+  "tags": {
+    "name": "Kilema Gate",
+    "tourism": "camp_pitch"
+  }
+},
+{
+  "type": "node",
+  "id": 12791351242,
+  "lat": -3.0677165,
+  "lon": 37.3275339,
+  "tags": {
+    "ele": "4600",
+    "information": "guidepost",
+    "name": "Lava Tower Camp",
+    "tourism": "information"
+  }
+}
+
+  ]
+}

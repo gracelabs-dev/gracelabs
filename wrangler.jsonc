@@ -10,16 +10,27 @@
     "not_found_handling": "404-page"
   },
   // max 5 form submissions per minute per IP (per Cloudflare location)
-  "ratelimits": [{ "name": "CONTACT_LIMIT", "namespace_id": "1101", "simple": { "limit": 5, "period": 60 } }],
+  "ratelimits": [
+    { "name": "CONTACT_LIMIT", "namespace_id": "1101", "simple": { "limit": 5, "period": 60 } },
+    { "name": "SUBSCRIBE_LIMIT", "namespace_id": "1102", "simple": { "limit": 5, "period": 60 } }
+  ],
+  // Kilimanjaro live posts + email subscribers (worker/kili.ts). database_id comes from `npx wrangler d1 create gracelabs-kili`.
+  "d1_databases": [{ "binding": "DB", "database_name": "gracelabs-kili", "database_id": "39fbf3c0-6a32-4f02-b0b5-adecfe5062aa", "migrations_dir": "migrations" }],
+  "r2_buckets": [{ "binding": "LIVE", "bucket_name": "gracelabs-kili-live" }],
+  // daily email digest, 18:00 UTC = 19:00 Swiss time in February
+  "triggers": { "crons": ["0 18 * * *"] },
   "observability": { "enabled": true },
   "vars": {
     "MAIL_TO": "hello@gracelabs.dev",
-    "MAIL_FROM": "Grace Labs website <form@mail.gracelabs.dev>"
+    "MAIL_FROM": "Grace Labs website <form@mail.gracelabs.dev>",
+    "NEWS_FROM": "Daniel Gergely <kilimanjaro@mail.gracelabs.dev>",
+    "SITE_URL": "https://gracelabs.dev"
   },
   "routes": [
     { "pattern": "gracelabs.dev", "custom_domain": true },
     { "pattern": "www.gracelabs.dev", "custom_domain": true }
   ]
   // Secrets (set with `npx wrangler secret put NAME`, never committed):
-  //   RESEND_API_KEY, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, WHATSAPP_NUMBER (international format, no +)
+  //   RESEND_API_KEY, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, WHATSAPP_NUMBER (international format, no +),
+  //   TELEGRAM_WEBHOOK_SECRET (random string, also passed to setWebhook as secret_token)
 }

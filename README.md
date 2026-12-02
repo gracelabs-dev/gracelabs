@@ -39,6 +39,7 @@ For `npm run preview`, create `.dev.vars` with `DRY_RUN=1`: the form then logs i
 npx wrangler secret put RESEND_API_KEY
 npx wrangler secret put TELEGRAM_BOT_TOKEN
 npx wrangler secret put TELEGRAM_CHAT_ID
+npx wrangler secret put TELEGRAM_WEBHOOK_SECRET   # Kilimanjaro live posts (worker/kili.ts)
 npx wrangler secret put WHATSAPP_NUMBER   # international format, no +
 ```
 

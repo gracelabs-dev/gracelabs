@@ -2,6 +2,8 @@
 // Fundraising page for Daniel's Muskathlon Kilimanjaro climb (Feb 2027). German, English, Hungarian.
 import Base from '../../../layouts/Base.astro';
 import data from '../../../data/kilimanjaro.json';
+import KiliLive from '../../../components/KiliLive.astro';
+import profile from '../../../data/kili-profile.json';
 
 type PL = 'de' | 'en' | 'hu';
 const PAGE_LANGS = ['de', 'en', 'hu'] as const;
@@ -65,7 +67,18 @@ const T = {
     raisedLine: (r: string, g: string) => `CHF ${r} von CHF ${g} gesammelt`,
     asOf: 'Stand', peak: 'Gipfel', height: 'Das entspricht',
     routeK: 'Der Weg nach oben', routeH: 'Sieben Tage bis zum Dach Afrikas.',
-    route: ['Start am Parktor', 'Über den Wolken', 'Riesenlobelien', 'Gletscher in Sicht', 'Barafu Camp', 'Gipfelnacht', 'Uhuru Peak'],
+    routeP: 'Sieben Tage, fünf Klimazonen: vom Regenwald bis zum Gletscher. Tippe auf einen Tag.',
+    flyCap: '3D-Flug über die Machame-Route', profAria: 'Höhenprofil der Machame-Route', dayL: (n: number) => `Tag ${n}`, hrs: 'Std.',
+    days: [
+      ['Regenwald', 'Durch den Regenwald zum ersten Camp.'],
+      ['Heide und Moorland', 'Über die Baumgrenze auf das Shira-Plateau.'],
+      ['Alpine Wüste', 'Hoch zum Lava Tower, tiefer schlafen: So gewöhnt sich der Körper an die Höhe.'],
+      ['Alpine Wüste', 'Die Barranco-Wand hinauf, mit Händen und Füssen.'],
+      ['Alpine Wüste', 'Ins Basislager. Früh schlafen, um Mitternacht geht es los.'],
+      ['Arktische Zone', `Die Gipfelnacht: Sonnenaufgang auf dem Dach Afrikas, dann ${num(2800)} m hinunter.`],
+      ['Regenwald', 'Zurück zum Parktor, und dann wird gefeiert.'],
+    ],
+    tzK: 'Compassion in Tansania', tz: ['Kinder im Programm', 'Mütter und Babys begleitet', 'Partnerkirchen vor Ort'],
     promK: 'Was du bekommst',
     prom: [
       ['100 % für Mütter und Babys', 'Jede Spende geht vollständig an das Programm für Mütter und Babys in Tansania.'],
@@ -135,7 +148,18 @@ const T = {
     raisedLine: (r: string, g: string) => `CHF ${r} of CHF ${g} raised`,
     asOf: 'As of', peak: 'Summit', height: 'That is',
     routeK: 'The way up', routeH: 'Seven days to the roof of Africa.',
-    route: ['Start at the park gate', 'Above the clouds', 'Giant lobelias', 'Glaciers in sight', 'Barafu Camp', 'Summit night', 'Uhuru Peak'],
+    routeP: 'Seven days, five climate zones: from rainforest to glacier. Tap a day.',
+    flyCap: '3D flight over the Machame route', profAria: 'Elevation profile of the Machame route', dayL: (n: number) => `Day ${n}`, hrs: 'h',
+    days: [
+      ['Rainforest', 'Through the rainforest to the first camp.'],
+      ['Heath and moorland', 'Above the tree line onto the Shira Plateau.'],
+      ['Alpine desert', 'Up to Lava Tower, sleep lower: that is how the body gets used to the altitude.'],
+      ['Alpine desert', 'Up the Barranco Wall, using hands and feet.'],
+      ['Alpine desert', 'To base camp. Early to bed, we leave at midnight.'],
+      ['Arctic zone', `Summit night: sunrise on the roof of Africa, then ${num(2800)} m back down.`],
+      ['Rainforest', 'Back to the park gate, and then we celebrate.'],
+    ],
+    tzK: 'Compassion in Tanzania', tz: ['children in the programme', 'mothers and babies supported', 'local partner churches'],
     promK: 'What you get',
     prom: [
       ['100 % for mothers and babies', 'Every donation goes in full to the mothers and babies programme in Tanzania.'],
@@ -205,7 +229,18 @@ const T = {
     raisedLine: (r: string, g: string) => `Eddig összegyűlt: ${r} / ${g} CHF`,
     asOf: 'Frissítve', peak: 'Csúcs', height: 'Ez nagyjából',
     routeK: 'Az út felfelé', routeH: 'Hét nap Afrika tetejéig.',
-    route: ['Indulás a park kapujánál', 'A felhők felett', 'Óriás lobéliák', 'Feltűnnek a gleccserek', 'Barafu tábor', 'A csúcséjszaka', 'Uhuru Peak'],
+    routeP: 'Hét nap, öt éghajlati öv: az esőerdőtől a gleccserig. Koppints egy napra.',
+    flyCap: '3D repülés a Machame-útvonal fölött', profAria: 'A Machame-útvonal magassági profilja', dayL: (n: number) => `${n}. nap`, hrs: 'óra',
+    days: [
+      ['Esőerdő', 'Az esőerdőn át az első táborig.'],
+      ['Hangás és lápvidék', 'A fahatár fölé, a Shira-fennsíkra.'],
+      ['Magashegyi sivatag', 'Fel a Lava Towerig, aztán lejjebb alszunk: így szokik hozzá a test a magassághoz.'],
+      ['Magashegyi sivatag', 'Fel a Barranco-falon, kézzel-lábbal.'],
+      ['Magashegyi sivatag', 'Az alaptáborba. Korán fekszünk, éjfélkor indulunk.'],
+      ['Sarkvidéki öv', `A csúcséjszaka: napfelkelte Afrika tetején, aztán ${num(2800)} m lefelé.`],
+      ['Esőerdő', 'Vissza a park kapujáig, aztán ünneplünk.'],
+    ],
+    tzK: 'A Compassion Tanzániában', tz: ['gyerek a programban', 'édesanya és baba kapott támogatást', 'helyi partnergyülekezet'],
     promK: 'Amit cserébe kapsz',
     prom: [
       ['A teljes összeg az anyákhoz és babákhoz kerül', 'Minden adomány teljes egészében a tanzániai anya–baba programot támogatja.'],
@@ -242,10 +277,23 @@ const T = {
   },
 }[lang];
 
-const ROUTE = [
-  ['route-gate', 1800], ['route-shira', 3850], ['route-lobelia', 3960], ['route-trail', 4600],
-  ['route-barafu', 4673], ['route-dawn', 5600], ['route-summit-trail', 5895],
-] as const;
+// Day-by-day stages (altitudes and hours from the organiser's briefing, Nov 2026); profile from OSM + terrain tiles.
+const STAGES = [
+  { via: ['Machame Gate', 'Machame Camp'], alts: [1800, 2835], h: '5–7', img: 'route-gate' },
+  { via: ['Machame Camp', 'Shira Cave Camp'], alts: [2835, 3840], h: '4–6', img: 'route-shira' },
+  { via: ['Shira Cave Camp', 'Lava Tower', 'Barranco Camp'], alts: [3840, 4630, 3960], h: '6–8', img: 'route-lobelia' },
+  { via: ['Barranco Camp', 'Karanga Camp'], alts: [3960, 4035], h: '4–5', img: 'route-trail' },
+  { via: ['Karanga Camp', 'Barafu Camp'], alts: [4035, 4640], h: '3–4', img: 'route-barafu' },
+  { via: ['Barafu Camp', 'Uhuru Peak', 'Mweka Camp'], alts: [4640, 5895, 3100], h: '10–14', img: 'route-dawn' },
+  { via: ['Mweka Camp', 'Mweka Gate'], alts: [3100, 1640], h: '3–4', img: 'route-kibo-dusk' },
+];
+const PKM = profile.pts[profile.pts.length - 1][0];
+const px = (km: number) => (km / PKM * 1000).toFixed(1);
+const py = (m: number) => (212 - (m - 1400) / (6000 - 1400) * 196).toFixed(1);
+const PLINE = profile.pts.map(([k, e], i) => `${i ? 'L' : 'M'}${px(k)} ${py(e)}`).join(' ');
+const PAREA = `${PLINE} L1000 220 L0 220 Z`;
+const DAY_KM = [0, ...[1, 2, 3, 4, 5, 6, 7].map(d => Math.max(...profile.stops.filter(s => s.day === d).map(s => s.km)))]; // end of each day
+const TZ = [125551, 1621, 604];
 
 // Kibo silhouette in a 600x300 box; the fill rises with the amount raised.
 const MOUNTAIN = 'M0 300 L120 228 L170 205 L215 168 L250 120 L272 92 L300 80 L338 78 L362 86 L392 118 L430 160 L480 200 L540 240 L600 268 L600 300 Z';
@@ -304,6 +352,8 @@ const UPDATES = ((data as { updates?: Update[] }).updates ?? []).map(u => ({ ...
           <p class="k">{T.whyK}</p>
           <h2>{T.whyH}</h2>
           {T.why.map(p => <p class="body">{p}</p>)}
+          <p class="k tz-k">{T.tzK}</p>
+          <ul class="tz">{TZ.map((n, i) => <li><b>{num(n)}</b>{T.tz[i]}</li>)}</ul>
         </div>
         <figure class="pic rv"><img src="/kilimanjaro/img/kili-zebras.jpg" alt="" loading="lazy" /></figure>
       </div>
@@ -379,19 +429,44 @@ const UPDATES = ((data as { updates?: Update[] }).updates ?? []).map(u => ({ ...
       <p class="toast" role="status" aria-live="polite"></p>
     </section>
 
-    <section class="route dark">
-      <div class="wrap rv">
-        <p class="k">{T.routeK}</p>
-        <h2>{T.routeH}</h2>
+    <section class="route dark" id="route">
+      <div class="wrap">
+        <div class="rv">
+          <p class="k">{T.routeK}</p>
+          <h2>{T.routeH}</h2>
+          <p class="body">{T.routeP}</p>
+        </div>
+        <figure class="fly rv">
+          <video muted playsinline loop preload="none" poster="/kilimanjaro/flyover-poster.jpg" data-poster-v="/kilimanjaro/flyover-vertical-poster.jpg" aria-label={T.flyCap}>
+            <source src="/kilimanjaro/flyover-vertical.mp4" type="video/mp4" media="(max-width: 640px)" />
+            <source src="/kilimanjaro/flyover.mp4" type="video/mp4" />
+          </video>
+          <figcaption>{T.flyCap} · Imagery © Esri, Maxar, Earthstar Geographics · © OpenStreetMap</figcaption>
+        </figure>
+        <div class="prof rv">
+          <svg viewBox="0 0 1000 220" preserveAspectRatio="none" role="img" aria-label={T.profAria}>
+            <defs><linearGradient id="profg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd06b" stop-opacity=".55" /><stop offset="1" stop-color="#e58a2e" stop-opacity=".06" /></linearGradient></defs>
+            {STAGES.map((_, i) => <rect class="band" data-i={i} x={px(DAY_KM[i])} width={(+px(DAY_KM[i + 1]) - +px(DAY_KM[i])).toFixed(1)} y="0" height="220" />)}
+            <path d={PAREA} fill="url(#profg)" />
+            <path d={PLINE} fill="none" stroke="#ffd06b" stroke-width="2.5" vector-effect="non-scaling-stroke" />
+          </svg>
+          <span class="prof-top" style={`left:${(profile.stops.find(s => s.name === 'Uhuru Peak')!.km / PKM * 100).toFixed(1)}%`}>Uhuru · {num(TOP)} m</span>
+          <div class="days" role="tablist" aria-label={T.profAria}>
+            {STAGES.map((_, i) => <button type="button" role="tab" id={`day-t${i}`} aria-controls={`day-p${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{i + 1}</button>)}
+          </div>
+          {STAGES.map((st, i) => (
+            <article class="stage" role="tabpanel" id={`day-p${i}`} aria-labelledby={`day-t${i}`} hidden={i !== 0}>
+              <img src={`/kilimanjaro/img/${st.img}.jpg`} alt="" loading="lazy" />
+              <div>
+                <p class="k">{T.dayL(i + 1)} · {st.h} {T.hrs} · {T.days[i][0]}</p>
+                <h3>{st.via.join(' → ')}</h3>
+                <p class="alts">{st.alts.map(a => `${num(a)} m`).join(' → ')}</p>
+                <p>{T.days[i][1]}</p>
+              </div>
+            </article>
+          ))}
+        </div>
       </div>
-      <ol class="strip">
-        {ROUTE.map(([img, m], i) => (
-          <li class="rv" style={`--d:${i * 70}ms`}>
-            <img src={`/kilimanjaro/img/${img}.jpg`} alt={T.route[i]} />
-            <span><b>{num(m)} m</b>{T.route[i]}</span>
-          </li>
-        ))}
-      </ol>
     </section>
 
     <section class="light">
@@ -451,6 +526,7 @@ const UPDATES = ((data as { updates?: Update[] }).updates ?? []).map(u => ({ ...
           <p class="k">{T.updK}</p>
           <h2>{T.updH}</h2>
           <p class="body">{T.updP}</p>
+          <KiliLive lang={lang} whatsapp={(data as { whatsappChannel?: string }).whatsappChannel} />
           <ol class="feed">
             {UPDATES.map(u => (
               <li>
@@ -514,6 +590,28 @@ const UPDATES = ((data as { updates?: Update[] }).updates ?? []).map(u => ({ ...
 </Base>
 
 <script>
+  // Day tabs under the elevation profile; the flyover plays only while on screen (poster + controls with reduced motion).
+  {
+    const tabs = [...document.querySelectorAll<HTMLButtonElement>('.days button')];
+    const bands = document.querySelectorAll<SVGRectElement>('.prof .band');
+    const show = (i: number, focus = false) => {
+      tabs.forEach((t, j) => { t.setAttribute('aria-selected', String(i === j)); t.tabIndex = i === j ? 0 : -1; document.getElementById(`day-p${j}`)!.hidden = i !== j; });
+      bands.forEach((b, j) => b.classList.toggle('on', i === j));
+      if (focus) tabs[i].focus();
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => show(i));
+      t.addEventListener('keydown', e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { e.preventDefault(); show((i + d + tabs.length) % tabs.length, true); } });
+    });
+    bands.forEach((b, i) => b.addEventListener('click', () => show(i)));
+    if (tabs.length) show(0);
+    const v = document.querySelector<HTMLVideoElement>('.fly video');
+    if (v) {
+      if (matchMedia('(max-width: 640px)').matches && v.dataset.posterV) v.poster = v.dataset.posterV; // phones get the 9:16 cut
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) v.controls = true;
+      else new IntersectionObserver(([en]) => { en.isIntersecting ? v.play().catch(() => { v.controls = true; }) : v.pause(); }, { threshold: 0.4 }).observe(v);
+    }
+  }
   // Reveal sections as they scroll in, and fill the barometer once it is visible.
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const els = document.querySelectorAll<HTMLElement>('.kili .rv');
@@ -879,13 +977,32 @@ const UPDATES = ((data as { updates?: Update[] }).updates ?? []).map(u => ({ ...
   .meter figcaption b { color: var(--gold); font-size: 22px; font-weight: 600; }
   .meter figcaption small { display: block; color: var(--mute); font-size: 13px; margin-top: 4px; }
   .route { padding-bottom: clamp(56px, 8vh, 96px); }
-  .strip { list-style: none; margin: 24px 0 0; padding: 0 max(24px, 5vw) 0 calc(max(24px, 5vw) + max(0px, (100vw - 1240px) / 2)); scroll-padding-left: calc(max(24px, 5vw) + max(0px, (100vw - 1240px) / 2)); display: grid; grid-auto-flow: column; grid-auto-columns: min(320px, 76vw); gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
-  .strip::-webkit-scrollbar { display: none; }
-  .strip li { position: relative; scroll-snap-align: start; border-radius: 18px; overflow: hidden; aspect-ratio: 3 / 4; }
-  .strip img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s; }
-  .strip li:hover img { transform: scale(1.05); }
-  .strip span { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 18px 16px; background: linear-gradient(transparent, rgba(0,0,0,.8)); color: #fff; font-size: 15px; display: flex; flex-direction: column; gap: 2px; }
-  .strip span b { color: var(--gold); font: 600 14px 'Inter Variable', sans-serif; letter-spacing: .08em; }
+  .route .body { max-width: 560px; }
+  .fly { margin: 28px 0 0; }
+  .fly video { width: 100%; aspect-ratio: 16 / 9; display: block; border-radius: 20px; background: #15131a; object-fit: cover; }
+  @media (max-width: 640px) { .fly video { aspect-ratio: 9 / 16; max-height: 82svh; } }
+  .fly figcaption { margin-top: 8px; font-size: 12px; color: var(--mute); }
+  .prof { position: relative; margin-top: 36px; }
+  .prof svg { width: 100%; height: clamp(110px, 20vw, 190px); display: block; }
+  .prof .band { fill: rgba(255,255,255,0); transition: fill .3s; }
+  .prof path { pointer-events: none; }
+  .prof .band.on { fill: rgba(255,208,107,.13); }
+  .prof-top { position: absolute; top: 0; transform: translate(-50%, -110%); font: 600 13px 'Inter Variable', sans-serif; color: var(--gold); white-space: nowrap; }
+  .days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 12px; }
+  .days button { font: 600 15px 'Inter Variable', sans-serif; color: var(--ink); background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12); border-radius: 999px; padding: 9px 0; cursor: pointer; }
+  .days button[aria-selected="true"] { background: var(--gold); color: #1a1208; border-color: var(--gold); }
+  .stage { display: grid; grid-template-columns: 220px 1fr; gap: 22px; align-items: center; margin-top: 20px; }
+  .stage[hidden] { display: none; }
+  .stage img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 16px; display: block; }
+  .stage h3 { font-size: 22px; line-height: 1.2; margin: 4px 0 2px; }
+  .stage .alts { color: var(--gold); font: 600 15px 'Inter Variable', sans-serif; margin: 0 0 8px; }
+  .stage p { margin: 0; color: #e2ddd5; }
+  .stage .k { font-size: 13px; letter-spacing: .06em; }
+  @media (max-width: 640px) { .stage { grid-template-columns: 1fr; gap: 14px; } .stage img { aspect-ratio: 16 / 9; } }
+  .tz-k { margin-top: 26px; }
+  .tz { list-style: none; padding: 0; margin: 8px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .tz li { font-size: 14px; line-height: 1.3; color: var(--dark-mute, #6b635a); }
+  .tz b { display: block; font: 500 clamp(24px, 3vw, 32px) 'Fraunces Variable', serif; color: var(--dark-ink); }
   .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 10px; }
   .grid.four { grid-template-columns: repeat(4, 1fr); }
   .card { padding: 26px; border-radius: 20px; background: #fff; box-shadow: 0 20px 40px -28px rgba(43,38,34,.45); }

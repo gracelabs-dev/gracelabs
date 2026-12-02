@@ -1,0 +1,176 @@
+---
+// Kilimanjaro page: follow box (email digest + WhatsApp channel) and the live posts Daniel sends through the Telegram bot.
+// Live posts come from /api/updates (same origin) and are rendered above the static feed; without JS nothing changes.
+type PL = 'de' | 'en' | 'hu';
+interface Props { lang: PL; whatsapp?: string }
+const { lang, whatsapp } = Astro.props;
+const locale = { de: 'de-CH', en: 'en-GB', hu: 'hu-HU' }[lang];
+
+const T = {
+  de: {
+    h: 'Bleib dran', p: 'Während der Reise poste ich, sobald ich Netz habe.',
+    ph: 'deine@email.ch', btn: 'Per E-Mail', emailNote: 'Höchstens eine E-Mail pro Tag, nur an Tagen mit News.',
+    wa: 'WhatsApp-Kanal folgen', waNote: 'Sofort, sobald ich poste.',
+    sent: 'Fast geschafft: Bitte bestätige den Link in deiner E-Mail.', bad: 'Bitte prüf deine E-Mail-Adresse.', err: 'Das hat nicht geklappt. Versuch es später nochmals.',
+    ok: 'Danke! Du bekommst ab jetzt die Updates per E-Mail.', bye: 'Du bist abgemeldet. Keine E-Mails mehr.', badLink: 'Dieser Link ist nicht mehr gültig.',
+    live: 'Live', label: 'E-Mail-Adresse',
+  },
+  en: {
+    h: 'Stay in the loop', p: 'During the trip I post whenever I have signal.',
+    ph: 'you@email.com', btn: 'By email', emailNote: 'At most one email a day, only on days with news.',
+    wa: 'Follow the WhatsApp channel', waNote: 'Instant, as soon as I post.',
+    sent: 'Almost there: please confirm the link in your email.', bad: 'Please check your email address.', err: "That didn't work. Please try again later.",
+    ok: "Thanks! You'll now get the updates by email.", bye: "You're unsubscribed. No more emails.", badLink: 'This link is no longer valid.',
+    live: 'Live', label: 'Email address',
+  },
+  hu: {
+    h: 'Kövesd az utat', p: 'Az út alatt posztolok, amikor van térerő.',
+    ph: 'te@email.hu', btn: 'E-mailben', emailNote: 'Legfeljebb napi egy e-mail, csak ha van újdonság.',
+    wa: 'WhatsApp-csatorna követése', waNote: 'Azonnal, amint posztolok.',
+    sent: 'Majdnem kész: erősítsd meg a linket az e-mailedben.', bad: 'Kérlek, ellenőrizd az e-mail-címed.', err: 'Ez most nem sikerült. Próbáld újra később.',
+    ok: 'Köszönöm! Mostantól e-mailben kapod a híreket.', bye: 'Leiratkoztál. Nem kapsz több e-mailt.', badLink: 'Ez a link már nem érvényes.',
+    live: 'Élő', label: 'E-mail-cím',
+  },
+}[lang];
+---
+<div class="follow" data-lang={lang} data-locale={locale}
+  data-msg={JSON.stringify({ sent: T.sent, bad: T.bad, err: T.err, ok: T.ok, bye: T.bye, badLink: T.badLink })}>
+  <div class="f-head">
+    <b>{T.h}</b>
+    <span>{T.p}</span>
+  </div>
+  <div class="f-ways">
+    <form class="f-mail" novalidate>
+      <label class="sr" for="f-email">{T.label}</label>
+      <div class="f-row">
+        <input id="f-email" type="email" name="email" required autocomplete="email" inputmode="email" placeholder={T.ph} />
+        <button type="submit">{T.btn}</button>
+      </div>
+      <input class="hp" type="text" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <small>{T.emailNote}</small>
+    </form>
+    {whatsapp && (
+      <div class="f-wa">
+        <a href={whatsapp} target="_blank" rel="noopener" data-track="kili-wa-channel">{T.wa} ↗</a>
+        <small>{T.waNote}</small>
+      </div>
+    )}
+  </div>
+  <p class="f-msg" role="status" aria-live="polite"></p>
+</div>
+
+<ol class="live-feed" hidden data-live={T.live}></ol>
+<template id="live-item">
+  <li><p class="when"><span class="badge"></span><time></time></p><p class="txt"></p><div class="pics"></div></li>
+</template>
+
+<script>
+  const box = document.querySelector<HTMLElement>('.follow');
+  if (box) {
+    const msgs = JSON.parse(box.dataset.msg!);
+    const out = box.querySelector<HTMLElement>('.f-msg')!;
+    const show = (t: string, good = true) => { out.textContent = t; out.classList.toggle('bad', !good); };
+
+    // coming back from the confirm / unsubscribe link
+    const sub = new URLSearchParams(location.search).get('sub');
+    if (sub) {
+      show(({ ok: msgs.ok, bye: msgs.bye, bad: msgs.badLink } as Record<string, string>)[sub] ?? '', sub !== 'bad');
+      history.replaceState(null, '', location.pathname + location.hash);
+    }
+
+    const form = box.querySelector<HTMLFormElement>('.f-mail')!;
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      const email = (form.elements.namedItem('email') as HTMLInputElement).value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return show(msgs.bad, false);
+      const btn = form.querySelector('button')!;
+      btn.disabled = true;
+      try {
+        const res = await fetch('/api/subscribe', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, lang: box.dataset.lang, hp: (form.elements.namedItem('hp') as HTMLInputElement).value }),
+        });
+        const r = await res.json().catch(() => ({}));
+        if (r.ok) { show(msgs.sent); form.reset(); }
+        else show(r.error === 'email' ? msgs.bad : msgs.err, false);
+      } catch { show(msgs.err, false); }
+      btn.disabled = false;
+    });
+
+    // live posts
+    const list = document.querySelector<HTMLOListElement>('.live-feed')!;
+    const tpl = document.querySelector<HTMLTemplateElement>('#live-item')!;
+    const fmt = new Intl.DateTimeFormat(box.dataset.locale, { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+    type Post = { id: number; at: number; text: string; media: { type: 'photo' | 'video'; src: string; poster?: string }[] };
+    fetch('/api/updates').then(r => r.ok ? r.json() : null).then((d: { posts?: Post[] } | null) => {
+      const posts = d?.posts ?? [];
+      if (!posts.length) return;
+      for (const p of posts) {
+        const li = tpl.content.firstElementChild!.cloneNode(true) as HTMLLIElement;
+        li.querySelector('.badge')!.textContent = list.dataset.live!;
+        const t = li.querySelector('time')!;
+        t.dateTime = new Date(p.at).toISOString();
+        t.textContent = fmt.format(p.at);
+        const txt = li.querySelector('.txt')!;
+        if (p.text) txt.textContent = p.text; else txt.remove();
+        const pics = li.querySelector<HTMLElement>('.pics')!;
+        if (p.media.length > 1) pics.classList.add('multi');
+        for (const m of p.media) {
+          if (m.type === 'photo') {
+            const a = document.createElement('a');
+            a.href = m.src; a.target = '_blank'; a.rel = 'noopener';
+            const img = document.createElement('img');
+            img.src = m.src; img.alt = ''; img.loading = 'lazy';
+            a.append(img); pics.append(a);
+          } else {
+            const v = document.createElement('video');
+            v.src = m.src; v.controls = true; v.playsInline = true; v.preload = 'none';
+            if (m.poster) v.poster = m.poster;
+            pics.append(v);
+          }
+        }
+        if (!p.media.length) pics.remove();
+        list.append(li);
+      }
+      list.hidden = false;
+    }).catch(() => {});
+  }
+</script>
+
+<style>
+  .follow { margin: 26px 0 8px; padding: 18px 20px; border-radius: 18px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,208,107,.25); max-width: 720px; }
+  .f-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-bottom: 12px; }
+  .f-head b { color: var(--gold, #ffd06b); font-size: 17px; }
+  .f-head span { color: #bdb6ab; font-size: 15px; }
+  .f-ways { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: flex-start; }
+  .f-mail { flex: 1 1 300px; min-width: 0; }
+  .f-row { display: flex; gap: 8px; }
+  .f-row input { flex: 1; min-width: 0; padding: 11px 14px; border-radius: 99px; border: 1px solid rgba(255,255,255,.25); background: rgba(0,0,0,.25); color: #f2efe9; font: inherit; font-size: 16px; }
+  .f-row input:focus { outline: 2px solid var(--gold, #ffd06b); outline-offset: 1px; }
+  .f-row button { padding: 11px 18px; border-radius: 99px; border: 0; background: var(--gold, #ffd06b); color: #1a1208; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+  .f-row button:disabled { opacity: .6; cursor: wait; }
+  .follow small { display: block; margin-top: 7px; color: #9d968b; font-size: 13px; line-height: 1.4; }
+  .f-wa { flex: 0 1 auto; padding-top: 10px; }
+  .f-wa a { color: #7fe0a4; font-weight: 600; text-decoration: none; font-size: 15px; }
+  .f-wa a:hover { text-decoration: underline; }
+  .f-msg { margin: 10px 0 0; font-size: 14px; color: #9fe0b0; min-height: 0; }
+  .f-msg:empty { display: none; }
+  .f-msg.bad { color: #ffb4a2; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  /* same timeline look as the static .feed below it */
+  .live-feed { list-style: none; padding: 0; margin: 22px 0 -8px; display: grid; gap: 14px; border-left: 2px solid rgba(255,208,107,.35); }
+  .live-feed li { position: relative; padding: 4px 0 8px 24px; }
+  .live-feed li::before { content: ''; position: absolute; left: -7px; top: 9px; width: 12px; height: 12px; border-radius: 50%; background: #ff5a4e; box-shadow: 0 0 0 4px rgba(255,90,78,.2); }
+  .when { display: flex; align-items: center; gap: 10px; margin: 0; }
+  .badge { padding: 2px 8px; border-radius: 99px; background: #ff5a4e; color: #fff; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+  .when time { color: var(--gold, #ffd06b); font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+  .txt { color: #d3cec6; font-size: 17px; line-height: 1.6; max-width: 60ch; margin: 8px 0 0; white-space: pre-line; }
+  .pics { margin-top: 12px; display: grid; gap: 8px; width: min(420px, 100%); }
+  .pics.multi { grid-template-columns: 1fr 1fr; width: min(560px, 100%); }
+  /* img, video and their links are created by the script, so they carry no scope attribute */
+  .pics :global(a) { display: block; min-width: 0; }
+  .pics :global(img), .pics :global(video) { width: 100%; height: auto; border-radius: 14px; display: block; }
+  .pics.multi :global(img) { aspect-ratio: 1; object-fit: cover; }
+</style>

@@ -1,0 +1,8 @@
+{
+  "name": "kili-flyover",
+  "private": true,
+  "type": "module",
+  "description": "Bakes the Machame route 3D flyover video for the Kilimanjaro page",
+  "scripts": { "bake": "node bake.mjs" },
+  "dependencies": { "maplibre-gl": "5.6.0", "puppeteer-core": "24.10.0" }
+}

@@ -2,7 +2,10 @@
 //   www.gracelabs.dev  → 301 to gracelabs.dev
 //   POST /api/contact  → email via Resend + a content-free Telegram ping
 //   GET  /whatsapp     → redirect to wa.me, so the number never appears in the page
-interface Env {
+//   Kilimanjaro live updates + subscribe + daily digest: see kili.ts
+import { kiliRoute, digest, type KiliEnv } from './kili';
+
+interface Env extends KiliEnv {
   ASSETS: Fetcher;
   CONTACT_LIMIT: RateLimit;
   MAIL_TO: string;
@@ -38,8 +41,13 @@ export default {
         : new Response('WhatsApp is not configured yet.', { status: 503 });
     }
     if (pathname === '/api/contact') return contact(req, env, ctx);
+    const kili = await kiliRoute(req, env, ctx);
+    if (kili) return kili;
     if (pathname.endsWith('.mp4')) return video(req, env);
     return env.ASSETS.fetch(req);
+  },
+  async scheduled(_ev, env, ctx) {
+    ctx.waitUntil(digest(env));
   },
 } satisfies ExportedHandler<Env>;
 

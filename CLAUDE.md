@@ -9,6 +9,7 @@ Personal business site of Daniel Gergely: IT support, websites/apps, AI advice, 
 - Astro 7 static site + one Cloudflare Worker (`worker/index.ts`) with static assets. Node 26 (`.nvmrc`; run `source ~/.nvm/nvm.sh && nvm use` first).
 - `npm run preview` builds and runs the real Cloudflare setup on :8787 (needs `.dev.vars` with `DRY_RUN=1`, so the form only logs).
 - `npm run check` type-checks site and worker. `npm run deploy` builds and deploys to production (gracelabs.dev + www). Deploying is going live: ask first.
+- Kilimanjaro live updates (`worker/kili.ts`, D1 `gracelabs-kili` + R2 `gracelabs-kili-live`, migrations in `migrations/`): Daniel posts through the Telegram bot (`/api/telegram`, secret TELEGRAM_WEBHOOK_SECRET), the page reads `/api/updates`, `/api/subscribe` double opt-in, daily digest cron 18:00 UTC.
 - Worker routes: `/api/contact` (Resend email from `form@mail.gracelabs.dev` to hello@, plus a content-free Telegram ping), `/whatsapp` (redirect, number only in a secret), `www` → apex. Secrets: RESEND_API_KEY, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, WHATSAPP_NUMBER. Never print or commit them.
 
 ## Content

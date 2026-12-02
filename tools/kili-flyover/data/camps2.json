@@ -1,0 +1,453 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.4 2390de5a",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-02T10:10:36Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 282595031,
+  "lat": -3.0647118,
+  "lon": 37.2764703,
+  "tags": {
+    "is_in": "Kilimanjaro National Park",
+    "is_in:country": "Tanzania",
+    "name": "Shira Cave",
+    "name:cs": "jeskyně Shira",
+    "name:de": "Shira-Höhle",
+    "name:sk": "jeskyňa Shira",
+    "natural": "cave_entrance",
+    "sorting_name:cs": "Shira",
+    "sorting_name:sk": "Shira"
+  }
+},
+{
+  "type": "node",
+  "id": 1925292955,
+  "lat": -3.0782335,
+  "lon": 37.3626212,
+  "tags": {
+    "ele": "5744",
+    "is_in": "Kilimanjaro National Park",
+    "is_in:country": "Tanzania",
+    "name": "Stella Point",
+    "name:cs": "bod Stella",
+    "name:de": "Stella-Punkt",
+    "name:sk": "bod Stella",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 11908530138,
+  "lat": -3.0994707,
+  "lon": 37.3779988,
+  "tags": {
+    "ele": "4673",
+    "information": "guidepost",
+    "name": "Barafu Camp",
+    "tourism": "information"
+  }
+},
+{
+  "type": "node",
+  "id": 11908845614,
+  "lat": -3.1121818,
+  "lon": 37.3544820,
+  "tags": {
+    "ele": "3995",
+    "information": "guidepost",
+    "name": "Karanga Camp",
+    "tourism": "information"
+  }
+},
+{
+  "type": "node",
+  "id": 11914577587,
+  "lat": -3.1562612,
+  "lon": 37.3671730,
+  "tags": {
+    "ele": "3100",
+    "information": "guidepost",
+    "name": "Mweka Camp",
+    "tourism": "information"
+  }
+},
+{
+  "type": "node",
+  "id": 12223846943,
+  "lat": -3.0673066,
+  "lon": 37.2766435,
+  "tags": {
+    "ele": "3750",
+    "information": "guidepost",
+    "name": "Shira Cave Camp",
+    "tourism": "information"
+  }
+},
+{
+  "type": "node",
+  "id": 12223867297,
+  "lat": -3.0545020,
+  "lon": 37.2761871,
+  "tags": {
+    "ele": "3850",
+    "information": "guidepost",
+    "name": "Shira 2 Camp",
+    "tourism": "information"
+  }
+},
+{
+  "type": "node",
+  "id": 12223867812,
+  "lat": -3.0953024,
+  "lon": 37.2661516,
+  "tags": {
+    "ele": "2835",
+    "information": "guidepost",
+    "name": "Machame Camp",
+    "tourism": "information"
+  }
+},
+{
+  "type": "way",
+  "id": 24278943,
+  "center": {
+    "lat": -3.2892341,
+    "lon": 37.3347484
+  },
+  "tags": {
+    "name": "Karanga",
+    "source": "bing_imagery",
+    "waterway": "river"
+  }
+},
+{
+  "type": "way",
+  "id": 176793708,
+  "center": {
+    "lat": -3.1004350,
+    "lon": 37.3781846
+  },
+  "tags": {
+    "building": "yes",
+    "ele": "4600",
+    "name": "Barafu Hut",
+    "note": "import by bingsat, please check"
+  }
+},
+{
+  "type": "way",
+  "id": 418075261,
+  "center": {
+    "lat": -3.1561901,
+    "lon": 37.3669833
+  },
+  "tags": {
+    "building": "yes",
+    "ele": "3063",
+    "name": "Lower Mweka Hut",
+    "name:cs": "bouda Spodní Mweka",
+    "name:de": "Unrter-Mweka-Hütte",
+    "name:sk": "búda Spodná Mweka"
+  }
+},
+{
+  "type": "way",
+  "id": 498670433,
+  "center": {
+    "lat": -3.0951510,
+    "lon": 37.3296402
+  },
+  "tags": {
+    "alt_name": "Baranco Camp",
+    "ele": "3970",
+    "is_in": "Kilimanjaro",
+    "is_in:country": "Tanzania",
+    "name": "Barranco Camp",
+    "name:cs": "tábor Barranco",
+    "name:de": "Barranco-Lager",
+    "name:sk": "tábor Barranco",
+    "place": "locality",
+    "sorting_name:cs": "Barranco",
+    "sorting_name:sk": "Barranco",
+    "tourism": "camp_site",
+    "wheelchair": "no",
+    "wikidata": "Q4126733",
+    "wikipedia": "en:Mount Kilimanjaro climbing routes"
+  }
+},
+{
+  "type": "way",
+  "id": 498670434,
+  "center": {
+    "lat": -3.0668048,
+    "lon": 37.2762812
+  },
+  "tags": {
+    "ele": "3841",
+    "is_in": "Kilimanjaro",
+    "is_in:country": "Tanzania",
+    "name": "Shira Cave Camp",
+    "name:cs": "tábor Jeskyně Shira",
+    "name:de": "Shira-Höhle-Lager",
+    "name:sk": "tábor Jeskyňa Shira",
+    "place": "locality",
+    "sorting_name:cs": "Jeskyně Shira",
+    "sorting_name:sk": "Jeskyňa Shira",
+    "tourism": "camp_site",
+    "wheelchair": "no",
+    "wikidata": "Q4126733",
+    "wikipedia": "en:Mount Kilimanjaro climbing routes"
+  }
+},
+{
+  "type": "way",
+  "id": 499108849,
+  "center": {
+    "lat": -3.0954701,
+    "lon": 37.2663754
+  },
+  "tags": {
+    "ele": "3020",
+    "is_in": "Kilimanjaro National Park",
+    "is_in:country": "Tanzania",
+    "name": "Machame Camp",
+    "name:cs": "tábor Machame",
+    "name:de": "Machame-Lager",
+    "name:sk": "tábor Machame",
+    "place": "locality",
+    "sorting_name:cs": "Machame",
+    "sorting_name:sk": "Machame",
+    "tourism": "camp_site",
+    "wheelchair": "no",
+    "wikidata": "Q4126733",
+    "wikipedia": "en:Mount Kilimanjaro climbing routes"
+  }
+},
+{
+  "type": "way",
+  "id": 499108852,
+  "center": {
+    "lat": -3.0953456,
+    "lon": 37.2665140
+  },
+  "tags": {
+    "building": "yes",
+    "ele": "3020",
+    "name": "Machame Hut",
+    "name:cs": "bouda Machame",
+    "name:de": "Machame-Hütte",
+    "name:sk": "búda Machame"
+  }
+},
+{
+  "type": "way",
+  "id": 499682665,
+  "center": {
+    "lat": -3.1126297,
+    "lon": 37.3538072
+  },
+  "tags": {
+    "building": "yes",
+    "ele": "4040",
+    "name": "Karanga Hut",
+    "name:cs": "bouda Karanga",
+    "name:de": "Karanga-Hütte",
+    "name:sk": "búda Karanga"
+  }
+},
+{
+  "type": "way",
+  "id": 499682666,
+  "center": {
+    "lat": -3.1127417,
+    "lon": 37.3549822
+  },
+  "tags": {
+    "ele": "3961",
+    "is_in": "Kilimanjaro National Park",
+    "is_in:country": "Tanzania",
+    "name": "Karanga Camp",
+    "name:cs": "tábor Karanga",
+    "name:de": "Karanga-Lager",
+    "name:sk": "tábor Karanga",
+    "place": "locality",
+    "sorting_name:cs": "Karanga",
+    "sorting_name:sk": "Karanga",
+    "tourism": "camp_site",
+    "wheelchair": "no",
+    "wikidata": "Q4126733",
+    "wikipedia": "en:Mount Kilimanjaro climbing routes"
+  }
+},
+{
+  "type": "way",
+  "id": 499687559,
+  "center": {
+    "lat": -3.0998715,
+    "lon": 37.3785820
+  },
+  "tags": {
+    "caravans": "no",
+    "drinking_water": "no",
+    "ele": "4666",
+    "is_in": "Kilimanjaro National Park",
+    "is_in:country": "Tanzania",
+    "name": "Barafu Camp",
+    "name:cs": "tábor Barafu",
+    "name:de": "Barafu-Lager",
+    "name:sk": "tábor Barafu",
+    "place": "locality",
+    "power_supply": "no",
+    "shower": "no",
+    "sorting_name:cs": "Barafu",
+    "sorting_name:sk": "Barafu",
+    "tents": "yes",
+    "toilets": "yes",
+    "tourism": "camp_site",
+    "wheelchair": "no",
+    "wikidata": "Q4126733",
+    "wikipedia": "en:Mount Kilimanjaro climbing routes"
+  }
+},
+{
+  "type": "way",
+  "id": 499687567,
+  "center": {
+    "lat": -3.0994072,
+    "lon": 37.3781853
+  },
+  "tags": {
+    "building": "yes",
+    "ele": "4680",
+    "name": "Barafu Hut",
+    "name:cs": "bouda Barafu",
+    "name:de": "Barafu-Hütte",
+    "name:sk": "búda Barafu"
+  }
+},
+{
+  "type": "way",
+  "id": 499699621,
+  "center": {
+    "lat": -3.1569486,
+    "lon": 37.3670937
+  },
+  "tags": {
+    "alt_name": "Lower Mweka Hut",
+    "ele": "3063",
+    "is_in": "Kilimanjaro National Park",
+    "is_in:country": "Tanzania",
+    "name": "Mweka Camp",
+    "name:cs": "tábor Mweka",
+    "name:de": "Mweka-Lager",
+    "name:sk": "tábor Mweka",
+    "place": "locality",
+    "sorting_name:cs": "Mweka",
+    "sorting_name:sk": "Mweka",
+    "tourism": "camp_site",
+    "wheelchair": "no",
+    "wikidata": "Q4126733",
+    "wikipedia": "en:Mount Kilimanjaro climbing routes"
+  }
+},
+{
+  "type": "way",
+  "id": 499700360,
+  "center": {
+    "lat": -3.1318866,
+    "lon": 37.3725451
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Millenium Hut",
+    "name:cs": "bouda Millenium",
+    "name:de": "Millenium-Hütte",
+    "name:sk": "búda Millenium"
+  }
+},
+{
+  "type": "way",
+  "id": 499700363,
+  "center": {
+    "lat": -3.1324199,
+    "lon": 37.3721261
+  },
+  "tags": {
+    "ele": "3810",
+    "is_in": "Kilimanjaro National Park",
+    "is_in:country": "Tanzania",
+    "name": "Millenium Camp",
+    "name:cs": "tábor Millenium",
+    "name:de": "Millenium-Lager",
+    "name:sk": "tábor Millenium",
+    "old_name": "High Camp",
+    "old_name:cs": "Vysoký tábor",
+    "old_name:de": "Höhes Lager",
+    "old_name:sk": "Vysoký tábor",
+    "place": "locality",
+    "sorting_name:cs": "Millenium",
+    "sorting_name:sk": "Millenium",
+    "tourism": "camp_site",
+    "wheelchair": "no",
+    "wikidata": "Q4126733",
+    "wikipedia": "en:Mount Kilimanjaro climbing routes"
+  }
+},
+{
+  "type": "way",
+  "id": 653650607,
+  "center": {
+    "lat": -3.0964006,
+    "lon": 37.3341594
+  },
+  "tags": {
+    "highway": "path",
+    "name": "Barranco Wall",
+    "name:cs": "stěna Barranco",
+    "name:de": "Barranco-Wand",
+    "name:sk": "stena Barranco",
+    "sac_scale": "demanding_mountain_hiking",
+    "source": "Esri World Imagery (Clarity) Beta"
+  }
+},
+{
+  "type": "way",
+  "id": 653650609,
+  "center": {
+    "lat": -3.0941143,
+    "lon": 37.3320265
+  },
+  "tags": {
+    "highway": "path",
+    "name": "Barranco Wall",
+    "name:cs": "stěna Barranco",
+    "name:de": "Barranco-Wand",
+    "name:sk": "stena Barranco",
+    "sac_scale": "demanding_mountain_hiking"
+  }
+},
+{
+  "type": "way",
+  "id": 1223139460,
+  "center": {
+    "lat": -3.0650721,
+    "lon": 37.2763552
+  },
+  "tags": {
+    "aeroway": "helipad",
+    "ele": "3835",
+    "name": "Shira Cave Helipad",
+    "name:cs": "heliport Jeskyně Shira",
+    "name:de": "Shira-Höhle-Hubschrauberlandeplatz",
+    "name:sk": "heliport Jeskyňa Shira",
+    "source": "Bing"
+  }
+}
+
+  ]
+}

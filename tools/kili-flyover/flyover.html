@@ -1,0 +1,209 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="node_modules/maplibre-gl/dist/maplibre-gl.css">
+<style>
+  html, body { margin: 0; height: 100%; background: #0e0d12; overflow: hidden; }
+  #map { position: absolute; inset: 0; }
+  body { font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; color: #f2efe9; }
+  .camp { pointer-events: none; }
+  .camp .in { display: flex; align-items: center; gap: 10px; opacity: 0; transform: translateY(-50%); }
+  .camp .in.flip { flex-direction: row-reverse; transform: translate(calc(-100% + 14px), -50%); }
+  .camp .dot { width: 14px; height: 14px; border-radius: 50%; background: #ffd06b; box-shadow: 0 0 0 4px rgba(255,208,107,.28); flex: none; }
+  .camp .tag { background: rgba(14,13,18,.78); border-radius: 10px; padding: 8px 14px 9px; line-height: 1.15; white-space: nowrap; }
+  .camp .day { font-size: 15px; letter-spacing: .14em; color: #ffd06b; font-weight: 700; }
+  .camp .nm { font-size: 24px; font-weight: 700; }
+  .camp .al { font-size: 19px; color: #cfc9bd; font-variant-numeric: tabular-nums; }
+  .camp.peak .tag { background: #ffd06b; color: #1f1d24; }
+  .camp.peak .day, .camp.peak .al { color: #1f1d24; }
+  .hiker { width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 5px solid #e58a2e; box-shadow: 0 0 22px 6px rgba(255,208,107,.65); }
+  #hud { position: absolute; left: 64px; right: 64px; bottom: 54px; height: 150px; pointer-events: none; }
+  #hud .alt { position: absolute; left: 0; bottom: 104px; font-size: 64px; font-weight: 800; font-variant-numeric: tabular-nums; text-shadow: 0 2px 18px rgba(0,0,0,.6); }
+  #hud .alt small { font-size: 30px; font-weight: 600; margin-left: 6px; }
+  #hud .km { position: absolute; right: 0; bottom: 110px; font-size: 30px; font-weight: 700; font-variant-numeric: tabular-nums; text-shadow: 0 2px 14px rgba(0,0,0,.6); }
+  #prof { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 96px; }
+  #credit { position: absolute; right: 18px; bottom: 12px; font-size: 13px; color: rgba(255,255,255,.75); background: rgba(0,0,0,.35); padding: 3px 8px; border-radius: 4px; }
+  body.port #hud { left: 26px; right: 26px; bottom: 40px; height: 120px; }
+  body.port #hud .alt { font-size: 46px; bottom: 76px; }
+  body.port #hud .alt small { font-size: 22px; }
+  body.port #hud .km { font-size: 22px; bottom: 82px; }
+  body.port #prof { height: 66px; }
+  body.port #credit { font-size: 8px; right: 8px; bottom: 6px; }
+  body.port #title { left: 26px; top: 60px; }
+  body.port #title b { font-size: 36px; }
+  body.port #title span { font-size: 14px; }
+  body.port #shade { height: 300px; }
+  #title { position: absolute; left: 64px; top: 56px; opacity: 0; }
+  #title b { display: block; font-size: 62px; letter-spacing: -.01em; text-shadow: 0 2px 20px rgba(0,0,0,.55); }
+  #title span { display: block; font-size: 26px; letter-spacing: .2em; color: #ffd06b; font-weight: 700; text-shadow: 0 2px 14px rgba(0,0,0,.6); }
+  #shade { position: absolute; inset: auto 0 0 0; height: 340px; background: linear-gradient(transparent, rgba(8,7,10,.72)); pointer-events: none; }
+  #shadeTop { position: absolute; inset: 0 0 auto 0; height: 260px; background: linear-gradient(rgba(8,7,10,.55), transparent); pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="map"></div>
+<div id="shadeTop"></div>
+<div id="shade"></div>
+<div id="title"><span>MACHAME ROUTE · 7 DAYS</span><b>Kilimanjaro 5895 m</b></div>
+<div id="hud">
+  <div class="alt"><span id="alt">1800</span><small>m</small></div>
+  <div class="km"><span id="km">0.0</span> km</div>
+  <svg id="prof" viewBox="0 0 1000 96" preserveAspectRatio="none">
+    <defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd06b"/><stop offset="1" stop-color="#e58a2e" stop-opacity=".55"/></linearGradient>
+      <clipPath id="done"><rect id="doneRect" x="0" y="0" width="0" height="96"/></clipPath></defs>
+    <path id="profBg" fill="rgba(255,255,255,.16)" stroke="rgba(255,255,255,.5)" stroke-width="1.5"/>
+    <path id="profFg" fill="url(#pg)" clip-path="url(#done)"/>
+    <line id="profCur" y1="0" y2="96" stroke="#fff" stroke-width="2.5"/>
+  </svg>
+</div>
+<div id="credit">Imagery © Esri, Maxar, Earthstar Geographics · Terrain: Mapzen/AWS · Trail © OpenStreetMap</div>
+<script src="node_modules/maplibre-gl/dist/maplibre-gl.js"></script>
+<script>
+// Everything visible is a pure function of t (seconds) via window.setFrame(t); the baker seeks frame by frame.
+const W = window;
+// Portrait (phone) render: same CSS sizes at 2x device pixels, camera pulled back so the route still fits the narrow frame.
+const PORT = innerHeight > innerWidth; if (PORT) document.body.classList.add('port');
+const ZO = PORT ? -0.85 : 0;
+const OFFICIAL_KM = 63; // organiser's distance; the OSM line is simplified and skips the walks into camp
+W.ready = (async () => {
+  const D = await (await fetch('data/track.json')).json();
+  const P = D.track, KM = D.km, ELE = D.ele, STOPS = D.stops, TOTAL = KM[KM.length - 1];
+  const SUMMIT_KM = STOPS.find(s => s.name === 'Uhuru Peak').km;
+  // pin the DEM profile to the organiser's camp altitudes so the HUD and the labels agree
+  const offs = STOPS.map(s => [s.km, s.alt - ELE[s.i]]);
+  for (let i = 0; i < ELE.length; i++) { const k = KM[i]; let j = 0; while (j < offs.length - 2 && offs[j + 1][0] < k) j++;
+    const [k0, o0] = offs[j], [k1, o1] = offs[j + 1]; ELE[i] += k1 > k0 ? o0 + (o1 - o0) * Math.max(0, Math.min(1, (k - k0) / (k1 - k0))) : o0; }
+
+  // --- timeline (seconds) ---
+  const T = { intro: 3.0, up: 15.5, hold: 2.6, down: 4.4, outro: 3.5 };
+  T.t1 = T.intro; T.t2 = T.t1 + T.up; T.t3 = T.t2 + T.hold; T.t4 = T.t3 + T.down; T.end = T.t4 + T.outro;
+  W.DURATION = T.end;
+
+  // --- geometry helpers ---
+  const idxAt = km => { let lo = 0, hi = KM.length - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; KM[m] <= km ? lo = m : hi = m; } return lo; };
+  const at = km => { km = Math.max(0, Math.min(TOTAL, km)); const i = idxAt(km), j = Math.min(i + 1, P.length - 1); const f = KM[j] > KM[i] ? (km - KM[i]) / (KM[j] - KM[i]) : 0;
+    return [P[i][0] + (P[j][0] - P[i][0]) * f, P[i][1] + (P[j][1] - P[i][1]) * f, ELE[i] + (ELE[j] - ELE[i]) * f]; };
+  const smooth = (km, w) => { let x = 0, y = 0, n = 0; for (let k = -6; k <= 6; k++) { const p = at(km + k * w / 6); x += p[0]; y += p[1]; n++; } return [x / n, y / n]; };
+  const brg = (a, b) => { const r = Math.PI / 180, dl = (b[0] - a[0]) * r * Math.cos(a[1] * r); return Math.atan2(dl, (b[1] - a[1]) * r) / r; };
+  const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  const lerp = (a, b, f) => a + (b - a) * f;
+  const lerpAng = (a, b, f) => { let d = ((b - a + 540) % 360) - 180; return a + d * f; };
+
+  // hiker km as a function of t: ease in the uphill (slower near the top), fast descent
+  const kmAt = t => {
+    if (t < T.t1) return 0;
+    if (t < T.t2) { const f = (t - T.t1) / T.up; return SUMMIT_KM * (0.5 - Math.cos(Math.PI * Math.pow(f, 0.92)) / 2); }
+    if (t < T.t3) return SUMMIT_KM;
+    if (t < T.t4) return lerp(SUMMIT_KM, TOTAL, ease((t - T.t3) / T.down));
+    return TOTAL;
+  };
+  // pre-smoothed bearing table so the camera never jerks on switchbacks
+  const BR = []; const STEP = 0.05;
+  for (let k = 0; k <= TOTAL; k += STEP) BR.push(brg(smooth(k - 1.8, 1.4), smooth(k + 1.8, 1.4)));
+  for (let pass = 0; pass < 3; pass++) for (let i = 1; i < BR.length; i++) BR[i] = lerpAng(BR[i - 1], BR[i], 0.06);
+  for (let pass = 0; pass < 3; pass++) for (let i = BR.length - 2; i >= 0; i--) BR[i] = lerpAng(BR[i + 1], BR[i], 0.06);
+  const bearingAt = km => BR[Math.max(0, Math.min(BR.length - 1, Math.round(km / STEP)))];
+
+  const WIDE = { center: [37.33, -3.115], zoom: 11.35, pitch: 58, bearing: 12 };
+  const camAt = t => { const c = camAt0(t); c.zoom += ZO; return c; };
+  const camAt0 = t => {
+    const km = kmAt(t);
+    const follow = (kmv, zoom, pitch, off) => ({ center: smooth(kmv + off, 1.0), zoom, pitch, bearing: bearingAt(kmv) });
+    if (t < T.t1) { // establishing shot -> swoop to the gate
+      const f = ease(t / T.t1), a = WIDE, b = follow(0, 12.45, 64, 0.4);
+      return { center: [lerp(a.center[0], b.center[0], f), lerp(a.center[1], b.center[1], f)], zoom: lerp(a.zoom, b.zoom, f), pitch: lerp(a.pitch, b.pitch, f), bearing: lerpAng(a.bearing, b.bearing, f) };
+    }
+    if (t < T.t2) { const f = (t - T.t1) / T.up; return follow(km, lerp(12.45, 13.0, Math.min(1, f / 0.3)) - 0.2 * Math.sin(Math.PI * f), 64, 0.4); }
+    if (t < T.t3) { const f = (t - T.t2) / T.hold, b0 = bearingAt(SUMMIT_KM - 0.01); const s = at(SUMMIT_KM);
+      return { center: [s[0], s[1]], zoom: 13.4 + 0.15 * f, pitch: 66, bearing: b0 + 70 * ease(f) }; }
+    if (t < T.t4) { const f = ease((t - T.t3) / T.down), b0 = bearingAt(SUMMIT_KM - 0.01) + 70; const c = smooth(km, 1.5);
+      return { center: c, zoom: lerp(13.4, 12.3, Math.min(1, f * 1.6)), pitch: 62, bearing: lerpAng(b0, 345, f) }; }
+    const f = ease((t - T.t4) / T.outro), c = smooth(TOTAL, 1.5);
+    return { center: [lerp(c[0], WIDE.center[0], f), lerp(c[1], WIDE.center[1], f)], zoom: lerp(12.3, 11.35, f), pitch: lerp(62, 58, f), bearing: lerpAng(345, WIDE.bearing, f) };
+  };
+
+  // --- map ---
+  const map = new maplibregl.Map({
+    container: 'map', interactive: false, attributionControl: false, fadeDuration: 0, preserveDrawingBuffer: true,
+    maxTileCacheSize: 4000, pixelRatio: devicePixelRatio, center: WIDE.center, zoom: WIDE.zoom, pitch: WIDE.pitch, bearing: WIDE.bearing, maxPitch: 75,
+    style: {
+      version: 8,
+      sources: {
+        sat: { type: 'raster', tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'], tileSize: 256, maxzoom: 17 },
+        dem: { type: 'raster-dem', tiles: ['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'], encoding: 'terrarium', tileSize: 256, maxzoom: 14 },
+        trail: { type: 'geojson', data: { type: 'LineString', coordinates: P } },
+        done: { type: 'geojson', data: { type: 'LineString', coordinates: P.slice(0, 2) } },
+        hiker: { type: 'geojson', data: { type: 'Point', coordinates: P[0] } },
+      },
+      layers: [
+        { id: 'sat', type: 'raster', source: 'sat', paint: { 'raster-saturation': 0.08, 'raster-contrast': 0.08 } },
+        { id: 'trail', type: 'line', source: 'trail', paint: { 'line-color': '#ffffff', 'line-opacity': 0.55, 'line-width': 2.5, 'line-dasharray': [2, 2] } },
+        { id: 'done-glow', type: 'line', source: 'done', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#ffd06b', 'line-width': 14, 'line-opacity': 0.35, 'line-blur': 6 } },
+        { id: 'done', type: 'line', source: 'done', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#ffd06b', 'line-width': 5 } },
+        { id: 'hiker-glow', type: 'circle', source: 'hiker', paint: { 'circle-radius': 26, 'circle-color': '#ffd06b', 'circle-opacity': 0.35, 'circle-blur': 0.8, 'circle-pitch-alignment': 'viewport' } },
+        { id: 'hiker', type: 'circle', source: 'hiker', paint: { 'circle-radius': 9, 'circle-color': '#ffffff', 'circle-stroke-color': '#e58a2e', 'circle-stroke-width': 5, 'circle-pitch-alignment': 'viewport' } },
+      ],
+      sky: { 'sky-color': '#7fa7d6', 'horizon-color': '#dfe9f2', 'fog-color': '#cfdbe6', 'sky-horizon-blend': 0.6, 'horizon-fog-blend': 0.6, 'fog-ground-blend': 0.25, 'atmosphere-blend': 0.6 },
+      terrain: { source: 'dem', exaggeration: 1.35 },
+    },
+  });
+  await new Promise(r => map.once('load', r));
+
+  // camp markers (one per overnight + Lava Tower + summit), language-neutral: day number, name, altitude
+  const shown = [];
+  const seen = new Set();
+  for (const s of STOPS) {
+    const key = s.name + s.day; if (seen.has(s.name) && !s.day) continue; seen.add(s.name);
+    if (s.name === 'Stella Point' || s.name === 'Millennium Camp' || (s.name === 'Barafu Camp' && s.day === 0)) continue;
+    const peak = s.name === 'Uhuru Peak';
+    const el = document.createElement('div'); el.className = 'camp' + (peak ? ' peak' : '');
+    const day = s.day ? `DAY ${s.day}` : (s.name === 'Machame Gate' ? 'START' : '');
+    el.innerHTML = `<div class="in"><div class="dot"></div><div class="tag">${day ? `<div class="day">${day}</div>` : ''}<div class="nm">${s.name}</div><div class="al">${s.alt} m</div></div></div>`;
+    const mk = new maplibregl.Marker({ element: el, anchor: 'left', offset: [-7, 0], opacityWhenCovered: '0' }).setLngLat([s.lon, s.lat]).addTo(map);
+    shown.push({ mk, ll: [s.lon, s.lat], el: el.firstChild, km: s.km, peak, first: s.name === 'Machame Gate', last: s.name === 'Mweka Gate' });
+  }
+
+  // profile in HUD from DEM samples
+  const maxE = 6000, minE = 1400, X = km => km / TOTAL * 1000, Y = e => 92 - (e - minE) / (maxE - minE) * 88;
+  let d = `M0 96`; for (let i = 0; i < P.length; i += 4) d += ` L${X(KM[i]).toFixed(1)} ${Y(ELE[i]).toFixed(1)}`; d += ` L1000 ${Y(ELE[ELE.length - 1]).toFixed(1)} L1000 96 Z`;
+  document.getElementById('profBg').setAttribute('d', d); document.getElementById('profFg').setAttribute('d', d);
+  const kmEl = document.getElementById('km'), altEl = document.getElementById('alt'), title = document.getElementById('title');
+
+  W.setFrame = async t => {
+    const km = kmAt(t), p = at(km), c = camAt(t);
+    map.jumpTo(c);
+    const i = idxAt(km);
+    map.getSource('done').setData({ type: 'LineString', coordinates: [...P.slice(0, i + 1), [p[0], p[1]]] });
+    map.getSource('hiker').setData({ type: 'Point', coordinates: [p[0], p[1]] });
+    const fade = (a, b) => Math.max(0, Math.min(1, (t - a) / (b - a)));
+    const latest = shown.filter(m => m.km - 0.05 <= km && m.km <= SUMMIT_KM + 0.01).pop();
+    for (const m of shown) {
+      let o;
+      if (t < T.t1) o = m.first ? 1 : 0;                                   // intro: only the start
+      else if (t < T.t3) o = m === latest ? 1 : 0;                         // uphill: only the camp just reached
+      else if (t < T.t4) o = m.peak ? 1 : Math.max(0, 1 - fade(T.t3, T.t3 + 0.5)); // descent: summit only
+      else o = ((m.first && !PORT) || m.peak) ? 1 : m.last ? fade(T.t4 - 0.4, T.t4) : 0; // outro: (start,) summit, finish; start overlaps the finish on phones
+      const xy = map.project(m.ll);
+      if (xy.y > innerHeight - (PORT ? 190 : 250)) o = 0; // never under the HUD
+      m.el.classList.toggle('flip', xy.x > innerWidth * (PORT ? 0.5 : 0.72)); // keep the tag inside the frame
+      m.el.style.opacity = o;
+    }
+    altEl.textContent = Math.round(p[2] / 5) * 5;
+    kmEl.textContent = (km / TOTAL * OFFICIAL_KM).toFixed(1);
+    document.getElementById('doneRect').setAttribute('width', X(km));
+    const cx = X(km).toFixed(1); const cur = document.getElementById('profCur'); cur.setAttribute('x1', cx); cur.setAttribute('x2', cx);
+    title.style.opacity = t < 2.4 ? 1 : Math.max(0, 1 - (t - 2.4) / 0.6);
+    for (let k = 0; k < 200; k++) {
+      await new Promise(r => { map.triggerRepaint(); map.once('idle', r); });
+      if (map.areTilesLoaded() && map.isStyleLoaded()) break;
+    }
+    for (const m of shown) m.mk.setLngLat(m.ll); // re-place on the now fully loaded terrain
+    await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+  };
+  W.T = T;
+  return true;
+})();
+</script>
+</body>
+</html>
