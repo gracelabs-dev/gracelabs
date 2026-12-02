@@ -370,7 +370,8 @@ const UPDATES = ((data as { updates?: Update[] }).updates ?? []).map(u => ({ ...
           <p class="k">{T.climbK}</p>
           <h2>{T.climbH}</h2>
           <p class="body">{T.climbP}</p>
-          <figure class="meter" data-level={levelY.toFixed(1)}>
+          <figure class="meter" data-level={levelY.toFixed(1)} data-raised={data.raised} data-goal={data.goal} data-updated={data.updated} data-top={TOP} data-locale={locale}
+            data-line={T.raisedLine('{r}', num(data.goal))} data-small={`${T.height} {a} m · ${T.asOf} {d}`} data-bar={T.bar('{r}', num(data.goal))}>
             <svg viewBox="0 0 600 300" role="img" aria-label={T.raisedLine(num(data.raised), num(data.goal))}>
               <defs>
                 <clipPath id="mtn"><path d={MOUNTAIN} /></clipPath>
@@ -632,12 +633,12 @@ const UPDATES = ((data as { updates?: Update[] }).updates ?? []).map(u => ({ ...
   const meter = document.querySelector<HTMLElement>('.meter');
   const fill = meter?.querySelector<SVGRectElement>('.fill');
   if (meter && fill && !reduce && 'IntersectionObserver' in window) {
-    const level = Number(meter.dataset.level);
     fill.setAttribute('y', '300'); fill.setAttribute('height', '0');
     const mo = new IntersectionObserver(([en]) => {
       if (!en.isIntersecting) return;
       mo.disconnect();
-      const t0 = performance.now(), dur = 1800;
+      meter.dataset.animated = '1';
+      const level = Number(meter.dataset.level), t0 = performance.now(), dur = 1800;
       const step = (now: number) => {
         const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3), y = 300 - e * (300 - level);
         fill.setAttribute('y', String(y)); fill.setAttribute('height', String(300 - y));
@@ -647,6 +648,38 @@ const UPDATES = ((data as { updates?: Update[] }).updates ?? []).map(u => ({ ...
     }, { threshold: 0.5 });
     mo.observe(meter);
   }
+  // Amount raised set through the Kili bot (/raised); used when newer than the one baked into the page.
+  type KiliData = { raised?: { amount: number; at: number } | null; names?: string[] };
+  const applyLive = (det: KiliData) => {
+    // names added with /raised … Name or /name go on the flag after the ones baked into the page
+    const cloth = document.querySelector('.cloth');
+    if (cloth && det.names?.length) {
+      const cid = [...cloth.attributes].find(at => at.name.startsWith('data-astro-cid'))?.name; // scoped styles need it
+      let ul = cloth.querySelector('ul');
+      if (!ul) { cloth.querySelector('.empty')?.remove(); ul = document.createElement('ul'); if (cid) ul.setAttribute(cid, ''); cloth.append(ul); }
+      for (const nm of det.names) {
+        const li = document.createElement('li'), i = ul.children.length;
+        if (cid) li.setAttribute(cid, '');
+        li.textContent = nm; li.style.setProperty('--r', `${((i * 37) % 11) - 5}deg`); ul.append(li);
+      }
+    }
+    const live = det.raised;
+    if (!meter || !fill || !live || live.at < Date.parse(meter.dataset.updated!)) return;
+    const d = meter.dataset, loc = d.locale!, goal = Number(d.goal), top = Number(d.top);
+    const n = (v: number) => loc === 'de-CH' ? v.toLocaleString('de-CH').replace(/’/g, "'") : v.toLocaleString(loc);
+    const pct = Math.min(1, live.amount / goal), level = 300 - pct * (300 - 78);
+    const line = d.line!.replace('{r}', n(live.amount));
+    meter.querySelector('figcaption b')!.textContent = line;
+    meter.querySelector('svg')!.setAttribute('aria-label', line);
+    const when = new Date(live.at).toLocaleDateString(loc, { day: 'numeric', month: 'long', year: 'numeric' });
+    const small = d.small!.replace('{a}', n(Math.round(pct * top))).replace('{d}', when);
+    meter.querySelector('figcaption small')!.textContent = pct > 0 ? small : small.slice(small.indexOf('·') + 2);
+    const bar = document.querySelector('.give-bar b'); if (bar) bar.textContent = d.bar!.replace('{r}', n(live.amount));
+    d.level = level.toFixed(1);
+    if (d.animated || reduce || !('IntersectionObserver' in window)) { fill.setAttribute('y', d.level); fill.setAttribute('height', String(300 - level)); }
+  };
+  const early = (window as unknown as { __kili?: KiliData }).__kili;
+  if (early) applyLive(early); else document.addEventListener('kili:data', e => applyLive((e as CustomEvent<KiliData>).detail), { once: true });
   // Countdown to the start, refreshed in the browser so it never goes stale.
   const cnt = document.querySelector<HTMLElement>('.count');
   if (cnt) {

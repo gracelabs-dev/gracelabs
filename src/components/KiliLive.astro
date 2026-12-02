@@ -103,6 +103,8 @@ const T = {
     const fmt = new Intl.DateTimeFormat(box.dataset.locale, { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
     type Post = { id: number; at: number; text: string; media: { type: 'photo' | 'video'; src: string; poster?: string }[] };
     fetch('/api/updates').then(r => r.ok ? r.json() : null).then((d: { posts?: Post[] } | null) => {
+      // the page picks up the live amount and flag names; kept on window too, since the page script may start later
+      if (d) { (window as unknown as { __kili?: unknown }).__kili = d; document.dispatchEvent(new CustomEvent('kili:data', { detail: d })); }
       const posts = d?.posts ?? [];
       if (!posts.length) return;
       for (const p of posts) {

@@ -86,13 +86,40 @@ async function telegram(req: Request, env: KiliEnv): Promise<Response> {
         else await env.DB.prepare('UPDATE posts SET hidden = 1 WHERE id = ?').bind(last.id).run();
         await say('↩️ Hidden from the page.');
       }
+    } else if (cmd === '/raised') {
+      // amount raised so far, shown on the page without a deploy (newer than kilimanjaro.json wins)
+      const parts = text.split(/\s+/);
+      const arg = parts[1]?.replace(/['’,.]/g, '');
+      const name = parts.slice(2).join(' ').trim().slice(0, 40); // optional: donor's name for the flag
+      if (!arg) {
+        const cur = await raised(env);
+        await say(cur ? `Current: CHF ${cur.amount} (set ${new Date(cur.at).toISOString().slice(0, 10)}). Change it with /raised 1500` : 'Not set here yet; the page uses kilimanjaro.json. Set it with /raised 1500');
+      } else if (!/^\d{1,7}$/.test(arg)) await say('Send a whole number of CHF, e.g. /raised 1500');
+      else {
+        const now = Date.now();
+        await env.DB.batch([
+          env.DB.prepare("INSERT INTO meta (key, value) VALUES ('raised', ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value").bind(arg),
+          env.DB.prepare("INSERT INTO meta (key, value) VALUES ('raised_at', ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value").bind(String(now)),
+        ]);
+        if (name) await addName(env, name);
+        await say(`✅ CHF ${arg} raised${name ? `, 🏳️ ${name} is on the flag` : ''}. The page shows it within a minute.`);
+      }
+    } else if (cmd === '/name' || cmd === '/unname') {
+      const name = text.split(/\s+/).slice(1).join(' ').trim().slice(0, 40);
+      if (!name) await say(`Usage: ${cmd} Anna`);
+      else if (cmd === '/name') { await addName(env, name); await say(`🏳️ ${name} is on the flag.`); }
+      else {
+        const list = await names(env), i = list.lastIndexOf(name);
+        if (i < 0) await say(`"${name}" isn't among the names added here: ${list.join(', ') || 'none'}. Names in kilimanjaro.json are changed there.`);
+        else { list.splice(i, 1); await saveNames(env, list); await say(`Removed ${name} from the flag.`); }
+      }
     } else if (cmd === '/list') {
       const { results } = await env.DB.prepare('SELECT id, created_at, type, caption FROM posts WHERE hidden = 0 ORDER BY id DESC LIMIT 10').all<{ id: number; created_at: number; type: string; caption: string }>();
       await say(results.length
         ? results.map(r => `#${r.id} ${new Date(r.created_at).toISOString().slice(5, 16).replace('T', ' ')} ${r.type}: ${(r.caption || '–').slice(0, 50)}`).join('\n')
         : 'No posts yet.');
     } else {
-      await say('Send a photo or video with a caption, or plain text. /undo hides the last post, /list shows the latest ones.');
+      await say('Send a photo or video with a caption, or plain text. /undo hides the last post, /list shows the latest ones, /raised 1500 sets the amount raised (/raised 1500 Anna also puts Anna on the flag), /name Anna and /unname Anna change the flag.');
     }
     return new Response('ok');
   }
@@ -176,8 +203,24 @@ async function posts(env: KiliEnv, since = 0, limit = 200): Promise<Post[]> {
   return out.reverse();
 }
 
+async function raised(env: KiliEnv): Promise<{ amount: number; at: number } | null> {
+  const { results } = await env.DB.prepare("SELECT key, value FROM meta WHERE key IN ('raised', 'raised_at')").all<{ key: string; value: string }>();
+  const m = Object.fromEntries(results.map(r => [r.key, r.value]));
+  return m.raised ? { amount: Number(m.raised), at: Number(m.raised_at) } : null;
+}
+
+// names added through the bot; shown on the flag after the ones in kilimanjaro.json
+async function names(env: KiliEnv): Promise<string[]> {
+  const v = (await env.DB.prepare("SELECT value FROM meta WHERE key = 'names'").first<{ value: string }>())?.value;
+  return v ? JSON.parse(v) : [];
+}
+async function saveNames(env: KiliEnv, list: string[]) {
+  await env.DB.prepare("INSERT INTO meta (key, value) VALUES ('names', ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value").bind(JSON.stringify(list)).run();
+}
+async function addName(env: KiliEnv, name: string) { await saveNames(env, [...await names(env), name]); }
+
 async function updates(env: KiliEnv): Promise<Response> {
-  return json({ posts: await posts(env) }, 200, { 'Cache-Control': 'public, max-age=60' });
+  return json({ posts: await posts(env), raised: await raised(env), names: await names(env) }, 200, { 'Cache-Control': 'public, max-age=60' });
 }
 
 async function media(req: Request, env: KiliEnv, key: string): Promise<Response> {
