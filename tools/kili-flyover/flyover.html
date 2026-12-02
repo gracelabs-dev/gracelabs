@@ -100,9 +100,9 @@ W.ready = (async () => {
   };
   // pre-smoothed bearing table so the camera never jerks on switchbacks
   const BR = []; const STEP = 0.05;
-  for (let k = 0; k <= TOTAL; k += STEP) BR.push(brg(smooth(k - 1.8, 1.4), smooth(k + 1.8, 1.4)));
-  for (let pass = 0; pass < 3; pass++) for (let i = 1; i < BR.length; i++) BR[i] = lerpAng(BR[i - 1], BR[i], 0.06);
-  for (let pass = 0; pass < 3; pass++) for (let i = BR.length - 2; i >= 0; i--) BR[i] = lerpAng(BR[i + 1], BR[i], 0.06);
+  for (let k = 0; k <= TOTAL; k += STEP) BR.push(brg(smooth(k - 3, 2.4), smooth(k + 3, 2.4)));
+  for (let pass = 0; pass < 3; pass++) for (let i = 1; i < BR.length; i++) BR[i] = lerpAng(BR[i - 1], BR[i], 0.035);
+  for (let pass = 0; pass < 3; pass++) for (let i = BR.length - 2; i >= 0; i--) BR[i] = lerpAng(BR[i + 1], BR[i], 0.035);
   const bearingAt = km => BR[Math.max(0, Math.min(BR.length - 1, Math.round(km / STEP)))];
 
   const WIDE = { center: [37.33, -3.115], zoom: 11.35, pitch: 58, bearing: 12 };
@@ -160,9 +160,15 @@ W.ready = (async () => {
     const el = document.createElement('div'); el.className = 'camp' + (peak ? ' peak' : '');
     const day = s.day ? `DAY ${s.day}` : (s.name === 'Machame Gate' ? 'START' : '');
     el.innerHTML = `<div class="in"><div class="dot"></div><div class="tag">${day ? `<div class="day">${day}</div>` : ''}<div class="nm">${s.name}</div><div class="al">${s.alt} m</div></div></div>`;
-    const mk = new maplibregl.Marker({ element: el, anchor: 'left', offset: [-7, 0], opacityWhenCovered: '0' }).setLngLat([s.lon, s.lat]).addTo(map);
+    const mk = new maplibregl.Marker({ element: el, anchor: 'left', offset: [-7, 0], opacityWhenCovered: '1' }).setLngLat([s.lon, s.lat]).addTo(map);
     shown.push({ mk, ll: [s.lon, s.lat], el: el.firstChild, km: s.km, peak, first: s.name === 'Machame Gate', last: s.name === 'Mweka Gate' });
   }
+
+  // when the hiker reaches each label; a label stays pinned to its spot from then until two camps later
+  const reachT = km => { if (km <= 0.05) return -1; for (let t = 0; t <= T.t2; t += 1 / 120) if (kmAt(t) >= km - 0.05) return t; return T.t2; };
+  const up = shown.filter(m => m.km <= SUMMIT_KM + 0.01).sort((a, b) => a.km - b.km);
+  up.forEach((m, j) => { m.t0 = reachT(m.km); });
+  up.forEach((m, j) => { m.t1 = m.peak ? 1e9 : (up[j + 2] ? up[j + 2].t0 : 1e9); });
 
   // profile in HUD from DEM samples
   const maxE = 6000, minE = 1400, X = km => km / TOTAL * 1000, Y = e => 92 - (e - minE) / (maxE - minE) * 88;
@@ -177,17 +183,18 @@ W.ready = (async () => {
     map.getSource('done').setData({ type: 'LineString', coordinates: [...P.slice(0, i + 1), [p[0], p[1]]] });
     map.getSource('hiker').setData({ type: 'Point', coordinates: [p[0], p[1]] });
     const fade = (a, b) => Math.max(0, Math.min(1, (t - a) / (b - a)));
-    const latest = shown.filter(m => m.km - 0.05 <= km && m.km <= SUMMIT_KM + 0.01).pop();
+    const upO = (m, tt) => m.t0 === undefined ? 0 : (m.t0 < 0 ? 1 : fade(m.t0, m.t0 + 0.5)) * (1 - Math.max(0, Math.min(1, (tt - m.t1) / 0.5)));
     for (const m of shown) {
       let o;
-      if (t < T.t1) o = m.first ? 1 : 0;                                   // intro: only the start
-      else if (t < T.t3) o = m === latest ? 1 : 0;                         // uphill: only the camp just reached
-      else if (t < T.t4) o = m.peak ? 1 : Math.max(0, 1 - fade(T.t3, T.t3 + 0.5)); // descent: summit only
-      else o = ((m.first && !PORT) || m.peak) ? 1 : m.last ? fade(T.t4 - 0.4, T.t4) : 0; // outro: (start,) summit, finish; start overlaps the finish on phones
+      if (t < T.t3) o = upO(m, t);                                                  // pinned from arrival, fades out two camps later
+      else if (m.peak) o = 1;
+      else if (t < T.t4 - 0.4) o = upO(m, T.t3) * (1 - fade(T.t3, T.t3 + 0.5));    // descent: summit only
+      else o = (m.last || (m.first && !PORT)) ? fade(T.t4 - 0.4, T.t4 + 0.1) : 0;   // outro: (start,) summit, finish
       const xy = map.project(m.ll);
-      if (xy.y > innerHeight - (PORT ? 190 : 250)) o = 0; // never under the HUD
-      m.el.classList.toggle('flip', xy.x > innerWidth * (PORT ? 0.5 : 0.72)); // keep the tag inside the frame
-      m.el.style.opacity = o;
+      o *= Math.max(0, Math.min(1, (innerHeight - (PORT ? 170 : 220) - xy.y) / 80)); // soft fade above the HUD
+      if (o > 0 && m.side === undefined) m.side = xy.x > innerWidth * 0.55;          // pick a side once, then keep it
+      if (m.side !== undefined) m.el.classList.toggle('flip', m.side);
+      m.el.style.opacity = o.toFixed(3);
     }
     altEl.textContent = Math.round(p[2] / 5) * 5;
     kmEl.textContent = (km / TOTAL * OFFICIAL_KM).toFixed(1);

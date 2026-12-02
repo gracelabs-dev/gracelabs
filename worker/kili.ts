@@ -1,6 +1,6 @@
 // Kilimanjaro live updates: Daniel posts from his phone through the Telegram bot, the page reads /api/updates,
 // subscribers get one email digest per day (cron) with double opt-in.
-//   POST /api/telegram            webhook (secret header + only TELEGRAM_CHAT_ID)
+//   POST /api/telegram            webhook of the Kili bot (secret header + only KILI_CHAT_ID)
 //   GET  /api/updates             visible posts, newest first
 //   GET  /kilimanjaro/live/<key>  media from R2 (Range-aware for Safari video)
 //   POST /api/subscribe           { email, lang, hp } → confirmation email
@@ -12,8 +12,9 @@ export interface KiliEnv {
   NEWS_FROM: string;
   SITE_URL: string;
   RESEND_API_KEY?: string;
-  TELEGRAM_BOT_TOKEN?: string;
-  TELEGRAM_CHAT_ID?: string;
+  // own bot, separate from the Studio bot that the client portal uses
+  KILI_BOT_TOKEN?: string;
+  KILI_CHAT_ID?: string;
   TELEGRAM_WEBHOOK_SECRET?: string;
   DRY_RUN?: string;
 }
@@ -56,14 +57,15 @@ function same(a: string, b: string) {
 
 async function telegram(req: Request, env: KiliEnv): Promise<Response> {
   if (req.method !== 'POST') return new Response(null, { status: 405 });
-  if (!env.TELEGRAM_WEBHOOK_SECRET || !env.TELEGRAM_CHAT_ID) return new Response('not configured', { status: 503 });
+  if (!env.TELEGRAM_WEBHOOK_SECRET || !env.KILI_BOT_TOKEN) return new Response('not configured', { status: 503 });
   if (!same(req.headers.get('x-telegram-bot-api-secret-token') ?? '', env.TELEGRAM_WEBHOOK_SECRET)) return new Response(null, { status: 403 });
   let update: { message?: TgMsg; edited_message?: TgMsg };
   try { update = await req.json(); } catch { return new Response(null, { status: 400 }); }
   const edited = update.edited_message;
   const msg = update.message ?? edited;
   // anything we don't handle still gets 200, otherwise Telegram keeps retrying it
-  if (!msg || String(msg.chat?.id) !== String(env.TELEGRAM_CHAT_ID)) return new Response('ok');
+  if (msg && !env.KILI_CHAT_ID) { await reply(env, `Setup: this chat's ID is ${msg.chat.id}`, msg.chat.id); return new Response('ok'); } // first run: tell Daniel the ID to store
+  if (!msg || String(msg.chat?.id) !== String(env.KILI_CHAT_ID)) return new Response('ok');
   const say = (text: string) => reply(env, text);
 
   if (edited) {
@@ -131,10 +133,10 @@ async function telegram(req: Request, env: KiliEnv): Promise<Response> {
 }
 
 async function store(env: KiliEnv, f: TgFile, type: string): Promise<string> {
-  const api = `https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}`;
+  const api = `https://api.telegram.org/bot${env.KILI_BOT_TOKEN}`;
   const info = await (await fetch(`${api}/getFile?file_id=${encodeURIComponent(f.file_id)}`)).json<{ ok: boolean; result?: { file_path: string } }>();
   if (!info.ok || !info.result) throw new Error('getFile failed');
-  const res = await fetch(`https://api.telegram.org/file/bot${env.TELEGRAM_BOT_TOKEN}/${info.result.file_path}`);
+  const res = await fetch(`https://api.telegram.org/file/bot${env.KILI_BOT_TOKEN}/${info.result.file_path}`);
   if (!res.ok) throw new Error(`download ${res.status}`);
   const ext = (info.result.file_path.split('.').pop() ?? (type === 'video' ? 'mp4' : 'jpg')).toLowerCase();
   const key = `${new Date().toISOString().slice(0, 10)}/${token().slice(0, 16)}.${ext}`;
@@ -143,12 +145,12 @@ async function store(env: KiliEnv, f: TgFile, type: string): Promise<string> {
   return key;
 }
 
-async function reply(env: KiliEnv, text: string) {
+async function reply(env: KiliEnv, text: string, chatId: string | number | undefined = env.KILI_CHAT_ID) {
   if (env.DRY_RUN === '1') { console.log('[dry run] bot would reply:', text); return; }
-  if (!env.TELEGRAM_BOT_TOKEN) return;
-  await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
+  if (!env.KILI_BOT_TOKEN || !chatId) return;
+  await fetch(`https://api.telegram.org/bot${env.KILI_BOT_TOKEN}/sendMessage`, {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ chat_id: env.TELEGRAM_CHAT_ID, text, disable_web_page_preview: true }),
+    body: JSON.stringify({ chat_id: chatId, text, disable_web_page_preview: true }),
   });
 }
 

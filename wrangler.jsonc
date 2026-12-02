@@ -32,5 +32,6 @@
   ]
   // Secrets (set with `npx wrangler secret put NAME`, never committed):
   //   RESEND_API_KEY, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, WHATSAPP_NUMBER (international format, no +),
-  //   TELEGRAM_WEBHOOK_SECRET (random string, also passed to setWebhook as secret_token)
+  //   KILI_BOT_TOKEN, KILI_CHAT_ID (own Kilimanjaro bot; never the Studio bot, the portal owns its webhook),
+  //   TELEGRAM_WEBHOOK_SECRET (random string, also passed to setWebhook of the Kili bot as secret_token)
 }
