@@ -31,7 +31,7 @@ export const META: Record<Lang, { title: string; description: string }> = {
   },
   hu: {
     title: 'Grace Labs · A te informatikusod',
-    description: 'IT-támogatás, weboldalak, appok és MI-tanácsadás, plusz fotó és videó. Ügynökségi minőség, a pénztárcádhoz igazítva. Gergely Dániel, Svájc.',
+    description: 'IT-támogatás, weboldalak, appok és AI-tanácsadás, plusz fotó és videó. Ügynökségi minőség, a pénztárcádhoz igazítva. Gergely Dániel, Svájc.',
   },
 };
 
