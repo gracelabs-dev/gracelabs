@@ -1,7 +1,7 @@
 {
  "en": {
   "headline": "Your tech person.",
-  "sub": "Agency quality at a price that fits. IT help, websites and apps, plus photo and video.",
+  "sub": "Agency quality at a price that fits. Websites, apps and AI.",
   "btn1": "Tell me what you need",
   "btn2": "What I do",
   "heroNote": "Can't afford an agency? That's exactly who I'm here for. Just ask, and we'll find what fits.",
@@ -27,19 +27,19 @@
   ],
   "cards": [
    {
-    "kicker": "Websites & apps",
+    "kicker": "Websites, apps & AI",
     "head": "Built for you.",
-    "line": "A website, an app or a small tool that saves you time. I design and build it, then take care of hosting and the domain name, so you don't have to.",
+    "line": "A website, an app or an AI solution that takes routine work off your hands. I design and build it, then take care of hosting and the domain name, so you don't have to.",
     "items": [
      "Website design & build",
      "Mobile & web apps",
-     "Custom tools & automation",
+     "AI solutions & automation",
      "Hosting, domain & email",
      "Updates & care"
     ],
     "asks": [
      "I'd love a website for my pottery.",
-     "Can we stop doing this in Excel?"
+     "How could AI help me and my business?"
     ]
    },
    {
@@ -110,7 +110,7 @@
   "cat_fun": "My own projects",
   "searchPh": "Search: website, AI, app, game…",
   "noResults": "Nothing found. Try another word.",
-  "cat_photo": "Photography",
+  "cat_photo": "Photo & video",
   "replyNote": "I reply within 24 hours, usually much faster.",
   "altLabel": "Prefer to chat?",
   "waBtn": "Message me on WhatsApp",
@@ -308,7 +308,7 @@
  },
  "de": {
   "headline": "Dein Tech-Mensch.",
-  "sub": "Agenturqualität zu einem Preis, der passt. IT-Hilfe, Websites und Apps, dazu Foto und Video.",
+  "sub": "Agenturqualität zu einem Preis, der passt. Websites, Apps und KI.",
   "btn1": "Erzähl mir, was du brauchst",
   "btn2": "Was ich mache",
   "heroNote": "Eine Agentur liegt nicht drin? Genau für dich bin ich da. Frag einfach, wir finden, was passt.",
@@ -334,19 +334,19 @@
   ],
   "cards": [
    {
-    "kicker": "Websites & Apps",
+    "kicker": "Websites, Apps & KI",
     "head": "Für dich gebaut.",
-    "line": "Eine Website, eine App oder ein kleines Tool, das dir Zeit spart. Ich gestalte und baue es und kümmere mich um Hosting und Domain, damit du es nicht musst.",
+    "line": "Eine Website, eine App oder eine KI-Lösung, die dir Routinearbeit abnimmt. Ich gestalte und baue sie und kümmere mich um Hosting und Domain, damit du es nicht musst.",
     "items": [
      "Webdesign & Umsetzung",
      "Mobile & Web-Apps",
-     "Eigene Tools & Automatisierung",
+     "KI-Lösungen & Automatisierung",
      "Hosting, Domain & E-Mail",
      "Updates & Pflege"
     ],
     "asks": [
      "Ich hätte gern eine Website für meine Töpferei.",
-     "Können wir aufhören, das in Excel zu machen?"
+     "Wie könnte KI mir und meinem Betrieb helfen?"
     ]
    },
    {
@@ -417,7 +417,7 @@
   "cat_fun": "Eigene Projekte",
   "searchPh": "Suchen: Website, KI, App, Spiel…",
   "noResults": "Nichts gefunden. Versuch ein anderes Wort.",
-  "cat_photo": "Fotografie",
+  "cat_photo": "Foto & Video",
   "replyNote": "Ich antworte innert 24 Stunden, meistens viel schneller.",
   "altLabel": "Lieber chatten?",
   "waBtn": "Schreib mir auf WhatsApp",
@@ -615,7 +615,7 @@
  },
  "hu": {
   "headline": "A te informatikusod.",
-  "sub": "Ügynökségi minőség, a pénztárcádhoz igazítva. IT-segítség, weboldalak és appok, plusz fotó és videó.",
+  "sub": "Ügynökségi minőség, a pénztárcádhoz igazítva. Weboldalak, appok és MI.",
   "btn1": "Mondd el, mire van szükséged",
   "btn2": "Miben segítek",
   "heroNote": "Nem fér bele egy ügynökség? Pont neked szeretnék segíteni. Kérdezz bátran, és megtaláljuk, ami neked jó.",
@@ -641,19 +641,19 @@
   ],
   "cards": [
    {
-    "kicker": "Weboldalak és appok",
+    "kicker": "Weboldalak, appok és MI",
     "head": "Neked készül.",
-    "line": "Weboldal, app vagy egy kis eszköz, ami időt spórol neked. Megtervezem és elkészítem, a tárhelyet és a domaint pedig én intézem, hogy neked ne kelljen.",
+    "line": "Weboldal, app vagy egy MI-megoldás, ami leveszi a válladról a rutinmunkát. Megtervezem és elkészítem, a tárhelyet és a domaint pedig én intézem, hogy neked ne kelljen.",
     "items": [
      "Weboldaltervezés és -fejlesztés",
      "Mobil- és webes appok",
-     "Egyedi eszközök és automatizálás",
+     "MI-megoldások és automatizálás",
      "Tárhely, domain és e-mail",
      "Frissítések és karbantartás"
     ],
     "asks": [
      "Szeretnék egy weboldalt a fazekasműhelyemnek.",
-     "Meg tudnánk oldani, hogy ne Excelben csináljuk?"
+     "Hogyan segíthetne az MI nekem és a vállalkozásomnak?"
     ]
    },
    {
@@ -724,7 +724,7 @@
   "cat_fun": "Saját projektek",
   "searchPh": "Keresés: weboldal, MI, app, játék…",
   "noResults": "Nincs találat. Próbálj egy másik szót.",
-  "cat_photo": "Fotózás",
+  "cat_photo": "Fotó és videó",
   "replyNote": "24 órán belül válaszolok, általában sokkal hamarabb.",
   "altLabel": "Inkább chatelnél?",
   "waBtn": "Írj nekem WhatsAppon",

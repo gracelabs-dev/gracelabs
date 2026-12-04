@@ -139,23 +139,22 @@
      "hu": "A saját kávézónk: két testvéremmel nyitottuk meg a Bros Cafét Budapesten."
     },
     "need": {
-     "en": "A website that feels like the cafe, plus a digital loyalty card for regulars.",
-     "de": "Eine Website, die sich anfühlt wie das Café, dazu eine digitale Treuekarte für Stammgäste.",
-     "hu": "Egy weboldal, amely olyan, mint maga a kávézó, és egy digitális törzsvásárlói kártya a visszatérő vendégeknek."
+     "en": "A new website that feels like the cafe, where guests can also book a private evening, order delivery and collect stamps on a digital loyalty card.",
+     "de": "Eine neue Website, die sich anfühlt wie das Café, auf der Gäste auch einen privaten Abend buchen, Lieferungen bestellen und auf einer digitalen Treuekarte Stempel sammeln können.",
+     "hu": "Egy új weboldal, amely olyan, mint maga a kávézó, ahol a vendégek privát estét is foglalhatnak, kiszállítást rendelhetnek, és digitális hűségkártyán gyűjthetnek pecséteket."
     },
     "did": {
-     "en": "Designed and built the site in Hungarian and English, set up hosting, and created an Apple Wallet loyalty card.",
-     "de": "Die Website auf Ungarisch und Englisch gestaltet und gebaut, das Hosting eingerichtet und eine Treuekarte für Apple Wallet erstellt.",
-     "hu": "Megterveztem és megépítettem az oldalt magyarul és angolul, beállítottam a tárhelyet, és készítettem egy Apple Wallet törzsvásárlói kártyát."
+     "en": "Designed and built the new site in Hungarian and English, with After Hours bookings, delivery orders, an Apple Wallet loyalty card and an admin for the team with live sales, all running on Cloudflare.",
+     "de": "Die neue Website auf Ungarisch und Englisch gestaltet und gebaut, mit Buchungen für After Hours, Lieferbestellungen, einer Treuekarte für Apple Wallet und einem Admin-Bereich mit Live-Umsätzen fürs Team, alles auf Cloudflare.",
+     "hu": "Megterveztem és megépítettem az új oldalt magyarul és angolul, After Hours foglalással, kiszállítási rendeléssel, Apple Wallet hűségkártyával és élő forgalmat mutató admin felülettel a csapatnak, mindezt Cloudflare-en."
     }
    },
    "cat": "others",
-   "tags": "website cafe coffee loyalty wallet budapest hungarian"
+   "tags": "website cafe coffee loyalty wallet budapest hungarian delivery booking after hours admin"
   },
   {
    "title": "Workman",
    "bg": "linear-gradient(135deg,#9fb8c8,#3d5566)",
-   "soon": true,
    "kind": {
     "en": "Website",
     "de": "Website",
@@ -173,13 +172,15 @@
      "hu": "Weboldal egy új vállalkozásnak, ahol minden megbízás esélyt is ad embereknek, hogy visszataláljanak a munka világába."
     },
     "did": {
-     "en": "In progress: a warm, simple site in German, with design, hosting and domain taken care of.",
-     "de": "In Arbeit: eine warme, einfache Website auf Deutsch, inklusive Design, Hosting und Domain.",
-     "hu": "Folyamatban: egy barátságos, egyszerű német nyelvű oldal, a dizájntól a tárhelyen át a domainig mindennel."
+     "en": "Designed and built a warm, simple site in German, with hosting and domain taken care of. The team updates their own contact details and projects through my client portal.",
+     "de": "Eine warme, einfache Website auf Deutsch gestaltet und gebaut, inklusive Hosting und Domain. Kontaktdaten und Projekte pflegt das Team selbst über mein Kundenportal.",
+     "hu": "Megterveztem és megépítettem egy barátságos, egyszerű német nyelvű oldalt, a tárhellyel és a domainnel együtt. Az elérhetőségeket és a projekteket a csapat maga frissíti az ügyfélportálomon keresztül."
     }
    },
    "cat": "others",
-   "tags": "website craftsman handwerker social business german"
+   "tags": "website craftsman handwerker social business german",
+   "img": "/img/workman.jpg",
+   "link": "https://workman-gmbh.ch"
   },
   {
    "title": "Soar in Spirit",
@@ -268,6 +269,90 @@
    "tags": "app ipad ios swift meal planning recipes shopping family"
   },
   {
+   "title": "Workman shoot",
+   "titles": {
+    "en": "Workman photo shoot",
+    "de": "Fotoshooting Workman",
+    "hu": "Workman fotózás"
+   },
+   "cat": "photo",
+   "img": "/img/workman-shoot.jpg",
+   "link": "https://workman-gmbh.ch",
+   "tags": "photo photography video film image film shoot craftsman handwerker workshop team workman",
+   "kind": {
+    "en": "Photos & image film",
+    "de": "Fotos & Imagefilm",
+    "hu": "Fotók és imázsfilm"
+   },
+   "story": {
+    "forWho": {
+     "en": "Workman, craftsmen with heart, for their new website.",
+     "de": "Workman, Handwerker mit Herz, für ihre neue Website.",
+     "hu": "Workman, mesteremberek szívvel, az új weboldalukhoz."
+    },
+    "need": {
+     "en": "Real pictures of the team at work instead of stock photos.",
+     "de": "Echte Bilder vom Team bei der Arbeit statt Stockfotos.",
+     "hu": "Valódi képek a csapatról munka közben, stockfotók helyett."
+    },
+    "did": {
+     "en": "Spent a day with the team in the workshop, took the photos and filmed, then edited a short image film.",
+     "de": "Einen Tag mit dem Team in der Werkstatt verbracht, fotografiert und gefilmt und daraus einen kurzen Imagefilm geschnitten.",
+     "hu": "Egy napot töltöttem a csapattal a műhelyben, fotóztam és filmeztem, majd egy rövid imázsfilmet vágtam belőle."
+    }
+   },
+   "video": {
+    "src": "/video/workman-imagefilm.mp4",
+    "poster": "/img/workman-imagefilm-poster.jpg"
+   },
+   "gallery": [
+    "/img/workman-shoot/team.jpg",
+    "/img/workman-shoot/saw.jpg",
+    "/img/workman-shoot/measure.jpg",
+    "/img/workman-shoot/board.jpg",
+    "/img/workman-shoot/talk.jpg",
+    "/img/workman-shoot/carry.jpg"
+   ]
+  },
+  {
+   "title": "Ticino weekend 2022",
+   "titles": {
+    "en": "Ticino weekend 2022",
+    "de": "Tessin-Wochenende 2022",
+    "hu": "Ticinói hétvége 2022"
+   },
+   "cat": "photo",
+   "img": "/img/tessin-2022.jpg",
+   "tags": "video film drone highlight trip travel ticino tessin dam lake mountains youth group forumg",
+   "kind": {
+    "en": "Highlight video",
+    "de": "Highlight-Video",
+    "hu": "Összefoglaló videó"
+   },
+   "story": {
+    "forWho": {
+     "en": "The youth group of ForumG Solothurn, on their Ascension weekend in Ticino (2022).",
+     "de": "Die Jugendgruppe des ForumG Solothurn, an ihrem Auffahrtswochenende im Tessin (2022).",
+     "hu": "A solothurni ForumG ifjúsági csoportja, a mennybemenetel-napi hétvégéjükön Ticinóban (2022)."
+    },
+    "need": {
+     "en": "A video that brings back the weekend: the dam, the lake and the mountains.",
+     "de": "Ein Video, das das Wochenende zurückbringt: die Staumauer, der See und die Berge.",
+     "hu": "Egy videó, amely visszahozza a hétvégét: a gát, a tó és a hegyek."
+    },
+    "did": {
+     "en": "Filmed the weekend with camera and drone and edited a highlight video for the group. Here is a short cut of the scenery.",
+     "de": "Das Wochenende mit Kamera und Drohne gefilmt und ein Highlight-Video für die Gruppe geschnitten. Hier ein kurzer Zusammenschnitt der Landschaft.",
+     "hu": "Kamerával és drónnal filmeztem a hétvégét, és összefoglaló videót vágtam a csoportnak. Itt egy rövid válogatás a tájról."
+    }
+   },
+   "video": {
+    "src": "/video/tessin-2022.mp4",
+    "poster": "/img/tessin-2022-poster.jpg",
+    "loop": true
+   }
+  },
+  {
    "title": "Ticino weekend",
    "cat": "photo",
    "tags": "photo photography trip travel ticino tessin lake maggiore youth group forumg",
@@ -303,9 +388,9 @@
    ],
    "img": "/img/loco-cover.jpg",
    "titles": {
-    "en": "Ticino weekend",
-    "de": "Wochenende im Tessin",
-    "hu": "Ticinói hétvége"
+    "en": "Ticino weekend 2019",
+    "de": "Tessin-Wochenende 2019",
+    "hu": "Ticinói hétvége 2019"
    }
   }
  ]

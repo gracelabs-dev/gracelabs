@@ -4,6 +4,7 @@ type Seg = { a: Pt; b: Pt; c: string; w: number };
 type WorkItem = {
   title: string; cat: string; img?: string; bg?: string; link?: string; soon?: boolean; tags?: string;
   kind: Record<string, string>; story: { forWho: string; need: string; did: string }; gallery?: string[];
+  video?: { src: string; poster: string; loop?: boolean };
 };
 type Data = { lang: string; t: Record<string, string>; cats: Record<string, string>; plans: Record<string, string>; work: WorkItem[] };
 
@@ -147,7 +148,12 @@ export function initHome() {
     const w = data.work[i], t = data.t, st = w.story;
     const row = (k: string, v: string) => (v ? `<div><dt>${t[k]}</dt><dd>${esc(v)}</dd></div>` : '');
     dlg.style.setProperty('--c', c);
-    dlg.querySelector('.body')!.innerHTML = `<div class="ph" style="--bg:${bgOf(w)}"></div><div class="in">
+    const v = w.video;
+    // silent loops play on their own; films with sound wait for a tap
+    const top = v
+      ? `<video class="vid" src="${v.src}" poster="${v.poster}" playsinline preload="metadata" ${v.loop && !reduced ? 'autoplay muted loop' : v.loop ? 'muted loop controls' : 'controls'}></video>`
+      : `<div class="ph" style="--bg:${bgOf(w)}"></div>`;
+    dlg.querySelector('.body')!.innerHTML = `${top}<div class="in">
       <div class="k">${esc(w.kind[data.lang])}${w.soon ? ' · ' + t.soon : ''}</div><h3 id="story-title">${esc(w.title)}</h3>
       <dl>${row('stFor', st.forWho)}${row('stNeed', st.need)}${row('stDid', st.did)}</dl>
       ${w.gallery?.length ? `<div class="gal">${w.gallery.map(src => `<img src="${src}" loading="lazy" alt="${esc(w.title)}">`).join('')}</div>` : ''}
@@ -171,6 +177,7 @@ export function initHome() {
   }));
   dlg.querySelector<HTMLButtonElement>('.x')!.addEventListener('click', () => dlg.close());
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener('close', () => dlg.querySelector('video')?.pause());
 
   /* ---------- contact form ---------- */
   const form = q<HTMLFormElement>('.d-letter');
