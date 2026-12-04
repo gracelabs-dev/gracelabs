@@ -14,7 +14,7 @@ export const SITE = {
   github: 'https://github.com/Danielgergely',
   cfBeacon: '97a7ba0ae75a46dfb5215a8cbf17cb39', // Cloudflare Web Analytics site token (public); empty = no beacon
   tracker: 'https://portal.gracelabs.dev/t.js', // own statistics (visits, contact clicks); empty = off
-  game: 'https://66.broscafe.hu', // becomes https://66.gracelabs.dev once the game has moved
+  game: 'https://66.gracelabs.dev',
 };
 
 export const LANGS = ['en', 'de', 'hu'] as const;
