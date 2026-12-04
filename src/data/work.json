@@ -1,8 +1,8 @@
 {
  "cats": [
-  "work",
   "others",
   "photo",
+  "work",
   "fun"
  ],
  "items": [
@@ -12,7 +12,7 @@
    "kind": {
     "en": "AI chat assistant",
     "de": "KI-Chat-Assistent",
-    "hu": "MI-csevegőasszisztens"
+    "hu": "AI-csevegőasszisztens"
    },
    "story": {
     "forWho": {
@@ -23,7 +23,7 @@
     "need": {
      "en": "An AI assistant that knows the company’s own documents, while every employee only sees what they are allowed to see.",
      "de": "Ein KI-Assistent, der die firmeneigenen Dokumente kennt, wobei alle Mitarbeitenden nur sehen, was sie sehen dürfen.",
-     "hu": "Egy MI-asszisztens, amely ismeri a cég saját dokumentumait, miközben minden munkatárs csak azt látja, amit láthat."
+     "hu": "Egy AI-asszisztens, amely ismeri a cég saját dokumentumait, miközben minden munkatárs csak azt látja, amit láthat."
     },
     "did": {
      "en": "Built a secure retrieval system (RAG) behind the company chat assistant, with permission-aware search, and showed that it answers at expert level.",

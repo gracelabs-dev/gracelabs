@@ -105,12 +105,12 @@
   "lSend": "Send",
   "lOr": "or write to",
   "lThanks": "Thanks ♥ talk soon",
-  "cat_work": "At work",
-  "cat_others": "For others",
-  "cat_fun": "My own projects",
+  "cat_work": "Software & AI",
+  "cat_others": "Client websites",
+  "cat_fun": "Passion projects",
   "searchPh": "Search: website, AI, app, game…",
   "noResults": "Nothing found. Try another word.",
-  "cat_photo": "Photo & video",
+  "cat_photo": "Photo & film",
   "replyNote": "I reply within 24 hours, usually much faster.",
   "altLabel": "Prefer to chat?",
   "waBtn": "Message me on WhatsApp",
@@ -412,12 +412,12 @@
   "lSend": "Senden",
   "lOr": "oder schreib an",
   "lThanks": "Danke ♥ bis bald",
-  "cat_work": "Bei der Arbeit",
-  "cat_others": "Für andere",
-  "cat_fun": "Eigene Projekte",
+  "cat_work": "Software & KI",
+  "cat_others": "Kundenwebsites",
+  "cat_fun": "Herzensprojekte",
   "searchPh": "Suchen: Website, KI, App, Spiel…",
   "noResults": "Nichts gefunden. Versuch ein anderes Wort.",
-  "cat_photo": "Foto & Video",
+  "cat_photo": "Foto & Film",
   "replyNote": "Ich antworte innert 24 Stunden, meistens viel schneller.",
   "altLabel": "Lieber chatten?",
   "waBtn": "Schreib mir auf WhatsApp",
@@ -615,7 +615,7 @@
  },
  "hu": {
   "headline": "A te informatikusod.",
-  "sub": "Ügynökségi minőség, a pénztárcádhoz igazítva. Weboldalak, appok és MI.",
+  "sub": "Ügynökségi minőség, a pénztárcádhoz igazítva. Weboldalak, appok és AI.",
   "btn1": "Mondd el, mire van szükséged",
   "btn2": "Miben segítek",
   "heroNote": "Nem fér bele egy ügynökség? Pont neked szeretnék segíteni. Kérdezz bátran, és megtaláljuk, ami neked jó.",
@@ -641,19 +641,19 @@
   ],
   "cards": [
    {
-    "kicker": "Weboldalak, appok és MI",
+    "kicker": "Weboldalak, appok és AI",
     "head": "Neked készül.",
-    "line": "Weboldal, app vagy egy MI-megoldás, ami leveszi a válladról a rutinmunkát. Megtervezem és elkészítem, a tárhelyet és a domaint pedig én intézem, hogy neked ne kelljen.",
+    "line": "Weboldal, app vagy egy AI-megoldás, ami leveszi a válladról a rutinmunkát. Megtervezem és elkészítem, a tárhelyet és a domaint pedig én intézem, hogy neked ne kelljen.",
     "items": [
      "Weboldaltervezés és -fejlesztés",
      "Mobil- és webes appok",
-     "MI-megoldások és automatizálás",
+     "AI-megoldások és automatizálás",
      "Tárhely, domain és e-mail",
      "Frissítések és karbantartás"
     ],
     "asks": [
      "Szeretnék egy weboldalt a fazekasműhelyemnek.",
-     "Hogyan segíthetne az MI nekem és a vállalkozásomnak?"
+     "Hogyan segíthetne az AI nekem és a vállalkozásomnak?"
     ]
    },
    {
@@ -661,7 +661,7 @@
     "head": "A te informatikusod.",
     "line": "Őszinte tanács és kézzelfogható segítség mindenben, ami digitális, érthető nyelven.",
     "items": [
-     "MI-tanácsadás és beállítás",
+     "AI-tanácsadás és beállítás",
      "Eszközök kiválasztása és beszerzése",
      "Telepítés és beállítás",
      "Wi-Fi, mentés és biztonság",
@@ -713,18 +713,18 @@
   "lName": "A neved",
   "lContact": "E-mail vagy telefon",
   "lHelp": "Miben segíthetek?",
-  "lPh": "pl. lassú a laptopom, kellene egy weboldal, segíthet a MI a boltomnak…",
+  "lPh": "pl. lassú a laptopom, kellene egy weboldal, segíthet az AI a boltomnak…",
   "lPlanMsg": "Szia Dániel! Érdekel a {p} csomag a vállalkozásomhoz. Kérlek, keress meg, amint megkapod ezt az üzenetet, hogy megbeszéljük a következő lépéseket.",
   "lGraceMsg": "Szia Dániel! Szeretnék jelentkezni a Grace programba. Kérlek, keress meg, amint megkapod ezt az üzenetet, és mesélek magamról és a munkámról.",
   "lSend": "Küldés",
   "lOr": "vagy írj ide:",
   "lThanks": "Köszönöm ♥ hamarosan jelentkezem",
-  "cat_work": "Munkában",
-  "cat_others": "Másoknak",
-  "cat_fun": "Saját projektek",
-  "searchPh": "Keresés: weboldal, MI, app, játék…",
+  "cat_work": "Szoftver és AI",
+  "cat_others": "Ügyfélweboldalak",
+  "cat_fun": "Szívprojektek",
+  "searchPh": "Keresés: weboldal, AI, app, játék…",
   "noResults": "Nincs találat. Próbálj egy másik szót.",
-  "cat_photo": "Fotó és videó",
+  "cat_photo": "Fotó és film",
   "replyNote": "24 órán belül válaszolok, általában sokkal hamarabb.",
   "altLabel": "Inkább chatelnél?",
   "waBtn": "Írj nekem WhatsAppon",
@@ -777,7 +777,7 @@
      "Legfeljebb 8 oldal, 2 nyelv"
     ],
     [
-     "MI-asszisztensekre építve",
+     "AI-asszisztensekre építve",
      "A ChatGPT, a Gemini és a Claude el tudja olvasni a kínálatodat",
      "A ChatGPT, a Gemini és a Claude el tudja olvasni a kínálatodat",
      "Plusz kérdések és válaszok, amelyeket idézni tudnak",
@@ -916,7 +916,7 @@
    ],
    "moreTitle": "Teljes összehasonlítás",
    "shopNote": "Legfeljebb 20 termék, bankkártyás fizetéssel. A fizetési szolgáltató díját te fizeted.",
-   "aiTitle": "MI-asszisztensekre építve.",
+   "aiTitle": "AI-asszisztensekre építve.",
    "aiBody": "Egyre többen a ChatGPT-t, a Geminit vagy a Claude-ot kérdezik keresés helyett. A legtöbb weboldalt nehezen tudják olvasni. A tiédet úgy építem meg, hogy el tudják olvasni és pontosan vissza tudják adni a nyitvatartásodat, a szolgáltatásaidat és az áraidat. Azt senki sem ígérheti, hogy egy asszisztens téged ajánl, de először el kell tudnia olvasni téged."
   }
  }
