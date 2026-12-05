@@ -216,9 +216,9 @@
    "img": "/img/66-2026.jpg",
    "link": "https://66.gracelabs.dev",
    "kind": {
-    "en": "Bible quiz game",
-    "de": "Bibel-Quizspiel",
-    "hu": "Bibliai kvízjáték"
+    "en": "Bible game",
+    "de": "Bibelspiel",
+    "hu": "Bibliai játék"
    },
    "story": {
     "forWho": {
@@ -232,9 +232,9 @@
      "hu": "Szórakoztató mód arra, hogy megismerd a Biblia 66 könyvét, egyedül vagy csoportban."
     },
     "did": {
-     "en": "Designed and built a quiz racing game with solo races, live group quizzes and a daily challenge.",
-     "de": "Ein Quiz-Rennspiel gestaltet und gebaut, mit Solo-Rennen, Live-Quiz für Gruppen und einer täglichen Aufgabe.",
-     "hu": "Kvíz-versenyjátékot terveztem és építettem, egyéni futamokkal, élő csoportos kvízzel és napi kihívással."
+     "en": "Designed and built a Bible game: a live quiz for the whole group, party games for bluffing and conquering, a daily challenge and solo modes, plus a shared Jerusalem where every player has a home.",
+     "de": "Ein Bibelspiel gestaltet und gebaut: ein Live-Quiz für die ganze Gruppe, Partyspiele zum Bluffen und Erobern, eine tägliche Aufgabe und Solo-Modi, dazu ein gemeinsames Jerusalem, in dem alle ein Zuhause haben.",
+     "hu": "Bibliai játékot terveztem és építettem: élő kvíz az egész csoportnak, blöffölős és hódítós partijátékok, napi kihívás és egyjátékos módok, valamint egy közös Jeruzsálem, ahol minden játékosnak saját otthona van."
     }
    },
    "cat": "fun",
