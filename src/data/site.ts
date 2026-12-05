@@ -22,15 +22,15 @@ export type Lang = (typeof LANGS)[number];
 
 export const META: Record<Lang, { title: string; description: string }> = {
   en: {
-    title: 'Grace Labs · Your tech person',
+    title: 'Grace Labs · Websites, apps and AI',
     description: 'IT support, websites, apps and AI advice, plus photo and video. Agency quality at a price that fits, by Daniel Gergely in Switzerland.',
   },
   de: {
-    title: 'Grace Labs · Dein Tech-Mensch',
+    title: 'Grace Labs · Websites, Apps und KI',
     description: 'IT-Support, Websites, Apps und KI-Beratung, dazu Foto und Video. Agenturqualität zu einem Preis, der passt. Von Daniel Gergely, Schweiz.',
   },
   hu: {
-    title: 'Grace Labs · A te informatikusod',
+    title: 'Grace Labs · Weboldalak, appok és AI',
     description: 'IT-támogatás, weboldalak, appok és AI-tanácsadás, plusz fotó és videó. Ügynökségi minőség, a pénztárcádhoz igazítva. Gergely Dániel, Svájc.',
   },
 };
