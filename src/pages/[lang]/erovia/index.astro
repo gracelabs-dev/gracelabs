@@ -9,16 +9,22 @@ const lang = Astro.params.lang as Lang;
 
 type Pair = [string, string];
 interface Copy {
-  title: string; desc: string; h1: string; lead: string; cta: string; howH: string; steps: Pair[]; shots: string[];
+  title: string; desc: string; h1: string; lead: string; cta: string; busyH: string; busy: Pair[]; howH: string; steps: Pair[]; shots: string[];
   getH: string; gets: Pair[]; privH: string; priv: string; privLink: string; faqH: string; faq: Pair[]; contact: string;
 }
 const T = ({
   en: {
     title: 'Erovia – your apps wait for your workout',
-    desc: 'Erovia locks the apps that pull you in until you have done a short strength session. 5 to 15 minutes, at home, every morning.',
+    desc: 'Strength training for busy people: Erovia locks the apps that pull you in until you have done 5 to 15 minutes at home. No gym, no long workouts.',
     h1: 'Your apps wait for your workout.',
-    lead: 'Erovia locks the apps that pull you in, until you’ve done a short strength session. 5 to 15 minutes at home, before the scrolling starts.',
+    lead: 'Erovia locks the apps that pull you in, until you’ve done a short strength session. No gym, no hour-long workouts: 5 to 15 minutes at home, before the scrolling starts.',
     cta: 'Coming soon to the App Store',
+    busyH: 'Made for busy days',
+    busy: [
+      ['No gym', 'Your living room is enough. No travel, no changing, no waiting for machines.'],
+      ['No hour-long workouts', '5 to 15 minutes, done before breakfast. A short session every day goes further than a long one you keep skipping.'],
+      ['Fits around your life', 'Work, kids, late nights: move a gate to the evening, catch up on the weekend, or pause when life takes over.'],
+    ],
     howH: 'How it works',
     steps: [
       ['Pick your apps', 'Choose the apps you open without thinking. From a time you set, they stay locked.'],
@@ -47,10 +53,16 @@ const T = ({
   },
   de: {
     title: 'Erovia – deine Apps warten auf dein Training',
-    desc: 'Erovia sperrt die Apps, die dich reinziehen, bis du ein kurzes Krafttraining gemacht hast. 5 bis 15 Minuten, zu Hause, jeden Morgen.',
+    desc: 'Krafttraining für volle Tage: Erovia sperrt die Apps, die dich reinziehen, bis du 5 bis 15 Minuten zu Hause trainiert hast. Kein Studio, keine langen Workouts.',
     h1: 'Deine Apps warten auf dein Training.',
-    lead: 'Erovia sperrt die Apps, die dich reinziehen, bis du ein kurzes Krafttraining gemacht hast. 5 bis 15 Minuten zu Hause, bevor das Scrollen beginnt.',
+    lead: 'Erovia sperrt die Apps, die dich reinziehen, bis du ein kurzes Krafttraining gemacht hast. Kein Fitnessstudio, keine stundenlangen Workouts: 5 bis 15 Minuten zu Hause, bevor das Scrollen beginnt.',
     cta: 'Bald im App Store',
+    busyH: 'Gemacht für volle Tage',
+    busy: [
+      ['Kein Fitnessstudio', 'Dein Wohnzimmer reicht. Kein Anfahrtsweg, kein Umziehen, kein Warten auf Geräte.'],
+      ['Keine stundenlangen Workouts', '5 bis 15 Minuten, erledigt vor dem Frühstück. Jeden Tag eine kurze Einheit bringt mehr als eine lange, die du immer wieder auslässt.'],
+      ['Passt in dein Leben', 'Arbeit, Kinder, lange Abende: Verschieb ein Gate auf den Abend, hol es am Wochenende nach oder pausiere, wenn das Leben übernimmt.'],
+    ],
     howH: 'So funktioniert’s',
     steps: [
       ['Apps auswählen', 'Wähle die Apps, die du ohne nachzudenken öffnest. Ab einer Zeit, die du festlegst, bleiben sie gesperrt.'],
@@ -79,10 +91,16 @@ const T = ({
   },
   hu: {
     title: 'Erovia – az appjaid megvárják az edzésedet',
-    desc: 'Az Erovia zárolja azokat az appokat, amelyek beszippantanak, amíg el nem végzel egy rövid erőedzést. 5–15 perc, otthon, minden reggel.',
+    desc: 'Erőedzés zsúfolt napokra: az Erovia zárolja a beszippantó appokat, amíg el nem végzel 5–15 perc edzést otthon. Nincs edzőterem, nincsenek hosszú edzések.',
     h1: 'Az appjaid megvárják az edzésedet.',
-    lead: 'Az Erovia zárolja azokat az appokat, amelyek beszippantanak, amíg el nem végzel egy rövid erőedzést. 5–15 perc otthon, mielőtt elkezdődne a görgetés.',
+    lead: 'Az Erovia zárolja azokat az appokat, amelyek beszippantanak, amíg el nem végzel egy rövid erőedzést. Nincs edzőterem, nincsenek órás edzések: 5–15 perc otthon, mielőtt elkezdődne a görgetés.',
     cta: 'Hamarosan az App Store-ban',
+    busyH: 'Zsúfolt napokra tervezve',
+    busy: [
+      ['Nincs edzőterem', 'Elég hozzá a nappalid. Nincs utazás, nincs átöltözés, nincs várakozás a gépekre.'],
+      ['Nincsenek órás edzések', '5–15 perc, reggeli előtt kész. Egy rövid edzés minden nap többet ér, mint egy hosszú, amit folyton kihagysz.'],
+      ['Belefér az életedbe', 'Munka, gyerekek, késő esték: tedd át a kaput estére, pótold hétvégén, vagy szüneteltesd, amikor az élet közbeszól.'],
+    ],
     howH: 'Így működik',
     steps: [
       ['Válaszd ki az appokat', 'Azokat, amelyeket gondolkodás nélkül megnyitsz. Egy általad megadott időponttól zárolva maradnak.'],
@@ -118,6 +136,13 @@ const shots = ['today', 'session', 'rewards'];
     <h1>{T.h1}</h1>
     <p class="lead">{T.lead}</p>
     <span class="cta">{T.cta}</span>
+  </section>
+
+  <section>
+    <h2>{T.busyH}</h2>
+    <div class="cards">
+      {T.busy.map(([h, p]) => <div class="card"><h3>{h}</h3><p>{p}</p></div>)}
+    </div>
   </section>
 
   <section>
