@@ -9,7 +9,7 @@ const lang = Astro.params.lang as Lang;
 
 type Pair = [string, string];
 interface Copy {
-  title: string; desc: string; vid: string; h1: string; lead: string; cta: string; busyH: string; busy: Pair[]; howH: string; steps: Pair[]; shots: string[];
+  title: string; desc: string; vid: string; h1: string; lead: string; cta: string; storyH: string; story: string[]; busyH: string; busy: Pair[]; howH: string; steps: Pair[]; shots: string[];
   getH: string; gets: Pair[]; privH: string; priv: string; privLink: string; faqH: string; faq: Pair[]; contact: string;
 }
 const T = ({
@@ -20,17 +20,23 @@ const T = ({
     lead: 'Erovia locks the apps that pull you in, until you’ve done a short strength session. No gym, no hour-long workouts: 5 to 15 minutes at home, before the scrolling starts.',
     cta: 'Coming soon to the App Store',
     vid: 'Short video: apps lock, a 5-minute session at home, apps open and credits go to a savings goal.',
+    storyH: 'Why I built it',
+    story: [
+      'I built Erovia for myself. Busy days, other priorities and, honestly, not much motivation: strength training kept falling off the list.',
+      'So now my phone waits until I’ve done a few minutes. That’s the whole idea.',
+      'It won’t change your life in 30 days, and I won’t promise results. What it does: it makes sure a few minutes happen. A few minutes a day beats nothing.',
+    ],
     busyH: 'Made for busy days',
     busy: [
       ['No gym', 'Your living room is enough. No travel, no changing, no waiting for machines.'],
-      ['No hour-long workouts', '5 to 15 minutes, done before breakfast. A short session every day goes further than a long one you keep skipping.'],
+      ['No hour-long workouts', '5 to 15 minutes, whenever your day allows. A few minutes you actually do beat an hour you keep skipping.'],
       ['Fits around your life', 'Work, kids, late nights: move a gate to the evening, catch up on the weekend, or pause when life takes over.'],
     ],
     howH: 'How it works',
     steps: [
       ['Pick your apps', 'Choose the apps you open without thinking. From a time you set, they stay locked.'],
       ['Do the gate', 'A short session built for you: 15 minutes, or 5 on mini days. Erovia shows every move and counts with you.'],
-      ['Earn your morning', 'Done means your apps open, and you earn credits towards something you really want.'],
+      ['Open your apps', 'Done means your apps open. Each session also earns credits you can save for something you choose.'],
     ],
     shots: ['Today: your gate and how ready you are', 'A session: one move at a time', 'Rewards: save credits for real things'],
     getH: 'What you get',
@@ -38,16 +44,17 @@ const T = ({
       ['A plan that grows with you', 'Rate each set easy, good or hard. Reps go up, and new levels unlock when you’re ready.'],
       ['Readiness each morning', 'With a watch or ring in Apple Health, Erovia compares last night with your own normal and suggests a lighter day when you need it.'],
       ['Moments during the day', 'Ten squats while the kettle boils, push-ups after brushing your teeth. Small, optional, worth a credit.'],
-      ['Strength or flexibility', 'Pick your main goal. With dumbbells or with nothing at all.'],
+      ['Your focus, your gear', 'Upper body, all round, legs, flexibility, or let Erovia pick. With nothing at all, or with dumbbells, a kettlebell, a band, a pull-up bar or a jump rope.'],
     ],
     privH: 'Everything stays on your iPhone',
     priv: 'No account, no servers, no tracking. Erovia can’t even see which apps you lock: iOS only gives it anonymous tokens.',
     privLink: 'Read the privacy policy',
     faqH: 'Questions',
     faq: [
-      ['What if I can’t today?', 'Skip a day and do it on the weekend, move it to tonight, or pause when you’re sick or away. In an emergency, hold for 10 seconds to open your apps for 15 minutes. Calls always work.'],
+      ['Will it get me fit?', 'Potentially! A few minutes a day, done consistently, can really make a difference. But we don’t promise anything: your body, your sleep and your life have a say too. Try it and see for yourself :)'],
+      ['What if I can’t today?', 'Move a session to the weekend (twice a week), shift it to the evening, or pause when you’re sick or away. In an emergency, hold for 10 seconds to open your apps: 1 credit per 15 minutes. Calls always work.'],
       ['Do I need a watch?', 'It’s not required, but we recommend one. With a watch or ring in Apple Health you get a readiness score every morning, and Erovia suggests a lighter session after a rough night. Without one, you see your training numbers.'],
-      ['What equipment do I need?', 'None: bodyweight alone works. If you have dumbbells or a kettlebell, make them your default. Either way you can add or leave out weights for any single session.'],
+      ['What equipment do I need?', 'None: bodyweight alone works. Tick what you own (dumbbells, kettlebell, band, pull-up bar, jump rope) and Erovia only picks moves that fit. You can add or leave out weights for any single session.'],
     ],
     contact: 'Questions or ideas? Write to',
   },
@@ -58,17 +65,23 @@ const T = ({
     lead: 'Erovia sperrt die Apps, die dich reinziehen, bis du ein kurzes Krafttraining gemacht hast. Kein Fitnessstudio, keine stundenlangen Workouts: 5 bis 15 Minuten zu Hause, bevor das Scrollen beginnt.',
     cta: 'Bald im App Store',
     vid: 'Kurzes Video: Apps sperren, 5 Minuten Training zu Hause, Apps gehen auf und Credits fliessen in ein Sparziel.',
+    storyH: 'Warum ich es gebaut habe',
+    story: [
+      'Ich habe Erovia für mich selbst gebaut. Volle Tage, andere Prioritäten und, ehrlich gesagt, wenig Motivation: Krafttraining fiel immer wieder unter den Tisch.',
+      'Jetzt wartet mein Handy, bis ich ein paar Minuten gemacht habe. Das ist die ganze Idee.',
+      'Es verändert dein Leben nicht in 30 Tagen, und ich verspreche keine Resultate. Was es tut: Es sorgt dafür, dass ein paar Minuten passieren. Ein paar Minuten am Tag sind besser als nichts.',
+    ],
     busyH: 'Gemacht für volle Tage',
     busy: [
       ['Kein Fitnessstudio', 'Dein Wohnzimmer reicht. Kein Anfahrtsweg, kein Umziehen, kein Warten auf Geräte.'],
-      ['Keine stundenlangen Workouts', '5 bis 15 Minuten, erledigt vor dem Frühstück. Jeden Tag eine kurze Einheit bringt mehr als eine lange, die du immer wieder auslässt.'],
+      ['Keine stundenlangen Workouts', '5 bis 15 Minuten, wann immer dein Tag es zulässt. Ein paar Minuten, die du wirklich machst, schlagen eine Stunde, die du immer wieder auslässt.'],
       ['Passt in dein Leben', 'Arbeit, Kinder, lange Abende: Verschieb ein Gate auf den Abend, hol es am Wochenende nach oder pausiere, wenn das Leben übernimmt.'],
     ],
     howH: 'So funktioniert’s',
     steps: [
       ['Apps auswählen', 'Wähle die Apps, die du ohne nachzudenken öffnest. Ab einer Zeit, die du festlegst, bleiben sie gesperrt.'],
       ['Das Gate machen', 'Eine kurze Einheit, für dich zusammengestellt: 15 Minuten, an Mini-Tagen 5. Erovia zeigt jede Übung und zählt mit.'],
-      ['Den Morgen verdienen', 'Geschafft heisst: Deine Apps gehen auf, und du sammelst Credits für etwas, das du dir wirklich wünschst.'],
+      ['Apps öffnen', 'Geschafft heisst: Deine Apps gehen auf. Jede Einheit bringt ausserdem Credits, die du für etwas sparst, das du selbst wählst.'],
     ],
     shots: ['Heute: dein Gate und wie bereit du bist', 'Eine Einheit: eine Übung nach der anderen', 'Belohnungen: Credits für echte Dinge sparen'],
     getH: 'Was du bekommst',
@@ -76,16 +89,17 @@ const T = ({
       ['Ein Plan, der mitwächst', 'Bewerte jeden Satz als leicht, gut oder schwer. Die Wiederholungen steigen, und neue Stufen gehen auf, wenn du so weit bist.'],
       ['Bereitschaft jeden Morgen', 'Mit Uhr oder Ring in Apple Health vergleicht Erovia die letzte Nacht mit deinem eigenen Normalwert und schlägt bei Bedarf einen leichteren Tag vor.'],
       ['Momente im Alltag', 'Zehn Kniebeugen, während das Wasser kocht, Liegestütze nach dem Zähneputzen. Klein, freiwillig, einen Credit wert.'],
-      ['Kraft oder Beweglichkeit', 'Wähle dein Hauptziel. Mit Hanteln oder ganz ohne.'],
+      ['Dein Fokus, deine Ausrüstung', 'Oberkörper, ausgewogen, Beine, Beweglichkeit, oder Erovia wählt. Ganz ohne Geräte oder mit Hanteln, Kettlebell, Band, Klimmzugstange oder Springseil.'],
     ],
     privH: 'Alles bleibt auf deinem iPhone',
     priv: 'Kein Konto, keine Server, kein Tracking. Erovia sieht nicht einmal, welche Apps du sperrst: iOS gibt nur anonyme Kennungen weiter.',
     privLink: 'Zur Datenschutzerklärung',
     faqH: 'Fragen',
     faq: [
-      ['Was, wenn es heute nicht geht?', 'Lass einen Tag aus und hol ihn am Wochenende nach, verschieb ihn auf den Abend oder pausiere, wenn du krank oder weg bist. Im Notfall hältst du 10 Sekunden gedrückt, und deine Apps sind 15 Minuten offen. Anrufe gehen immer.'],
+      ['Werde ich damit fit?', 'Möglicherweise! Ein paar Minuten am Tag, regelmässig gemacht, können wirklich etwas bewirken. Versprechen tun wir aber nichts: Dein Körper, dein Schlaf und dein Alltag reden auch mit. Probier es einfach selbst aus :)'],
+      ['Was, wenn es heute nicht geht?', 'Verschieb eine Einheit aufs Wochenende (zweimal pro Woche) oder auf den Abend, oder pausiere, wenn du krank oder weg bist. Im Notfall hältst du 10 Sekunden gedrückt, und deine Apps gehen auf: 1 Credit pro 15 Minuten. Anrufe gehen immer.'],
       ['Brauche ich eine Uhr?', 'Nicht zwingend, aber wir empfehlen sie. Mit Uhr oder Ring in Apple Health bekommst du jeden Morgen einen Bereitschaftswert, und Erovia schlägt nach einer schlechten Nacht eine leichtere Einheit vor. Ohne Uhr siehst du deine Trainingszahlen.'],
-      ['Welche Ausrüstung brauche ich?', 'Keine: Es geht auch nur mit dem eigenen Körpergewicht. Hast du Hanteln oder eine Kettlebell, stellst du sie als Standard ein. So oder so kannst du für jede einzelne Einheit Gewichte dazunehmen oder weglassen.'],
+      ['Welche Ausrüstung brauche ich?', 'Keine: Es geht auch nur mit dem eigenen Körpergewicht. Hak an, was du hast (Hanteln, Kettlebell, Band, Klimmzugstange, Springseil), und Erovia wählt nur passende Übungen. Für jede einzelne Einheit kannst du Gewichte dazunehmen oder weglassen.'],
     ],
     contact: 'Fragen oder Ideen? Schreib an',
   },
@@ -96,17 +110,23 @@ const T = ({
     lead: 'Az Erovia zárolja azokat az appokat, amelyek beszippantanak, amíg el nem végzel egy rövid erőedzést. Nincs edzőterem, nincsenek órás edzések: 5–15 perc otthon, mielőtt elkezdődne a görgetés.',
     cta: 'Hamarosan az App Store-ban',
     vid: 'Rövid videó: az appok zárolnak, 5 perc edzés otthon, az appok kinyílnak, a kreditek egy megtakarítási célba mennek.',
+    storyH: 'Miért készítettem',
+    story: [
+      'Az Eroviát magamnak készítettem. Sűrű napok, más prioritások és, őszintén szólva, kevés motiváció: az erőedzés mindig lecsúszott a listáról.',
+      'Most a telefonom megvárja, amíg megcsinálok pár percet. Ennyi az egész ötlet.',
+      'Nem változtatja meg az életedet 30 nap alatt, és nem ígérek eredményt. Amit csinál: gondoskodik róla, hogy pár perc megtörténjen. Napi pár perc több, mint a semmi.',
+    ],
     busyH: 'Zsúfolt napokra tervezve',
     busy: [
       ['Nincs edzőterem', 'Elég hozzá a nappalid. Nincs utazás, nincs átöltözés, nincs várakozás a gépekre.'],
-      ['Nincsenek órás edzések', '5–15 perc, reggeli előtt kész. Egy rövid edzés minden nap többet ér, mint egy hosszú, amit folyton kihagysz.'],
+      ['Nincsenek órás edzések', '5–15 perc, amikor a napod engedi. Pár perc, amit tényleg megcsinálsz, többet ér egy óránál, amit folyton kihagysz.'],
       ['Belefér az életedbe', 'Munka, gyerekek, késő esték: tedd át a kaput estére, pótold hétvégén, vagy szüneteltesd, amikor az élet közbeszól.'],
     ],
     howH: 'Így működik',
     steps: [
       ['Válaszd ki az appokat', 'Azokat, amelyeket gondolkodás nélkül megnyitsz. Egy általad megadott időponttól zárolva maradnak.'],
       ['Teljesítsd a kaput', 'Rövid, neked összeállított edzés: 15 perc, mini napokon 5. Az Erovia megmutat minden gyakorlatot, és veled számol.'],
-      ['Szolgáld meg a reggelt', 'Ha kész vagy, az appjaid kinyílnak, és krediteket gyűjtesz valamire, amire igazán vágysz.'],
+      ['Nyisd ki az appokat', 'Ha kész vagy, az appjaid kinyílnak. Minden edzés krediteket is hoz, amelyeket valamire gyűjthetsz, amit te választasz.'],
     ],
     shots: ['Ma: a kapud, és mennyire vagy kész', 'Egy edzés: egyszerre egy gyakorlat', 'Jutalmak: gyűjts krediteket valódi dolgokra'],
     getH: 'Mit kapsz',
@@ -114,16 +134,17 @@ const T = ({
       ['Veled fejlődő terv', 'Minden sorozatot értékelj: könnyű, jó vagy nehéz. Nő az ismétlésszám, és új szintek nyílnak, amikor készen állsz.'],
       ['Reggeli készenlét', 'Ha óra vagy gyűrű ír az Apple Egészségbe, az Erovia a múlt éjszakát a saját normáloddal veti össze, és szükség esetén könnyebb napot javasol.'],
       ['Pillanatok napközben', 'Tíz guggolás, amíg forr a víz, fekvőtámasz fogmosás után. Apró, nem kötelező, egy kreditet ér.'],
-      ['Erő vagy hajlékonyság', 'Válaszd ki a fő célodat. Súlyzóval vagy anélkül.'],
+      ['A te fókuszod, a te felszerelésed', 'Felsőtest, kiegyensúlyozott, láb, hajlékonyság, vagy válasszon az Erovia. Eszköz nélkül, vagy súlyzóval, kettlebellel, gumiszalaggal, húzódzkodó rúddal vagy ugrókötéllel.'],
     ],
     privH: 'Minden az iPhone-odon marad',
     priv: 'Nincs fiók, nincs szerver, nincs követés. Az Erovia azt sem látja, mely appokat zárolod: az iOS csak névtelen azonosítókat ad át.',
     privLink: 'Az adatvédelmi tájékoztató',
     faqH: 'Kérdések',
     faq: [
-      ['Mi van, ha ma nem megy?', 'Hagyj ki egy napot, és pótold hétvégén, tedd át estére, vagy szüneteltesd, ha beteg vagy, vagy úton vagy. Vészhelyzetben 10 másodpercig nyomva tartod, és 15 percre kinyílnak az appjaid. A hívások mindig működnek.'],
+      ['Fitt leszek tőle?', 'Lehetséges! Napi pár perc, rendszeresen csinálva, tényleg sokat számíthat. De nem ígérünk semmit: a tested, az alvásod és az életed is beleszól. Próbáld ki magad :)'],
+      ['Mi van, ha ma nem megy?', 'Tegyél át egy edzést hétvégére (hetente kétszer) vagy estére, vagy szüneteltesd, ha beteg vagy, vagy úton vagy. Vészhelyzetben 10 másodpercig nyomva tartod, és kinyílnak az appjaid: 15 percenként 1 kredit. A hívások mindig működnek.'],
       ['Kell hozzá óra?', 'Nem kötelező, de ajánljuk. Ha óra vagy gyűrű ír az Apple Egészségbe, minden reggel készenléti értéket kapsz, és egy rossz éjszaka után az Erovia könnyebb edzést javasol. Óra nélkül az edzésszámaidat látod.'],
-      ['Milyen felszerelés kell?', 'Semmilyen: saját testsúllyal is működik. Ha van súlyzód vagy kettlebelled, állítsd be alapértelmezettnek. Bármelyik edzéshez külön hozzáadhatod vagy elhagyhatod a súlyokat.'],
+      ['Milyen felszerelés kell?', 'Semmilyen: saját testsúllyal is működik. Jelöld be, mi van otthon (súlyzó, kettlebell, gumiszalag, húzódzkodó rúd, ugrókötél), és az Erovia csak hozzá illő gyakorlatokat választ. Bármelyik edzéshez külön hozzáadhatod vagy elhagyhatod a súlyokat.'],
     ],
     contact: 'Kérdésed vagy ötleted van? Írj ide:',
   },
@@ -141,6 +162,11 @@ const shots = ['today', 'session', 'rewards'];
   <section class="film">
     <video id="explainer" src={`/erovia/video/explainer-${lang}.mp4`} poster={`/erovia/video/explainer-${lang}.jpg`}
       width="720" height="900" autoplay muted loop playsinline preload="metadata" aria-label={T.vid}></video>
+  </section>
+
+  <section class="story">
+    <h2>{T.storyH}</h2>
+    {T.story.map(p => <p>{p}</p>)}
   </section>
 
   <section>
@@ -215,6 +241,8 @@ const shots = ['today', 'session', 'rewards'];
   .cards { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
   .card { background: var(--surface); border-radius: 20px; padding: 18px; }
   .priv { padding: 22px; }
+  .story p { max-width: 560px; margin: 0 0 12px; }
+  .story p:last-child { color: var(--ink, inherit); font-weight: 600; }
   .priv h2 { margin-top: 0; font-size: clamp(30px, 7vw, 40px); }
   details { border-bottom: 1px solid var(--line); padding: 14px 0; }
   summary { cursor: pointer; font-weight: 600; }
