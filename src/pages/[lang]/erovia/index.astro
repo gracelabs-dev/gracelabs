@@ -1,0 +1,185 @@
+---
+import Erovia from '../../../layouts/Erovia.astro';
+import { LANGS, type Lang } from '../../../data/site';
+
+export function getStaticPaths() {
+  return LANGS.map(lang => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+
+type Pair = [string, string];
+interface Copy {
+  title: string; desc: string; h1: string; lead: string; cta: string; howH: string; steps: Pair[]; shots: string[];
+  getH: string; gets: Pair[]; privH: string; priv: string; privLink: string; faqH: string; faq: Pair[]; contact: string;
+}
+const T = ({
+  en: {
+    title: 'Erovia – your apps wait for your workout',
+    desc: 'Erovia locks the apps that pull you in until you have done a short strength session. 5 to 15 minutes, at home, every morning.',
+    h1: 'Your apps wait for your workout.',
+    lead: 'Erovia locks the apps that pull you in, until you’ve done a short strength session. 5 to 15 minutes at home, before the scrolling starts.',
+    cta: 'Coming soon to the App Store',
+    howH: 'How it works',
+    steps: [
+      ['Pick your apps', 'Choose the apps you open without thinking. From a time you set, they stay locked.'],
+      ['Do the gate', 'A short session built for you: 15 minutes, or 5 on mini days. Erovia shows every move and counts with you.'],
+      ['Earn your morning', 'Done means your apps open, and you earn credits towards something you really want.'],
+    ],
+    shots: ['Today: your gate and how ready you are', 'A session: one move at a time', 'Rewards: save credits for real things'],
+    getH: 'What you get',
+    gets: [
+      ['A plan that grows with you', 'Rate each set easy, good or hard. Reps go up, and new levels unlock when you’re ready.'],
+      ['Readiness each morning', 'With a watch or ring in Apple Health, Erovia compares last night with your own normal and suggests a lighter day when you need it.'],
+      ['Moments during the day', 'Ten squats while the kettle boils, push-ups after brushing your teeth. Small, optional, worth a credit.'],
+      ['Strength or flexibility', 'Pick your main goal. With dumbbells or with nothing at all.'],
+    ],
+    privH: 'Everything stays on your iPhone',
+    priv: 'No account, no servers, no tracking. Erovia can’t even see which apps you lock: iOS only gives it anonymous tokens.',
+    privLink: 'Read the privacy policy',
+    faqH: 'Questions',
+    faq: [
+      ['What if I can’t today?', 'Skip a day and do it on the weekend, move it to tonight, or pause when you’re sick or away. In an emergency, hold for 10 seconds to open your apps for 15 minutes. Calls always work.'],
+      ['Do I need a watch?', 'No. Without one you see your training numbers. With a watch or ring in Apple Health you also get a daily readiness score.'],
+      ['What equipment do I need?', 'None. Dumbbells or a kettlebell add more moves, and you can switch for a single day.'],
+      ['What does it cost?', 'The price will be announced at launch, with a free trial.'],
+    ],
+    contact: 'Questions or ideas? Write to',
+  },
+  de: {
+    title: 'Erovia – deine Apps warten auf dein Training',
+    desc: 'Erovia sperrt die Apps, die dich reinziehen, bis du ein kurzes Krafttraining gemacht hast. 5 bis 15 Minuten, zu Hause, jeden Morgen.',
+    h1: 'Deine Apps warten auf dein Training.',
+    lead: 'Erovia sperrt die Apps, die dich reinziehen, bis du ein kurzes Krafttraining gemacht hast. 5 bis 15 Minuten zu Hause, bevor das Scrollen beginnt.',
+    cta: 'Bald im App Store',
+    howH: 'So funktioniert’s',
+    steps: [
+      ['Apps auswählen', 'Wähle die Apps, die du ohne nachzudenken öffnest. Ab einer Zeit, die du festlegst, bleiben sie gesperrt.'],
+      ['Das Gate machen', 'Eine kurze Einheit, für dich zusammengestellt: 15 Minuten, an Mini-Tagen 5. Erovia zeigt jede Übung und zählt mit.'],
+      ['Den Morgen verdienen', 'Geschafft heisst: Deine Apps gehen auf, und du sammelst Credits für etwas, das du dir wirklich wünschst.'],
+    ],
+    shots: ['Heute: dein Gate und wie bereit du bist', 'Eine Einheit: eine Übung nach der anderen', 'Belohnungen: Credits für echte Dinge sparen'],
+    getH: 'Was du bekommst',
+    gets: [
+      ['Ein Plan, der mitwächst', 'Bewerte jeden Satz als leicht, gut oder schwer. Die Wiederholungen steigen, und neue Stufen gehen auf, wenn du so weit bist.'],
+      ['Bereitschaft jeden Morgen', 'Mit Uhr oder Ring in Apple Health vergleicht Erovia die letzte Nacht mit deinem eigenen Normalwert und schlägt bei Bedarf einen leichteren Tag vor.'],
+      ['Momente im Alltag', 'Zehn Kniebeugen, während das Wasser kocht, Liegestütze nach dem Zähneputzen. Klein, freiwillig, einen Credit wert.'],
+      ['Kraft oder Beweglichkeit', 'Wähle dein Hauptziel. Mit Hanteln oder ganz ohne.'],
+    ],
+    privH: 'Alles bleibt auf deinem iPhone',
+    priv: 'Kein Konto, keine Server, kein Tracking. Erovia sieht nicht einmal, welche Apps du sperrst: iOS gibt nur anonyme Kennungen weiter.',
+    privLink: 'Zur Datenschutzerklärung',
+    faqH: 'Fragen',
+    faq: [
+      ['Was, wenn es heute nicht geht?', 'Lass einen Tag aus und hol ihn am Wochenende nach, verschieb ihn auf den Abend oder pausiere, wenn du krank oder weg bist. Im Notfall hältst du 10 Sekunden gedrückt, und deine Apps sind 15 Minuten offen. Anrufe gehen immer.'],
+      ['Brauche ich eine Uhr?', 'Nein. Ohne Uhr siehst du deine Trainingszahlen. Mit Uhr oder Ring in Apple Health bekommst du zusätzlich jeden Morgen einen Bereitschaftswert.'],
+      ['Welche Ausrüstung brauche ich?', 'Keine. Hanteln oder eine Kettlebell bringen mehr Übungen, und du kannst auch nur für einen Tag wechseln.'],
+      ['Was kostet es?', 'Den Preis geben wir zum Start bekannt, mit einer Gratis-Testphase.'],
+    ],
+    contact: 'Fragen oder Ideen? Schreib an',
+  },
+  hu: {
+    title: 'Erovia – az appjaid megvárják az edzésedet',
+    desc: 'Az Erovia zárolja azokat az appokat, amelyek beszippantanak, amíg el nem végzel egy rövid erőedzést. 5–15 perc, otthon, minden reggel.',
+    h1: 'Az appjaid megvárják az edzésedet.',
+    lead: 'Az Erovia zárolja azokat az appokat, amelyek beszippantanak, amíg el nem végzel egy rövid erőedzést. 5–15 perc otthon, mielőtt elkezdődne a görgetés.',
+    cta: 'Hamarosan az App Store-ban',
+    howH: 'Így működik',
+    steps: [
+      ['Válaszd ki az appokat', 'Azokat, amelyeket gondolkodás nélkül megnyitsz. Egy általad megadott időponttól zárolva maradnak.'],
+      ['Teljesítsd a kaput', 'Rövid, neked összeállított edzés: 15 perc, mini napokon 5. Az Erovia megmutat minden gyakorlatot, és veled számol.'],
+      ['Szolgáld meg a reggelt', 'Ha kész vagy, az appjaid kinyílnak, és krediteket gyűjtesz valamire, amire igazán vágysz.'],
+    ],
+    shots: ['Ma: a kapud, és mennyire vagy kész', 'Egy edzés: egyszerre egy gyakorlat', 'Jutalmak: gyűjts krediteket valódi dolgokra'],
+    getH: 'Mit kapsz',
+    gets: [
+      ['Veled fejlődő terv', 'Minden sorozatot értékelj: könnyű, jó vagy nehéz. Nő az ismétlésszám, és új szintek nyílnak, amikor készen állsz.'],
+      ['Reggeli készenlét', 'Ha óra vagy gyűrű ír az Apple Egészségbe, az Erovia a múlt éjszakát a saját normáloddal veti össze, és szükség esetén könnyebb napot javasol.'],
+      ['Pillanatok napközben', 'Tíz guggolás, amíg forr a víz, fekvőtámasz fogmosás után. Apró, nem kötelező, egy kreditet ér.'],
+      ['Erő vagy hajlékonyság', 'Válaszd ki a fő célodat. Súlyzóval vagy anélkül.'],
+    ],
+    privH: 'Minden az iPhone-odon marad',
+    priv: 'Nincs fiók, nincs szerver, nincs követés. Az Erovia azt sem látja, mely appokat zárolod: az iOS csak névtelen azonosítókat ad át.',
+    privLink: 'Az adatvédelmi tájékoztató',
+    faqH: 'Kérdések',
+    faq: [
+      ['Mi van, ha ma nem megy?', 'Hagyj ki egy napot, és pótold hétvégén, tedd át estére, vagy szüneteltesd, ha beteg vagy, vagy úton vagy. Vészhelyzetben 10 másodpercig nyomva tartod, és 15 percre kinyílnak az appjaid. A hívások mindig működnek.'],
+      ['Kell hozzá óra?', 'Nem. Óra nélkül az edzésszámaidat látod. Ha óra vagy gyűrű ír az Apple Egészségbe, minden reggel készenléti értéket is kapsz.'],
+      ['Milyen felszerelés kell?', 'Semmilyen. Súlyzóval vagy kettlebell-lel több gyakorlat jön, és akár csak egy napra is válthatsz.'],
+      ['Mennyibe kerül?', 'Az árat az indulásnál jelentjük be, ingyenes próbaidővel.'],
+    ],
+    contact: 'Kérdésed vagy ötleted van? Írj ide:',
+  },
+} as Record<Lang, Copy>)[lang];
+const shots = ['today', 'session', 'rewards'];
+---
+<Erovia lang={lang} title={T.title} description={T.desc} path="">
+  <section class="hero">
+    <img class="appicon" src="/erovia/icon.png" alt="" width="96" height="96" />
+    <h1>{T.h1}</h1>
+    <p class="lead">{T.lead}</p>
+    <span class="cta">{T.cta}</span>
+  </section>
+
+  <section>
+    <h2>{T.howH}</h2>
+    <ol class="steps">
+      {T.steps.map(([h, p], i) => <li><span class="n">{i + 1}</span><div><h3>{h}</h3><p>{p}</p></div></li>)}
+    </ol>
+  </section>
+
+  <section class="shots" aria-label="Screenshots">
+    {shots.map((s, i) => (
+      <figure>
+        <img src={`/erovia/img/${s}.jpg`} alt={T.shots[i]} loading={i === 0 ? 'eager' : 'lazy'} width="600" height={s === 'rewards' ? 587 : 1304} />
+        <figcaption>{T.shots[i]}</figcaption>
+      </figure>
+    ))}
+  </section>
+
+  <section>
+    <h2>{T.getH}</h2>
+    <div class="cards">
+      {T.gets.map(([h, p]) => <div class="card"><h3>{h}</h3><p>{p}</p></div>)}
+    </div>
+  </section>
+
+  <section class="card priv">
+    <h2>{T.privH}</h2>
+    <p>{T.priv}</p>
+    <a href={`/${lang}/privacy/`}>{T.privLink} →</a>
+  </section>
+
+  <section>
+    <h2>{T.faqH}</h2>
+    {T.faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+    <p class="contact">{T.contact} <a href="mailto:hello@gracelabs.dev?subject=Erovia">hello@gracelabs.dev</a></p>
+  </section>
+</Erovia>
+
+<style>
+  .hero { padding: 24px 0 8px; }
+  .appicon { border-radius: 22px; display: block; margin-bottom: 8px; }
+  .hero h1 { font-size: clamp(46px, 12vw, 76px); line-height: .95; margin: 12px 0 14px; }
+  .lead { font-size: 19px; color: var(--ink2); max-width: 34em; }
+  .cta { display: inline-block; margin-top: 12px; background: var(--volt); color: #000; border-radius: 999px; padding: 14px 24px;
+    font: 800 20px/1 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: .02em; }
+  section { margin-top: 48px; }
+  .steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+  .steps li { display: flex; gap: 14px; align-items: flex-start; margin: 0; }
+  .steps .n { flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--surface); color: var(--volt);
+    display: grid; place-items: center; font: 800 20px/1 'Barlow Condensed', sans-serif; }
+  .steps h3, .card h3 { margin: 4px 0 4px; }
+  .steps p, .card p { margin: 0; color: var(--ink2); }
+  .shots { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; }
+  .shots figure { flex: none; width: min(70vw, 260px); margin: 0; scroll-snap-align: start; }
+  .shots img { width: 100%; height: auto; border-radius: 22px; border: 1px solid var(--line); display: block; }
+  .shots figcaption { color: var(--ink3); font-size: 14px; margin-top: 8px; }
+  .cards { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .card { background: var(--surface); border-radius: 20px; padding: 18px; }
+  .priv { padding: 22px; }
+  .priv h2 { margin-top: 0; font-size: clamp(30px, 7vw, 40px); }
+  details { border-bottom: 1px solid var(--line); padding: 14px 0; }
+  summary { cursor: pointer; font-weight: 600; }
+  details p { color: var(--ink2); margin: 10px 0 0; }
+  .contact { margin-top: 24px; color: var(--ink2); }
+</style>

@@ -28,7 +28,9 @@
   },
   "routes": [
     { "pattern": "gracelabs.dev", "custom_domain": true },
-    { "pattern": "www.gracelabs.dev", "custom_domain": true }
+    { "pattern": "www.gracelabs.dev", "custom_domain": true },
+    { "pattern": "erovia.app", "custom_domain": true },
+    { "pattern": "www.erovia.app", "custom_domain": true }
   ]
   // Secrets (set with `npx wrangler secret put NAME`, never committed):
   //   RESEND_API_KEY, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, WHATSAPP_NUMBER (international format, no +),

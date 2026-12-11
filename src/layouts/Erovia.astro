@@ -5,7 +5,9 @@ import { SITE, LANGS, type Lang } from '../data/site';
 
 interface Props { lang: Lang; title: string; description: string; path: string }
 const { lang, title, description, path } = Astro.props;
-const url = (l: string) => `${SITE.url}/${l}/${path}`;
+// path is relative to erovia.app/<lang>/; legal pages stay on gracelabs.dev.
+const EROVIA = 'https://erovia.app';
+const url = (l: string) => `${EROVIA}/${l}/${path}`;
 const foot = {
   en: { privacy: 'Privacy', imprint: 'Imprint', by: 'Made in Switzerland by' },
   de: { privacy: 'Datenschutz', imprint: 'Impressum', by: 'Gemacht in der Schweiz von' },
@@ -25,7 +27,7 @@ const foot = {
     <link rel="alternate" hreflang="x-default" href={url('en')} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={`${SITE.url}/erovia/icon.png`} />
+    <meta property="og:image" content={`${EROVIA}/erovia/icon.png`} />
     <meta name="theme-color" content="#08090B" />
     <link rel="icon" href="/erovia/icon.png" type="image/png" />
     <link rel="apple-touch-icon" href="/erovia/apple-touch-icon.png" />
@@ -33,16 +35,16 @@ const foot = {
   </head>
   <body>
     <header class="top">
-      <a class="brand" href={`/${lang}/erovia/privacy/`}><img src="/erovia/icon.png" alt="" width="36" height="36" /><span>Erovia</span></a>
+      <a class="brand" href={`/${lang}/`}><img src="/erovia/icon.png" alt="" width="36" height="36" /><span>Erovia</span></a>
       <nav class="langs" aria-label="Language">
         {LANGS.map(l => <a href={`/${l}/${path}`} aria-current={l === lang ? 'page' : undefined}>{l.toUpperCase()}</a>)}
       </nav>
     </header>
     <main id="main"><slot /></main>
     <footer>
-      <a href={`/${lang}/erovia/privacy/`}>{foot.privacy}</a>
-      <a href={`/${lang}/imprint/`}>{foot.imprint}</a>
-      <span>{foot.by} <a href={`/${lang}/`}>Grace Labs</a></span>
+      <a href={`/${lang}/privacy/`}>{foot.privacy}</a>
+      <a href={`${SITE.url}/${lang}/imprint/`}>{foot.imprint}</a>
+      <span>{foot.by} <a href={`${SITE.url}/${lang}/`}>Grace Labs</a></span>
     </footer>
   </body>
 </html>

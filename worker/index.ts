@@ -29,6 +29,8 @@ export default {
     const { pathname } = url;
     // plain http only on the real site (wrangler dev also reports http, without this header)
     const plainHttp = url.protocol === 'http:' && req.headers.get('x-forwarded-proto') === 'http';
+    const ero = erovia(req, url, env);
+    if (ero) return ero;
     if (url.hostname === 'www.gracelabs.dev' || plainHttp) {
       url.hostname = 'gracelabs.dev';
       url.protocol = 'https:';
@@ -50,6 +52,27 @@ export default {
     ctx.waitUntil(digest(env));
   },
 } satisfies ExportedHandler<Env>;
+
+// erovia.app: the Erovia pages are built under /<lang>/erovia/ and served here without that folder.
+// The old gracelabs.dev/<lang>/erovia/ addresses (the app's first privacy link) move there for good.
+const EROVIA_LANGS = ['en', 'de', 'hu'];
+function erovia(req: Request, url: URL, env: Env): Response | Promise<Response> | null {
+  const host = url.hostname;
+  const m = /^\/(en|de|hu)\/erovia(\/.*)?$/.exec(url.pathname);
+  if (host.endsWith('gracelabs.dev') && m) return Response.redirect(`https://erovia.app/${m[1]}${m[2] ?? '/'}${url.search}`, 301);
+  if (!host.endsWith('erovia.app')) return null;
+  if (host !== 'erovia.app' || (url.protocol === 'http:' && req.headers.get('x-forwarded-proto') === 'http')) {
+    return Response.redirect(`https://erovia.app${url.pathname}${url.search}`, 301);
+  }
+  const p = url.pathname;
+  if (p === '/' || p === '/privacy' || p === '/privacy/') {
+    const lang = (req.headers.get('accept-language') ?? '').split(',').map(s => s.trim().slice(0, 2).toLowerCase()).find(l => EROVIA_LANGS.includes(l)) ?? 'en';
+    return Response.redirect(`https://erovia.app/${lang}${p === '/' ? '/' : '/privacy/'}`, 302);
+  }
+  const l = /^\/(en|de|hu)(\/.*)?$/.exec(p);
+  if (l) return env.ASSETS.fetch(new Request(new URL(`/${l[1]}/erovia${l[2] ?? '/'}`, url), req));
+  return env.ASSETS.fetch(req);   // /_astro, /erovia/fonts and icons
+}
 
 // Static assets ignore Range requests, but Safari only plays video that answers them with 206.
 async function video(req: Request, env: Env): Promise<Response> {
