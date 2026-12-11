@@ -9,7 +9,7 @@ const lang = Astro.params.lang as Lang;
 
 type Pair = [string, string];
 interface Copy {
-  title: string; desc: string; h1: string; lead: string; cta: string; busyH: string; busy: Pair[]; howH: string; steps: Pair[]; shots: string[];
+  title: string; desc: string; vid: string; h1: string; lead: string; cta: string; busyH: string; busy: Pair[]; howH: string; steps: Pair[]; shots: string[];
   getH: string; gets: Pair[]; privH: string; priv: string; privLink: string; faqH: string; faq: Pair[]; contact: string;
 }
 const T = ({
@@ -19,6 +19,7 @@ const T = ({
     h1: 'Your apps wait for your workout.',
     lead: 'Erovia locks the apps that pull you in, until you’ve done a short strength session. No gym, no hour-long workouts: 5 to 15 minutes at home, before the scrolling starts.',
     cta: 'Coming soon to the App Store',
+    vid: 'Short video: apps lock, a 5-minute session at home, apps open and credits go to a savings goal.',
     busyH: 'Made for busy days',
     busy: [
       ['No gym', 'Your living room is enough. No travel, no changing, no waiting for machines.'],
@@ -56,6 +57,7 @@ const T = ({
     h1: 'Deine Apps warten auf dein Training.',
     lead: 'Erovia sperrt die Apps, die dich reinziehen, bis du ein kurzes Krafttraining gemacht hast. Kein Fitnessstudio, keine stundenlangen Workouts: 5 bis 15 Minuten zu Hause, bevor das Scrollen beginnt.',
     cta: 'Bald im App Store',
+    vid: 'Kurzes Video: Apps sperren, 5 Minuten Training zu Hause, Apps gehen auf und Credits fliessen in ein Sparziel.',
     busyH: 'Gemacht für volle Tage',
     busy: [
       ['Kein Fitnessstudio', 'Dein Wohnzimmer reicht. Kein Anfahrtsweg, kein Umziehen, kein Warten auf Geräte.'],
@@ -93,6 +95,7 @@ const T = ({
     h1: 'Az appjaid megvárják az edzésedet.',
     lead: 'Az Erovia zárolja azokat az appokat, amelyek beszippantanak, amíg el nem végzel egy rövid erőedzést. Nincs edzőterem, nincsenek órás edzések: 5–15 perc otthon, mielőtt elkezdődne a görgetés.',
     cta: 'Hamarosan az App Store-ban',
+    vid: 'Rövid videó: az appok zárolnak, 5 perc edzés otthon, az appok kinyílnak, a kreditek egy megtakarítási célba mennek.',
     busyH: 'Zsúfolt napokra tervezve',
     busy: [
       ['Nincs edzőterem', 'Elég hozzá a nappalid. Nincs utazás, nincs átöltözés, nincs várakozás a gépekre.'],
@@ -133,6 +136,11 @@ const shots = ['today', 'session', 'rewards'];
     <h1>{T.h1}</h1>
     <p class="lead">{T.lead}</p>
     <span class="cta">{T.cta}</span>
+  </section>
+
+  <section class="film">
+    <video id="explainer" src={`/erovia/video/explainer-${lang}.mp4`} poster={`/erovia/video/explainer-${lang}.jpg`}
+      width="720" height="900" autoplay muted loop playsinline preload="metadata" aria-label={T.vid}></video>
   </section>
 
   <section>
@@ -178,8 +186,16 @@ const shots = ['today', 'session', 'rewards'];
   </section>
 </Erovia>
 
+<script>
+  // Respect reduced motion: show the poster frame instead of the loop.
+  const v = document.getElementById('explainer') as HTMLVideoElement | null;
+  if (v && matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); }
+</script>
+
 <style>
   .hero { padding: 24px 0 8px; }
+  .film { margin-top: 28px; }
+  .film video { display: block; width: 100%; max-width: 460px; height: auto; aspect-ratio: 4 / 5; border-radius: 28px; background: #08090B; }
   .appicon { border-radius: 22px; display: block; margin-bottom: 8px; }
   .hero h1 { font-size: clamp(46px, 12vw, 76px); line-height: .95; margin: 12px 0 14px; }
   .lead { font-size: 19px; color: var(--ink2); max-width: 34em; }
