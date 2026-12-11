@@ -1,0 +1,80 @@
+---
+// Erovia's own look (the app's dark theme, Barlow Condensed, volt), separate from the Grace Labs design.
+// No analytics on these pages: Erovia's privacy promise is "no tracking".
+import { SITE, LANGS, type Lang } from '../data/site';
+
+interface Props { lang: Lang; title: string; description: string; path: string }
+const { lang, title, description, path } = Astro.props;
+const url = (l: string) => `${SITE.url}/${l}/${path}`;
+const foot = {
+  en: { privacy: 'Privacy', imprint: 'Imprint', by: 'Made in Switzerland by' },
+  de: { privacy: 'Datenschutz', imprint: 'Impressum', by: 'Gemacht in der Schweiz von' },
+  hu: { privacy: 'Adatvédelem', imprint: 'Impresszum', by: 'Svájcban készítette a' },
+}[lang];
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="format-detection" content="telephone=no" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url(lang)} />
+    {LANGS.map(l => <link rel="alternate" hreflang={l} href={url(l)} />)}
+    <link rel="alternate" hreflang="x-default" href={url('en')} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={`${SITE.url}/erovia/icon.png`} />
+    <meta name="theme-color" content="#08090B" />
+    <link rel="icon" href="/erovia/icon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/erovia/apple-touch-icon.png" />
+    <link rel="preload" href="/erovia/fonts/BarlowCondensed-ExtraBold.ttf" as="font" type="font/ttf" crossorigin />
+  </head>
+  <body>
+    <header class="top">
+      <a class="brand" href={`/${lang}/erovia/privacy/`}><img src="/erovia/icon.png" alt="" width="36" height="36" /><span>Erovia</span></a>
+      <nav class="langs" aria-label="Language">
+        {LANGS.map(l => <a href={`/${l}/${path}`} aria-current={l === lang ? 'page' : undefined}>{l.toUpperCase()}</a>)}
+      </nav>
+    </header>
+    <main id="main"><slot /></main>
+    <footer>
+      <a href={`/${lang}/erovia/privacy/`}>{foot.privacy}</a>
+      <a href={`/${lang}/imprint/`}>{foot.imprint}</a>
+      <span>{foot.by} <a href={`/${lang}/`}>Grace Labs</a></span>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  @font-face { font-family: 'Barlow Condensed'; font-weight: 700; font-display: swap; src: url('/erovia/fonts/BarlowCondensed-Bold.ttf') format('truetype'); }
+  @font-face { font-family: 'Barlow Condensed'; font-weight: 800; font-display: swap; src: url('/erovia/fonts/BarlowCondensed-ExtraBold.ttf') format('truetype'); }
+  :root {
+    --bg: #08090B; --surface: #15171C; --line: rgba(255,255,255,.08);
+    --ink: #fff; --ink2: #A1A7B0; --ink3: #7C838D; --volt: #C6F432;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 system-ui, -apple-system, 'Segoe UI', sans-serif; }
+  a { color: var(--volt); }
+  .top, main, footer { max-width: 720px; margin: 0 auto; padding: 0 20px; }
+  .top { display: flex; align-items: center; justify-content: space-between; padding-top: 18px; padding-bottom: 18px; }
+  .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none;
+    font: 800 28px/1 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: .02em; }
+  .brand img { border-radius: 9px; }
+  .langs { display: flex; gap: 4px; background: var(--surface); border-radius: 999px; padding: 4px; }
+  .langs a { color: var(--ink2); text-decoration: none; font: 700 14px/1 'Barlow Condensed', sans-serif; padding: 7px 10px; border-radius: 999px; }
+  .langs a[aria-current] { background: var(--volt); color: #000; }
+  main { padding-bottom: 48px; }
+  h1, h2 { font: 800 clamp(38px, 9vw, 56px)/1 'Barlow Condensed', sans-serif; letter-spacing: -.005em; margin: 28px 0 8px; }
+  h3 { font: 700 15px/1.2 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: .08em; color: var(--volt); margin: 32px 0 8px; }
+  p, li { color: #E6E8EB; }
+  .upd { color: var(--ink3); font-size: 14px; margin-top: 0; }
+  ul { padding-left: 1.1em; }
+  li { margin: 8px 0; }
+  b { color: var(--ink); }
+  footer { display: flex; flex-wrap: wrap; gap: 8px 20px; border-top: 1px solid var(--line); padding-top: 20px; padding-bottom: 32px; font-size: 14px; color: var(--ink3); }
+  footer a { color: var(--ink2); }
+</style>

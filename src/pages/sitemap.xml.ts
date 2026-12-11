@@ -1,6 +1,6 @@
 import { SITE, LANGS } from '../data/site';
 
-const PAGES = ['', 'pricing/', 'privacy/', 'imprint/'];
+const PAGES = ['', 'pricing/', 'privacy/', 'imprint/', 'erovia/privacy/'];
 // pages that exist in fewer languages
 const ONLY: Record<string, readonly string[]> = {};
 

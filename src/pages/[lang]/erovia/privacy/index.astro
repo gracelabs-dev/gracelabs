@@ -1,0 +1,18 @@
+---
+import Erovia from '../../../../layouts/Erovia.astro';
+import { LANGS, legalHtml, type Lang } from '../../../../data/site';
+
+export function getStaticPaths() {
+  return LANGS.map(lang => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+const title = { en: 'Erovia – Privacy', de: 'Erovia – Datenschutz', hu: 'Erovia – Adatvédelem' }[lang];
+const desc = {
+  en: 'Erovia keeps your data on your iPhone: no accounts, no servers, no tracking.',
+  de: 'Erovia lässt deine Daten auf deinem iPhone: keine Konten, keine Server, kein Tracking.',
+  hu: 'Az Erovia az iPhone-odon tartja az adataidat: nincs fiók, nincs szerver, nincs követés.',
+}[lang];
+---
+<Erovia lang={lang} title={title} description={desc} path="erovia/privacy/">
+  <Fragment set:html={legalHtml(lang, 'erovia')} />
+</Erovia>

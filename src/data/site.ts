@@ -37,7 +37,7 @@ export const META: Record<Lang, { title: string; description: string }> = {
 
 export type Strings = (typeof i18n)['en'];
 export const t = (lang: Lang): Strings => i18n[lang] as Strings;
-export const legalHtml = (lang: Lang, page: 'privacy' | 'imprint') =>
+export const legalHtml = (lang: Lang, page: 'privacy' | 'imprint' | 'erovia') =>
   (legal as Record<Lang, Record<string, string>>)[lang][page].replaceAll('{address}', SITE.address);
 
 export const WORK = work;
