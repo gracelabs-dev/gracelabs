@@ -1,14 +1,73 @@
 {
   "_note": "Update by hand: raised = amount on the Muskathlon page (CHF), updated = date shown on the page, names = only people who agreed to be shown. amount = suggested CHF per page language (sent as ?amount=); hufRate = CHF to HUF for the Hungarian hints. updates: newest first; image/video = files in public/kilimanjaro/ (optional). media: gallery items, newest first; files in public/kilimanjaro/media/, type video (with poster) or image; src may be one path or one per language {de,en,hu}. whatsappChannel = link of the WhatsApp channel (button hidden while empty). Live posts from the trip come from the Telegram bot, not from this file. The Kili bot can also set the amount (/raised 1500 [Name]; the newer of bot and this file wins) and add flag names (/name, /unname), which are shown after the names here.",
   "donateUrl": "https://muskathlon-kilimanjaro.ch/event/muskathlon-kilimanjaro-2027-4545/daniel-gergely-613",
-  "amount": { "de": 62, "en": 62, "hu": 25 },
+  "amount": {
+    "de": 62,
+    "en": 62,
+    "hu": 25
+  },
   "hufRate": 407,
   "whatsappChannel": "https://whatsapp.com/channel/0029VbEF0QdFXUuj58Ts9Z2j",
   "goal": 10000,
   "raised": 1060,
   "updated": "2026-12-01",
-  "names": ["David", "David", "Géza"],
+  "names": [
+    "David",
+    "David",
+    "Géza"
+  ],
   "updates": [
+    {
+      "date": "2026-12-14",
+      "image": "",
+      "video": "media/call-to-donate-en.mp4",
+      "de": {
+        "title": "Neues Video: Setz deinen Namen auf meine Flagge",
+        "text": "Warum ich steige, wohin das Geld geht und wie dein Name auf meine Flagge kommt. Alles in 90 Sekunden."
+      },
+      "en": {
+        "title": "New video: put your name on my flag",
+        "text": "Why I am climbing, where the money goes and how your name gets onto my flag. All in 90 seconds."
+      },
+      "hu": {
+        "title": "Új videó: legyen a te neved is a zászlómon",
+        "text": "Miért mászom, hova megy a pénz, és hogyan kerül a neved a zászlómra. Mindez 90 másodpercben."
+      }
+    },
+    {
+      "date": "2026-12-10",
+      "image": "",
+      "video": "",
+      "de": {
+        "title": "Über CHF 2000",
+        "text": "Wir haben die Marke von CHF 2000 geknackt. Das sind über 30 Monate Begleitung für eine Mutter und ihr Baby. Danke allen, die gespendet haben!"
+      },
+      "en": {
+        "title": "Over CHF 2,000",
+        "text": "We passed the CHF 2,000 mark. That is more than 30 months of care for a mother and her baby. Thank you to everyone who gave!"
+      },
+      "hu": {
+        "title": "Átléptük a 2000 frankot",
+        "text": "Túl vagyunk a 2000 frankon. Ez több mint 30 hónapnyi támogatás egy anyukának és a babájának. Köszönöm mindenkinek, aki adott!"
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "image": "",
+      "video": "",
+      "de": {
+        "title": "Die erste Spende",
+        "text": "Kurz nach dem Teaser kam die erste Spende. Danke! Jetzt bewegt sich das Barometer."
+      },
+      "en": {
+        "title": "The first donation",
+        "text": "Shortly after the teaser, the first donation came in. Thank you! The barometer is moving."
+      },
+      "hu": {
+        "title": "Megjött az első adomány",
+        "text": "Nem sokkal a teaser után megérkezett az első adomány. Köszönöm! Elindult a gyűjtés."
+      }
+    },
     {
       "date": "2026-11-23",
       "image": "",
@@ -28,6 +87,17 @@
     }
   ],
   "media": [
+    {
+      "type": "video",
+      "src": "media/call-to-donate-en.mp4",
+      "poster": "media/call-to-donate-poster.jpg",
+      "date": "2026-12-14",
+      "title": {
+        "de": "Setz deinen Namen auf meine Flagge",
+        "en": "Put your name on my flag",
+        "hu": "Legyen a te neved is a zászlómon"
+      }
+    },
     {
       "type": "video",
       "src": "media/teaser.mp4",
