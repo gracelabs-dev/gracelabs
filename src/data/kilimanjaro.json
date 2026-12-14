@@ -1,5 +1,5 @@
 {
-  "_note": "Update by hand: raised = amount on the Muskathlon page (CHF), updated = date shown on the page, names = only people who agreed to be shown. amount = suggested CHF per page language (sent as ?amount=); hufRate = CHF to HUF for the Hungarian hints. updates: newest first; image/video = files in public/kilimanjaro/ (optional). media: gallery items, newest first; files in public/kilimanjaro/media/, type video (with poster) or image; src may be one path or one per language {de,en,hu}. whatsappChannel = link of the WhatsApp channel (button hidden while empty). Live posts from the trip come from the Telegram bot, not from this file. The Kili bot can also set the amount (/raised 1500 [Name]; the newer of bot and this file wins) and add flag names (/name, /unname), which are shown after the names here.",
+  "_note": "Update by hand: raised = amount on the Muskathlon page (CHF), updated = date shown on the page, names = only people who agreed to be shown. amount = suggested CHF per page language (sent as ?amount=); hufRate = CHF to HUF for the Hungarian hints. updates: newest first; image/video = files in public/kilimanjaro/ (optional). media: gallery items, newest first; files in public/kilimanjaro/media/, type video (with poster) or image; wide: true for 16:9 videos; src may be one path or one per language {de,en,hu}. whatsappChannel = link of the WhatsApp channel (button hidden while empty). Live posts from the trip come from the Telegram bot, not from this file. The Kili bot can also set the amount (/raised 1500 [Name]; the newer of bot and this file wins) and add flag names (/name, /unname), which are shown after the names here.",
   "donateUrl": "https://muskathlon-kilimanjaro.ch/event/muskathlon-kilimanjaro-2027-4545/daniel-gergely-613",
   "amount": {
     "de": 62,
@@ -20,7 +20,7 @@
     {
       "date": "2026-12-14",
       "image": "",
-      "video": "media/call-to-donate-en.mp4",
+      "video": "media/call-to-donate-en-wide.mp4",
       "de": {
         "title": "Neues Video: Setz deinen Namen auf meine Flagge",
         "text": "Warum ich steige, wohin das Geld geht und wie dein Name auf meine Flagge kommt. Alles in 90 Sekunden."
@@ -32,7 +32,8 @@
       "hu": {
         "title": "Új videó: legyen a te neved is a zászlómon",
         "text": "Miért mászom, hova megy a pénz, és hogyan kerül a neved a zászlómra. Mindez 90 másodpercben."
-      }
+      },
+      "poster": "media/call-to-donate-wide-poster.jpg"
     },
     {
       "date": "2026-12-10",
@@ -52,20 +53,20 @@
       }
     },
     {
-      "date": "2026-11-27",
+      "date": "2026-11-23",
       "image": "",
       "video": "",
       "de": {
         "title": "Die erste Spende",
-        "text": "Kurz nach dem Teaser kam die erste Spende. Danke! Jetzt bewegt sich das Barometer."
+        "text": "Am Tag, an dem der Teaser erschien, kam die erste Spende. Danke! Jetzt bewegt sich das Barometer."
       },
       "en": {
         "title": "The first donation",
-        "text": "Shortly after the teaser, the first donation came in. Thank you! The barometer is moving."
+        "text": "On the day the teaser came out, the first donation arrived. Thank you! The barometer is moving."
       },
       "hu": {
         "title": "Megjött az első adomány",
-        "text": "Nem sokkal a teaser után megérkezett az első adomány. Köszönöm! Elindult a gyűjtés."
+        "text": "Már a teaser megjelenésének napján megérkezett az első adomány. Köszönöm! Elindult a gyűjtés."
       }
     },
     {
@@ -89,14 +90,15 @@
   "media": [
     {
       "type": "video",
-      "src": "media/call-to-donate-en.mp4",
-      "poster": "media/call-to-donate-poster.jpg",
+      "src": "media/call-to-donate-en-wide.mp4",
+      "poster": "media/call-to-donate-wide-poster.jpg",
       "date": "2026-12-14",
       "title": {
         "de": "Setz deinen Namen auf meine Flagge",
         "en": "Put your name on my flag",
         "hu": "Legyen a te neved is a zászlómon"
-      }
+      },
+      "wide": true
     },
     {
       "type": "video",

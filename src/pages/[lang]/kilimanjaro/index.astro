@@ -306,10 +306,10 @@ const levelY = BASE_Y - pct * (BASE_Y - PEAK_Y);
 const STATIONS = [[1286, 'Weissenstein'], [2128, 'Pilatus'], [2971, 'Glacier 3000']] as const;
 const yFor = (m: number) => BASE_Y - (m / TOP) * (BASE_Y - PEAK_Y);
 
-type Media = { type: 'video' | 'image'; src: string | Partial<Record<PL, string>>; poster?: string; date: string; title: Record<PL, string> };
+type Media = { type: 'video' | 'image'; src: string | Partial<Record<PL, string>>; poster?: string; date: string; title: Record<PL, string>; wide?: boolean };
 const pick = (v: Media['src']) => typeof v === 'string' ? v : (v[lang] ?? v.en ?? Object.values(v)[0])!;
-const MEDIA = ((data as unknown as { media?: Media[] }).media ?? []).map(m => ({ type: m.type, src: `/kilimanjaro/${pick(m.src)}`, poster: m.poster ? `/kilimanjaro/${m.poster}` : undefined, when: date(m.date), title: m.title[lang] ?? m.title.en }));
-type Update = { date: string; image?: string; video?: string } & Partial<Record<PL, { title: string; text: string }>>;
+const MEDIA = ((data as unknown as { media?: Media[] }).media ?? []).map(m => ({ type: m.type, src: `/kilimanjaro/${pick(m.src)}`, poster: m.poster ? `/kilimanjaro/${m.poster}` : undefined, wide: !!m.wide, when: date(m.date), title: m.title[lang] ?? m.title.en }));
+type Update = { date: string; image?: string; video?: string; poster?: string } & Partial<Record<PL, { title: string; text: string }>>;
 const UPDATES = ((data as { updates?: Update[] }).updates ?? []).map(u => ({ ...u, when: date(u.date), t: (u[lang] ?? u.en)! }));
 ---
 <Base lang={lang} title={T.title} description={T.desc} path="kilimanjaro/" langs={PAGE_LANGS} ogImage="/kilimanjaro/og.jpg">
@@ -540,7 +540,7 @@ const UPDATES = ((data as { updates?: Update[] }).updates ?? []).map(u => ({ ...
                 <h3>{u.t.title}</h3>
                 <p>{u.t.text}</p>
                 {u.image && <img src={`/kilimanjaro/${u.image}`} alt={u.t.title} loading="lazy" />}
-                {u.video && <video controls playsinline preload="none" src={`/kilimanjaro/${u.video}`}></video>}
+                {u.video && <video controls playsinline preload="none" src={`/kilimanjaro/${u.video}`} poster={u.poster ? `/kilimanjaro/${u.poster}` : undefined}></video>}
               </li>
             ))}
           </ol>
@@ -790,7 +790,7 @@ const UPDATES = ((data as { updates?: Update[] }).updates ?? []).map(u => ({ ...
   // Media gallery: carousel, lightbox and sharing (the video file itself where the phone allows it).
   const md = document.getElementById('media-data');
   if (md) {
-    type Item = { type: 'video' | 'image'; src: string; poster?: string; when: string; title: string };
+    type Item = { type: 'video' | 'image'; src: string; poster?: string; wide?: boolean; when: string; title: string };
     const { items, t } = JSON.parse(md.textContent!) as { items: Item[]; t: Record<string, string> };
     const track = document.querySelector<HTMLElement>('.carousel')!;
     const dlg = document.querySelector<HTMLDialogElement>('.lightbox')!;
@@ -860,6 +860,7 @@ const UPDATES = ((data as { updates?: Update[] }).updates ?? []).map(u => ({ ...
     const open = (i: number) => {
       current = items[i];
       box.innerHTML = '';
+      dlg.classList.toggle('wide', !!current.wide);
       if (current.type === 'video') {
         const v = document.createElement('video');
         v.src = current.src; v.controls = true; v.playsInline = true; v.autoplay = true; if (current.poster) v.poster = current.poster;
@@ -996,6 +997,8 @@ const UPDATES = ((data as { updates?: Update[] }).updates ?? []).map(u => ({ ...
   .share-row .btn { border: 0; cursor: pointer; font-family: inherit; }
   .lightbox { padding: 0; border: 0; border-radius: 22px; background: #0c0b0f; color: var(--ink); width: min(92vw, calc((92svh - 76px) * 9 / 16)); max-width: none; max-height: 92svh; overflow: hidden; }
   .lightbox[open] { display: flex; flex-direction: column; }
+  .lightbox.wide { width: min(92vw, calc((92svh - 76px) * 16 / 9)); }
+  .lightbox.wide .lb-media { aspect-ratio: 16 / 9; }
   .lightbox::backdrop { background: rgba(0,0,0,.8); backdrop-filter: blur(6px); }
   .lb-media { flex: 1 1 auto; min-height: 0; aspect-ratio: 9 / 16; max-height: calc(92svh - 76px); overflow: hidden; background: #000; }
   /* video and image are added by the script, so these rules must be global */
