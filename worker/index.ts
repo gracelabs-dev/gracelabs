@@ -65,9 +65,9 @@ function erovia(req: Request, url: URL, env: Env): Response | Promise<Response> 
     return Response.redirect(`https://erovia.app${url.pathname}${url.search}`, 301);
   }
   const p = url.pathname;
-  if (p === '/' || p === '/privacy' || p === '/privacy/') {
+  if (p === '/' || /^\/(privacy|support)\/?$/.test(p)) {
     const lang = (req.headers.get('accept-language') ?? '').split(',').map(s => s.trim().slice(0, 2).toLowerCase()).find(l => EROVIA_LANGS.includes(l)) ?? 'en';
-    return Response.redirect(`https://erovia.app/${lang}${p === '/' ? '/' : '/privacy/'}`, 302);
+    return Response.redirect(`https://erovia.app/${lang}${p === '/' ? '/' : `/${p.replace(/\//g, '')}/`}`, 302);
   }
   const l = /^\/(en|de|hu)(\/.*)?$/.exec(p);
   if (l) return env.ASSETS.fetch(new Request(new URL(`/${l[1]}/erovia${l[2] ?? '/'}`, url), req));

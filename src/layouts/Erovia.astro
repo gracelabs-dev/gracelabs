@@ -9,9 +9,9 @@ const { lang, title, description, path } = Astro.props;
 const EROVIA = 'https://erovia.app';
 const url = (l: string) => `${EROVIA}/${l}/${path}`;
 const foot = {
-  en: { privacy: 'Privacy', imprint: 'Imprint', by: 'Made in Switzerland by' },
-  de: { privacy: 'Datenschutz', imprint: 'Impressum', by: 'Gemacht in der Schweiz von' },
-  hu: { privacy: 'Adatvédelem', imprint: 'Impresszum', by: 'Svájcban készítette a' },
+  en: { support: 'Support', privacy: 'Privacy', imprint: 'Imprint', by: 'Made in Switzerland by' },
+  de: { support: 'Support', privacy: 'Datenschutz', imprint: 'Impressum', by: 'Gemacht in der Schweiz von' },
+  hu: { support: 'Támogatás', privacy: 'Adatvédelem', imprint: 'Impresszum', by: 'Svájcban készítette a' },
 }[lang];
 ---
 <!doctype html>
@@ -42,6 +42,7 @@ const foot = {
     </header>
     <main id="main"><slot /></main>
     <footer>
+      <a href={`/${lang}/support/`}>{foot.support}</a>
       <a href={`/${lang}/privacy/`}>{foot.privacy}</a>
       <a href={`${SITE.url}/${lang}/imprint/`}>{foot.imprint}</a>
       <span>{foot.by} <a href={`${SITE.url}/${lang}/`}>Grace Labs</a></span>

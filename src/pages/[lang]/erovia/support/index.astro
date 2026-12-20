@@ -1,0 +1,56 @@
+---
+import Erovia from '../../../../layouts/Erovia.astro';
+import { LANGS, type Lang } from '../../../../data/site';
+
+export function getStaticPaths() {
+  return LANGS.map(lang => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+type Pair = [string, string];
+const T = ({
+  en: {
+    title: 'Erovia – Support', desc: 'Help with Erovia: locked apps, subscriptions, refunds and contact.',
+    h1: 'Support', lead: 'A question, a bug or an idea? Write to me, I answer myself:',
+    items: [
+      ['My apps are still locked', 'On Today in Erovia, hold “Emergency unlock” for 10 seconds. Calls always work. If Erovia Plus has ended, the lock turns off by itself. Deleting Erovia removes every lock.'],
+      ['Cancel or change a subscription', 'In the Settings app: tap your name › Subscriptions › Erovia. Cancelling keeps Plus until the end of the period you paid for.'],
+      ['Restore a purchase', 'In Erovia: Settings › Erovia Plus › Restore purchases. Use the same Apple Account you bought with.'],
+      ['Refunds', 'Apple handles all payments and refunds. Request one at reportaproblem.apple.com.'],
+      ['Family plans', 'A family plan covers up to 6 people in your Family Sharing group. Each person needs “Share Purchases” on in Family Sharing.'],
+    ] as Pair[],
+  },
+  de: {
+    title: 'Erovia – Support', desc: 'Hilfe zu Erovia: gesperrte Apps, Abos, Rückerstattungen und Kontakt.',
+    h1: 'Support', lead: 'Eine Frage, ein Fehler oder eine Idee? Schreib mir, ich antworte selbst:',
+    items: [
+      ['Meine Apps sind immer noch gesperrt', 'Halte in Erovia unter Today «Emergency unlock» 10 Sekunden gedrückt. Anrufe gehen immer. Ist Erovia Plus abgelaufen, geht die Sperre von selbst aus. Wenn du Erovia löschst, verschwinden alle Sperren.'],
+      ['Abo kündigen oder ändern', 'In der Einstellungen-App: auf deinen Namen tippen › Abonnements › Erovia. Nach der Kündigung bleibt Plus bis zum Ende der bezahlten Zeit aktiv.'],
+      ['Kauf wiederherstellen', 'In Erovia (die App ist auf Englisch): Settings › Erovia Plus › Restore purchases. Mit demselben Apple Account, mit dem du gekauft hast.'],
+      ['Rückerstattung', 'Zahlungen und Rückerstattungen laufen über Apple. Beantragen kannst du sie auf reportaproblem.apple.com.'],
+      ['Familienabos', 'Ein Familienabo gilt für bis zu 6 Personen in deiner Familienfreigabe. Bei allen muss «Käufe teilen» in der Familienfreigabe aktiv sein.'],
+    ] as Pair[],
+  },
+  hu: {
+    title: 'Erovia – Támogatás', desc: 'Segítség az Eroviához: zárolt appok, előfizetések, visszatérítés és kapcsolat.',
+    h1: 'Támogatás', lead: 'Kérdésed, hibád vagy ötleted van? Írj nekem, én magam válaszolok:',
+    items: [
+      ['Az appjaim még mindig zárolva vannak', 'Az Erovia Today oldalán tartsd nyomva az „Emergency unlock” gombot 10 másodpercig. A hívások mindig működnek. Ha az Erovia Plus lejárt, a zár magától kikapcsol. Az Erovia törlése minden zárat megszüntet.'],
+      ['Előfizetés lemondása vagy módosítása', 'A Beállítások appban: koppints a nevedre › Előfizetések › Erovia. Lemondás után a Plus a kifizetett időszak végéig aktív marad.'],
+      ['Vásárlás visszaállítása', 'Az Eroviában (az app angol nyelvű): Settings › Erovia Plus › Restore purchases. Ugyanazzal az Apple-fiókkal, amellyel vásároltál.'],
+      ['Visszatérítés', 'A fizetéseket és a visszatérítéseket az Apple kezeli. A reportaproblem.apple.com oldalon kérheted.'],
+      ['Családi csomagok', 'A családi csomag legfeljebb 6 főre szól a Családi megosztás csoportodban. Mindenkinél be kell kapcsolni a „Vásárlások megosztása” opciót.'],
+    ] as Pair[],
+  },
+} as const)[lang];
+---
+<Erovia lang={lang} title={T.title} description={T.desc} path="support/">
+  <h1>{T.h1}</h1>
+  <p>{T.lead} <a href="mailto:hello@gracelabs.dev?subject=Erovia">hello@gracelabs.dev</a></p>
+  {T.items.map(([q, a]) => <section><h2>{q}</h2><p>{a}</p></section>)}
+</Erovia>
+
+<style>
+  h1 { font-size: clamp(40px, 10vw, 60px); line-height: 1; margin: 24px 0 12px; }
+  h2 { font-size: 22px; margin: 28px 0 6px; }
+  p { max-width: 620px; }
+</style>
