@@ -1,0 +1,45 @@
+---
+// What happens on the shop's side in each of the four steps (the phone next to it shows the customer's side).
+import CounterSign from './CounterSign.astro';
+import { LOYALTY } from '../data/loyalty';
+import type { Lang } from '../data/site';
+interface Props { lang: Lang; n: number }
+const { lang, n } = Astro.props;
+const t = LOYALTY[lang];
+---
+<div class:list={['sc', `s${n}`]} aria-hidden="true">
+  {n === 1 && <><div class="on"><CounterSign lang={lang} /><svg class="cup"><use href="#gl-cup" /></svg></div><div class="ctr"></div></>}
+  {n === 2 && <div class="staff">
+    <div class="view"><div class="mini"><b>{t.shop}</b><svg><use href="#gl-qr" /></svg></div><svg class="cr" viewBox="0 0 100 100"><path d="M4 22V10a6 6 0 0 1 6-6h12M78 4h12a6 6 0 0 1 6 6v12M96 78v12a6 6 0 0 1-6 6H78M22 96H10a6 6 0 0 1-6-6V78" /></svg></div>
+    <div class="res"><i><svg><use href="#gl-tick" /></svg></i><span><b>{t.stamped}</b>Anna</span><em>1 / 10</em></div>
+  </div>}
+  {n === 3 && <div class="msg">
+    <div class="to"><span>{t.all}</span><span class="sel">{t.away}</span></div>
+    <p>{t.msgT}<br />{t.msgB}<i></i></p>
+    <div class="snd">{t.send}</div>
+  </div>}
+  {n === 4 && <><div class="on"><svg class="cup"><use href="#gl-cup" /></svg></div><div class="ctr"></div>
+    <div class="rdm"><span><b>{t.free}</b>Anna · 10 / 10</span><div class="snd">{t.redeem}</div></div></>}
+</div>
+<style>
+  .sc{position:relative;height:100%;overflow:hidden;color:#25251c;display:grid;place-items:center;font-size:14px}
+  .s1{background:#68704b}.s2{background:#f3ebdd}.s3{background:#34352a}.s4{background:#c6a875}
+  .ctr{position:absolute;left:0;right:0;bottom:0;height:34px;background:#3b402b}.s4 .ctr{background:#8f754b}
+  .on{position:absolute;bottom:34px;left:0;right:0;display:flex;justify-content:center;align-items:flex-end;gap:26px}
+  .s1 .cup{width:132px;height:90px;margin-bottom:-7px}.s4 .cup{width:235px;height:160px;margin-bottom:-13px}
+  .staff{position:absolute;top:26px;width:236px;height:400px;border:8px solid #24232a;border-radius:34px;background:#25251c;overflow:hidden;box-shadow:0 20px 36px -14px rgba(37,37,28,.6)}
+  .view{position:relative;height:186px;display:grid;place-items:center}
+  .mini{width:112px;padding:9px 0 10px;border-radius:12px;background:#4b5137;color:#f5f0e6;text-align:center;transform:rotate(-4deg)}.mini b{font:600 14px 'Fraunces Variable',serif}.mini svg{display:block;width:84px;height:84px;margin:6px auto 0;border-radius:4px}
+  .cr{position:absolute;width:158px;height:158px;fill:none;stroke:#c6a875;stroke-width:2.6;stroke-linecap:round}
+  .res{display:flex;gap:10px;align-items:center;background:#faf6ee;padding:14px 13px 200px;border-radius:18px 18px 0 0;font-size:12.5px;line-height:1.35}
+  .res b,.rdm b{display:block;font-size:14px}.res i{flex:none;width:30px;height:30px;border-radius:50%;background:#4b5137;color:#f5f0e6;display:grid;place-items:center}.res i svg{width:17px;height:17px}
+  .res em{font:600 14px 'Inter Variable',sans-serif;color:#4b5137;margin-left:auto;white-space:nowrap}
+  .msg{width:min(330px,82%);box-sizing:border-box;background:#faf6ee;border-radius:18px;padding:16px;box-shadow:0 20px 36px -14px rgba(0,0,0,.7)}
+  .to{display:flex;flex-wrap:wrap;gap:6px}.to span{padding:7px 12px;border-radius:99px;font-size:13px;font-weight:600;box-shadow:inset 0 0 0 1px #cfc6b0;color:#5d5c4c}.to .sel{background:#25251c;color:#faf6ee;box-shadow:none}
+  .msg p{font-size:17px;line-height:1.45;margin:16px 2px 18px;min-height:3.9em}.msg p i{display:inline-block;width:2px;height:1.1em;background:#4b5137;margin-left:3px;vertical-align:-.18em}
+  .snd{display:inline-block;padding:10px 20px;border-radius:99px;background:#4b5137;color:#fff;font-weight:600;font-size:14px}
+  .rdm{position:absolute;top:26px;width:min(330px,82%);box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 13px 13px 18px;border-radius:18px;background:#faf6ee;font-size:13px;line-height:1.4;box-shadow:0 14px 26px -14px rgba(60,45,15,.6)}
+  .rdm b{font-size:16px}
+  @media(max-width:640px){.staff{top:14px}.view{height:172px}}
+  @media(max-width:350px){.on{font-size:12px;gap:18px}}
+</style>

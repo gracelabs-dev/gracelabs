@@ -1,0 +1,23 @@
+---
+// Short link for the film and the QR code: /loyalty picks the language from the browser.
+import { SITE } from '../data/site';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Loyalty card · Grace Labs</title>
+    <link rel="canonical" href={`${SITE.url}/en/loyalty/`} />
+    <script is:inline>
+      (function () {
+        var n = navigator.languages || [navigator.language || 'en'], p = 'en';
+        for (var i = 0; i < n.length; i++) { var c = String(n[i] || '').slice(0, 2).toLowerCase(); if (c === 'de' || c === 'en' || c === 'hu') { p = c; break; } }
+        location.replace('/' + p + '/loyalty/' + location.search + location.hash);
+      })();
+    </script>
+  </head>
+  <body style="background:#08080b;color:#f2efe9;font-family:system-ui,sans-serif">
+    <p><a href="/en/loyalty/" style="color:#ffd06b">English</a> · <a href="/de/loyalty/" style="color:#ffd06b">Deutsch</a> · <a href="/hu/loyalty/" style="color:#ffd06b">Magyar</a></p>
+  </body>
+</html>

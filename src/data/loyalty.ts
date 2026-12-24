@@ -1,0 +1,115 @@
+import type { Lang } from './site';
+// Prices and the points marked "to build" must be settled before this page goes live (see the note at `todo`).
+export const todo = ['messages', 'birthday gift', 'we miss you', 'owner page', 'customer list export'];
+
+const en = {
+  title: 'Loyalty card for your business · Grace Labs', desc: 'A digital stamp card in Apple Wallet and Google Wallet. No app for your customers, one price, everything included.',
+  h1: 'Your regulars, in their phone.', lead: 'A stamp card that lives in Apple Wallet and Google Wallet. Nobody has to download an app, and nobody can lose it.',
+  cta: 'Get your card', how: 'See how it works', from: 'CHF 12 a month. Everything included. First 30 days free.',
+  shop: 'Bros Cafe', now: 'now', free: 'Free coffee!', added: 'Card added',
+  msgT: 'We miss you!', msgB: 'Cake is on us this week.',
+  phoneCap: 'Your customer’s phone', signT: 'Your stamp card', signB: 'Scan with your camera', stamped: 'Stamp added', all: 'Everyone', away: 'Not seen in a while', redeem: 'Redeem',
+  film: 'Play the film',
+  card: { levels: ['Member', 'Bronze', 'Silver', 'Gold', 'Diamond'], to: ['To Bronze', 'To Silver', 'To Gold'], coffees: 'Coffees', free: 'Free coffees', level: 'Level', since: 'since' },
+  levT: 'The card grows with your regulars', levP: 'Each coffee grows the plant on the card, from an empty pot to a tree. Loyal customers move up a level.', levN: 'You decide the levels. These are the rules at Bros Cafe.',
+  lev: [['From the first coffee', 'Free coffee after 10 stamps'], ['From 50 coffees', 'Free coffee after 9 stamps'], ['From 150 coffees', 'Free coffee after 8 stamps'], ['From 300 coffees', 'Free coffee after 7 stamps'], ['Given by the owner', 'Every coffee is free']],
+  stepsT: 'How it works', steps: [
+    ['Your customer scans', 'They scan the small sign on your counter, enter name and email, and add the card to their phone.'],
+    ['You stamp', 'Your team scans the card with a normal phone. The new stamp shows up right away.'],
+    ['You say hello', 'Quiet week? Write one line. It appears on the phones of customers who agreed to messages.'],
+    ['They get their reward', 'Ten stamps, one free coffee, or whatever suits your shop. Your team redeems it with one tap.'],
+  ],
+  incT: 'Everything is included', inc: [
+    ['For your customers', ['Card in Apple Wallet and Google Wallet', 'No app, no password', 'Stamps update by themselves', 'Bonus for bringing a friend', 'A gift on their birthday', 'Levels for your best customers']],
+    ['For your team', ['Scan with any phone', 'Own access for each person', 'See who gave which stamp', 'Each reward works only once']],
+    ['For you', ['Card in your colours, with your logo', 'Sign with your code, ready to print', 'Messages to everyone, or only to those you haven’t seen in a while', 'Numbers: visits, new and returning customers', 'Customer list you can download', 'Delete a customer’s data in one step']],
+    ['From us', ['We set everything up with you', 'Help in English, German and Hungarian', 'Answer within one working day']],
+  ],
+  proofT: 'We use it ourselves', proof: 'My brothers and I run Bros Cafe in Budapest. Our own regulars collect their stamps with this card every day.', proofL: 'Visit broscafe.hu',
+  priceT: 'One price', price: '12', cur: 'CHF', per: 'a month', year: 'or CHF 120 a year', terms: ['First 30 days free', 'No setup fee', 'As many customers and stamps as you like', 'Cancel any time'],
+  faqT: 'Good questions', faq: [
+    ['Do my customers need an app?', 'No. The card goes into the wallet that is already on the phone, next to boarding passes and tickets.'],
+    ['What do I need?', 'A phone with a camera for your team, and a spot on the counter for the sign. That’s all.'],
+    ['What happens to my paper cards?', 'You can swap them at the counter: your team adds the stamps your customer already has.'],
+    ['Is it only for cafés?', 'No. It works for bakeries, hair salons, restaurants, shops: anywhere people come back.'],
+    ['Who gets my messages?', 'Only customers who said yes to messages. They can change their mind at any time.'],
+    ['What if a customer gets a new phone?', 'The stamps are saved with us, not on the phone. They open their card again and carry on.'],
+    ['I use Odoo. Is there something for me?', 'Yes, a module that puts the loyalty cards from your Odoo into the wallet.'],
+  ], odoo: 'See the Odoo module',
+  formT: 'Get your card', formLead: 'Tell me the name of your shop. I’ll show you how your card could look.', name: 'Your name', contact: 'Email or phone', msg: 'Your shop', ph: 'What is it called, and where is it?', send: 'Send', thanks: 'Thank you! I’ll be in touch.', err: 'That did not work. Please write to', wa: 'Or write on WhatsApp',
+};
+type T = typeof en;
+const de: T = {
+  title: 'Treuekarte für dein Geschäft · Grace Labs', desc: 'Eine digitale Stempelkarte in Apple Wallet und Google Wallet. Keine App für deine Kunden, ein Preis, alles dabei.',
+  h1: 'Deine Karte, auf jedem Handy.', lead: 'Eine Stempelkarte in Apple Wallet und Google Wallet. Niemand muss eine App laden, und niemand kann sie verlieren.',
+  cta: 'Hol dir deine Karte', how: 'So funktioniert’s', from: 'CHF 12 im Monat. Alles dabei. Die ersten 30 Tage gratis.',
+  shop: 'Bros Cafe', now: 'jetzt', free: 'Gratiskaffee!', added: 'Karte hinzugefügt',
+  msgT: 'Wir vermissen dich!', msgB: 'Der Kuchen geht diese Woche auf uns.',
+  phoneCap: 'Das Handy deiner Kundin', signT: 'Deine Stempelkarte', signB: 'Mit der Kamera scannen', stamped: 'Stempel ist drauf', all: 'Alle', away: 'Lange nicht da', redeem: 'Einlösen',
+  film: 'Film abspielen',
+  card: { levels: ['Mitglied', 'Bronze', 'Silber', 'Gold', 'Diamant'], to: ['Bis Bronze', 'Bis Silber', 'Bis Gold'], coffees: 'Kaffees', free: 'Gratiskaffees', level: 'Stufe', since: 'seit' },
+  levT: 'Die Karte wächst mit deinen Stammgästen', levP: 'Mit jedem Kaffee wächst die Pflanze auf der Karte, vom leeren Topf bis zum Baum. Treue Kunden steigen eine Stufe auf.', levN: 'Du bestimmst die Stufen. Das hier sind die Regeln im Bros Cafe.',
+  lev: [['Ab dem ersten Kaffee', 'Gratiskaffee nach 10 Stempeln'], ['Ab 50 Kaffees', 'Gratiskaffee nach 9 Stempeln'], ['Ab 150 Kaffees', 'Gratiskaffee nach 8 Stempeln'], ['Ab 300 Kaffees', 'Gratiskaffee nach 7 Stempeln'], ['Vergibt der Inhaber', 'Jeder Kaffee ist gratis']],
+  stepsT: 'So funktioniert’s', steps: [
+    ['Deine Kundin scannt', 'Sie scannt das kleine Schild auf deiner Theke, gibt Name und E-Mail ein und fügt die Karte auf dem Handy hinzu.'],
+    ['Du stempelst', 'Dein Team scannt die Karte mit einem normalen Handy. Der neue Stempel ist sofort da.'],
+    ['Du meldest dich', 'Ruhige Woche? Schreib einen Satz. Er erscheint auf den Handys der Kunden, die Nachrichten erlaubt haben.'],
+    ['Sie bekommen ihre Belohnung', 'Zehn Stempel, ein Gratiskaffee, oder was zu deinem Geschäft passt. Dein Team löst sie mit einem Tipp ein.'],
+  ],
+  incT: 'Alles ist dabei', inc: [
+    ['Für deine Kunden', ['Karte in Apple Wallet und Google Wallet', 'Keine App, kein Passwort', 'Stempel erscheinen von selbst', 'Bonus für mitgebrachte Freunde', 'Ein Geschenk zum Geburtstag', 'Stufen für deine besten Kunden']],
+    ['Für dein Team', ['Scannen mit jedem Handy', 'Eigener Zugang für jede Person', 'Sehen, wer welchen Stempel gegeben hat', 'Jede Belohnung gilt nur einmal']],
+    ['Für dich', ['Karte in deinen Farben, mit deinem Logo', 'Schild mit deinem Code, bereit zum Drucken', 'Nachrichten an alle, oder nur an Kunden, die lange nicht da waren', 'Zahlen: Besuche, neue und wiederkehrende Kunden', 'Kundenliste zum Herunterladen', 'Daten einer Person in einem Schritt löschen']],
+    ['Von uns', ['Wir richten alles mit dir ein', 'Hilfe auf Deutsch, Englisch und Ungarisch', 'Antwort innert einem Arbeitstag']],
+  ],
+  proofT: 'Wir nutzen sie selbst', proof: 'Meine Brüder und ich führen das Bros Cafe in Budapest. Unsere eigenen Stammgäste sammeln ihre Stempel jeden Tag mit dieser Karte.', proofL: 'broscafe.hu ansehen',
+  priceT: 'Ein Preis', price: '12', cur: 'CHF', per: 'im Monat', year: 'oder CHF 120 im Jahr', terms: ['Die ersten 30 Tage gratis', 'Keine Einrichtungskosten', 'So viele Kunden und Stempel, wie du willst', 'Jederzeit kündbar'],
+  faqT: 'Gute Fragen', faq: [
+    ['Brauchen meine Kunden eine App?', 'Nein. Die Karte kommt ins Wallet, das schon auf dem Handy ist, neben Bordkarten und Tickets.'],
+    ['Was brauche ich?', 'Ein Handy mit Kamera für dein Team und einen Platz auf der Theke für das Schild. Das ist alles.'],
+    ['Was passiert mit meinen Papierkarten?', 'Du kannst sie an der Theke eintauschen: Dein Team trägt die Stempel ein, die deine Kunden schon haben.'],
+    ['Ist das nur für Cafés?', 'Nein. Es passt für Bäckereien, Coiffeursalons, Restaurants, Läden: überall, wo Leute wiederkommen.'],
+    ['Wer bekommt meine Nachrichten?', 'Nur Kunden, die Ja zu Nachrichten gesagt haben. Sie können sich jederzeit anders entscheiden.'],
+    ['Was, wenn jemand ein neues Handy hat?', 'Die Stempel sind bei uns gespeichert, nicht auf dem Handy. Karte neu öffnen und weitersammeln.'],
+    ['Ich arbeite mit Odoo. Gibt es etwas für mich?', 'Ja, ein Modul, das die Treuekarten aus deinem Odoo ins Wallet bringt.'],
+  ], odoo: 'Odoo-Modul ansehen',
+  formT: 'Hol dir deine Karte', formLead: 'Schreib mir, wie dein Geschäft heisst. Ich zeige dir, wie deine Karte aussehen könnte.', name: 'Dein Name', contact: 'E-Mail oder Telefon', msg: 'Dein Geschäft', ph: 'Wie heisst es, und wo ist es?', send: 'Abschicken', thanks: 'Danke! Ich melde mich.', err: 'Das hat nicht geklappt. Schreib bitte an', wa: 'Oder schreib auf WhatsApp',
+};
+const hu: T = {
+  title: 'Hűségkártya a vállalkozásodnak · Grace Labs', desc: 'Digitális pecsétkártya az Apple Walletben és a Google Walletben. A vendégeidnek nem kell app, egy ár, minden benne van.',
+  h1: 'A törzsvendégeid, a telefonjukon.', lead: 'Pecsétkártya az Apple Walletben és a Google Walletben. Senkinek nem kell appot letöltenie, és senki nem tudja elveszíteni.',
+  cta: 'Kérem a kártyámat', how: 'Így működik', from: '3 900 Ft havonta. Minden benne van. Az első 30 nap ingyenes.',
+  shop: 'Bros Cafe', now: 'most', free: 'Ingyen kávé!', added: 'Kártya hozzáadva',
+  msgT: 'Hiányzol!', msgB: 'Ezen a héten a vendégünk vagy egy sütire.',
+  phoneCap: 'A vendéged telefonja', signT: 'A pecsétkártyád', signB: 'Olvasd be a kamerával', stamped: 'Új pecsét', all: 'Mindenki', away: 'Régen járt itt', redeem: 'Beváltás',
+  film: 'Film lejátszása',
+  card: { levels: ['Klubtag', 'Bronz', 'Ezüst', 'Arany', 'Gyémánt'], to: ['Bronzig', 'Ezüstig', 'Aranyig'], coffees: 'Kávék', free: 'Ingyen kávék', level: 'Szint', since: 'óta' },
+  levT: 'A kártya együtt nő a törzsvendégeiddel', levP: 'Minden kávéval nő a növény a kártyán, az üres cseréptől a fáig. A hűséges vendégek szintet lépnek.', levN: 'A szinteket te határozod meg. Ezek a Bros Cafe szabályai.',
+  lev: [['Az első kávétól', '10 pecsét után ingyen kávé'], ['50 kávétól', '9 pecsét után ingyen kávé'], ['150 kávétól', '8 pecsét után ingyen kávé'], ['300 kávétól', '7 pecsét után ingyen kávé'], ['A tulajdonos adja', 'Minden kávé ingyenes']],
+  stepsT: 'Így működik', steps: [
+    ['A vendéged beolvassa a kódot', 'Beolvassa a kis táblát a pultodon, megadja a nevét és az e-mail-címét, és hozzáadja a kártyát a telefonjához.'],
+    ['Te pecsételsz', 'A csapatod egy sima telefonnal olvassa be a kártyát. Az új pecsét azonnal megjelenik.'],
+    ['Te köszönsz rájuk', 'Csendes hét? Írj egy mondatot. Azoknak a telefonján jelenik meg, akik kértek üzenetet.'],
+    ['Megkapják a jutalmukat', 'Tíz pecsét, egy ingyen kávé, vagy ami hozzád illik. A csapatod egy koppintással beváltja.'],
+  ],
+  incT: 'Minden benne van', inc: [
+    ['A vendégeidnek', ['Kártya az Apple Walletben és a Google Walletben', 'Nincs app, nincs jelszó', 'A pecsétek maguktól frissülnek', 'Bónusz, ha barátot hoznak', 'Ajándék a születésnapjukra', 'Szintek a legjobb vendégeidnek']],
+    ['A csapatodnak', ['Beolvasás bármilyen telefonnal', 'Mindenkinek saját hozzáférés', 'Látszik, ki melyik pecsétet adta', 'Minden jutalom csak egyszer váltható be']],
+    ['Neked', ['Kártya a te színeiddel és logóddal', 'Tábla a kódoddal, nyomtatásra készen', 'Üzenet mindenkinek, vagy csak azoknak, akik régen jártak nálad', 'Számok: látogatások, új és visszatérő vendégek', 'Letölthető vendéglista', 'Egy vendég adatai egy lépésben törölhetők']],
+    ['Tőlünk', ['Mindent veled együtt állítunk be', 'Segítség magyarul, németül és angolul', 'Válasz egy munkanapon belül']],
+  ],
+  proofT: 'Mi is ezt használjuk', proof: 'A testvéreimmel a budapesti Bros Cafét visszük. A saját törzsvendégeink nap mint nap ezzel a kártyával gyűjtik a pecséteket.', proofL: 'Irány a broscafe.hu',
+  priceT: 'Egy ár', price: '3 900', cur: 'Ft', per: 'havonta', year: 'vagy 39 000 Ft egy évre', terms: ['Az első 30 nap ingyenes', 'Nincs beállítási díj', 'Annyi vendég és pecsét, amennyit szeretnél', 'Bármikor lemondható'],
+  faqT: 'Jó kérdések', faq: [
+    ['Kell app a vendégeimnek?', 'Nem. A kártya a telefonon már meglévő Walletbe kerül, a beszállókártyák és jegyek mellé.'],
+    ['Mire van szükségem?', 'Egy kamerás telefonra a csapatodnak, és egy kis helyre a pulton a táblának. Ennyi.'],
+    ['Mi lesz a papírkártyáimmal?', 'A pultnál becserélheted őket: a csapatod beírja a már összegyűjtött pecséteket.'],
+    ['Csak kávézóknak való?', 'Nem. Pékségeknek, fodrászatoknak, éttermeknek, boltoknak is jó: mindenhol, ahová visszajárnak.'],
+    ['Ki kapja meg az üzeneteimet?', 'Csak az, aki igent mondott rá. Bármikor meggondolhatja magát.'],
+    ['Mi van, ha valaki telefont cserél?', 'A pecsétek nálunk vannak elmentve, nem a telefonon. Újra megnyitja a kártyát, és gyűjt tovább.'],
+    ['Odoót használok. Nekem is van valami?', 'Igen, egy modul, amely az Odoo hűségkártyáidat a Walletbe teszi.'],
+  ], odoo: 'Az Odoo-modul megnézése',
+  formT: 'Kérem a kártyámat', formLead: 'Írd meg, hogy hívják a helyedet. Megmutatom, milyen lehetne a kártyád.', name: 'A neved', contact: 'E-mail vagy telefon', msg: 'A helyed', ph: 'Hogy hívják, és hol van?', send: 'Küldés', thanks: 'Köszönöm! Jelentkezem.', err: 'Ez nem sikerült. Kérlek, írj ide:', wa: 'Vagy írj WhatsAppon',
+};
+export const LOYALTY: Record<Lang, T> = { en, de, hu };
+export const ODOO_URL = 'https://apps.odoo.com/apps/modules/19.0/loyalty_wallet_pass';

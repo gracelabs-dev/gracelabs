@@ -1,0 +1,41 @@
+---
+// A phone with the Bros Cafe card of one made-up customer. state 0 = hero, 1–4 = the four steps.
+import BrosCard, { type CardState } from './BrosCard.astro';
+import { LOYALTY } from '../data/loyalty';
+import type { Lang } from '../data/site';
+interface Props { lang: Lang; state: number; id?: string }
+const { lang, state, id } = Astro.props;
+const t = LOYALTY[lang];
+const hero: CardState[] = [{ s: 0, strip: 'm6', count: '6 / 10', coffees: 36, free: 3, next: 14 }];
+const steps: CardState[] = [
+  { s: 1, strip: 'm0', count: '0 / 10', coffees: 0, free: 0, next: 50 },
+  { s: 2, strip: 'm1', count: '1 / 10', coffees: 1, free: 0, next: 49 },
+  { s: 3, strip: 'm9', count: '9 / 10', coffees: 39, free: 3, next: 11 },
+  { s: 4, strip: 'm10', count: '10 / 10', coffees: 40, free: 3, next: 10 },
+];
+const notes = [[1, t.added, t.shop], [3, t.msgT, t.msgB], [4, t.free, t.shop]] as const;
+---
+<div class="ph" id={id} data-s={state} aria-hidden="true">
+  <div class="isl"></div>
+  {state > 0 && <div class="note"><span class="ico"><i></i></span>{notes.map(([n, a, b]) => <span class={`m${n}`}><b>{a}</b>{b}</span>)}<small>{t.now}</small></div>}
+  <div class="pass p1"><svg viewBox="0 0 24 24"><path d="M3 13l18-7-5 14-4-6z" /></svg><i></i></div>
+  <div class="pass p2"><svg viewBox="0 0 24 24"><path d="M4 8h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4zM14 8v10" /></svg><i></i></div>
+  <div class="card"><BrosCard lang={lang} level={0} name="Anna Kovács" since={2026} states={state ? steps : hero} /></div>
+</div>
+<style>
+  .ph{position:relative;width:min(300px,72vw);aspect-ratio:300/530;box-sizing:border-box;border-radius:46px;border:9px solid #24232a;background:linear-gradient(170deg,#34303a,#17161b 60%);box-shadow:0 0 0 1px rgba(255,255,255,.14),0 30px 50px -18px rgba(0,0,0,.75);padding:66px 11px 11px;overflow:hidden;color:#25251c}
+  .isl{position:absolute;top:12px;left:50%;width:84px;height:24px;margin-left:-42px;border-radius:20px;background:#0a0a0d}
+  .note{position:absolute;z-index:2;top:44px;left:9px;right:9px;display:flex;gap:9px;align-items:center;padding:10px 12px;border-radius:18px;background:#faf6ee;font-size:12.5px;line-height:1.35;transform:translateY(-130px);transition:transform .55s cubic-bezier(.2,.9,.25,1);box-shadow:0 12px 30px rgba(0,0,0,.35)}
+  .note b{display:block}.note small{margin-left:auto;align-self:flex-start;font-size:11px;color:#6d6a5c}
+  .ico{flex:none;width:32px;height:32px;border-radius:9px;background:#4b5137;display:grid;place-items:center}
+  .ico i{width:19px;height:22px;background:#f5f0e6;-webkit-mask:url(/img/loyalty/bros-cup.webp) center/contain no-repeat;mask:url(/img/loyalty/bros-cup.webp) center/contain no-repeat}
+  .m1,.m3,.m4{display:none}[data-s="1"] .m1,[data-s="3"] .m3,[data-s="4"] .m4{display:block}
+  [data-s="1"] .note,[data-s="3"] .note,[data-s="4"] .note{transform:none}
+  .pass{position:absolute;left:11px;right:11px;height:130px;border-radius:14px;padding:12px 14px;box-sizing:border-box;display:flex;gap:10px;align-items:flex-start;color:#f2efe9}
+  .pass svg{width:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}.pass i{height:6px;width:74px;border-radius:3px;background:currentColor;opacity:.4;margin-top:6px}
+  .p1{bottom:-32px;background:#2f4a5e}.p2{bottom:-82px;background:#5b4a6b}
+  .card{position:relative;border-radius:13px;box-shadow:0 0 0 1px rgba(245,240,230,.12),0 8px 18px rgba(0,0,0,.35);transition:transform .6s cubic-bezier(.2,.9,.25,1)}
+  [data-s="1"] .card,[data-s="3"] .card,[data-s="4"] .card{transform:translateY(40px)}
+  .ph[data-s="3"]:lang(de) .card{transform:translateY(54px)}
+  @media(prefers-reduced-motion:reduce){.note,.card{transition:none}}
+</style>

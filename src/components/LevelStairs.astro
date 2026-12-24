@@ -1,0 +1,53 @@
+---
+// The five levels of Bros Cafe: cards standing on a staircase (wide screens), a strip to swipe (phones).
+import BrosCard, { type CardState } from './BrosCard.astro';
+import { LOYALTY } from '../data/loyalty';
+import type { Lang } from '../data/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = LOYALTY[lang];
+// free coffees fit the rules: 10, 9, 8, 7 stamps per free coffee
+const cards: { name: string; since: number; st: CardState }[] = [
+  { name: 'Anna Kovács', since: 2026, st: { strip: 'm6', count: '6 / 10', coffees: 36, free: 3, next: 14 } },
+  { name: 'Réka Szabó', since: 2026, st: { strip: 'bronze', count: '4 / 9', coffees: 72, free: 7, next: 78 } },
+  { name: 'Luca Varga', since: 2026, st: { strip: 'silver', count: '5 / 8', coffees: 178, free: 19, next: 122 } },
+  { name: 'Bence Nagy', since: 2025, st: { strip: 'gold', count: '6 / 7', coffees: 320, free: 37 } },
+  { name: 'Gábor Tóth', since: 2025, st: { strip: 'diamond', count: '', coffees: 640, free: 83 } },
+];
+---
+<div class="wrap" tabindex="0" role="region" aria-label={t.levT}>
+  <ol class="stairs">{cards.map((c, i) => <li class={`l${i}`} style={`--i:${i}`}>
+    <div class="cd"><BrosCard lang={lang} level={i as 0} name={c.name} since={c.since} states={[c.st]} lazy /></div>
+    <div class="step"><h3>{t.card.levels[i]}</h3><p>{t.lev[i][0]}</p><p><b>{t.lev[i][1]}</b></p><img src={`/img/loyalty/plant-${i + 4}.webp`} width="300" height="296" alt="" loading="lazy" decoding="async" /></div>
+  </li>)}</ol>
+</div>
+<style>
+  ol{list-style:none;margin:0;padding:0}
+  .l0{--k:#f5f0e6}.l1{--k:#e2a26c}.l2{--k:#d6dee8}.l3{--k:#f2ca6c}.l4{--k:#b0d4ee}
+  h3{font-size:28px;line-height:1.15;color:var(--k);margin-bottom:8px}
+  p{font-size:16px;line-height:1.45;color:#dcd7c9}p b{font-weight:600;color:#faf6ee}
+  .cd{border-radius:15px;box-shadow:0 0 0 1px rgba(245,240,230,.16),0 18px 30px -8px rgba(0,0,0,.6)}
+  @media(min-width:901px){
+    .wrap{container-type:inline-size;outline-offset:-2px}
+    /* --c: width of a stair, --w: width of a card, --y: height of a stair */
+    .stairs{--c:18cqw;--w:28cqw;--y:9.7cqw;display:grid;grid-template-columns:28cqw repeat(4,18cqw);align-items:end}
+    li{position:relative;z-index:calc(5 - var(--i));height:calc(var(--y)*var(--i) + 160px)}
+    .cd{position:absolute;right:14px;bottom:calc(100% - 3cqw);width:calc(var(--w) - 28px)}
+    /* the lower part with the code disappears behind the stair */
+    .cd :global(.bc){aspect-ratio:1/.84}.cd :global(.qr){display:none}
+    .step img{position:absolute;right:0;left:0;margin:auto;bottom:14px;width:min(86%,calc(var(--y)*var(--i) + 20px));height:auto}
+    .l0 .step img{left:auto;width:40%}
+    .step{position:relative;height:100%;box-sizing:border-box;padding:22px 14px 0 20px;background:#393c2a;box-shadow:inset 0 8px 0 #c6a875}
+    .l0 .step{padding-left:14px}.l0 .step p{max-width:56%}
+    .l0 .step:before,.l4 .step:after{content:'';position:absolute;top:0;bottom:0;width:50vw;background:inherit;box-shadow:inherit}
+    .l0 .step:before{right:100%}.l4 .step:after{left:100%}
+  }
+  @media(min-width:901px) and (max-width:1180px){h3{font-size:24px}p{font-size:15px}.step{padding-left:14px!important}li{height:calc(var(--y)*var(--i) + 190px)}.l0 .step p{max-width:62%}.l0 .step img{width:32%}}
+  @media(max-width:900px){
+    .step img{display:none}
+    .wrap{overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--pad);scrollbar-width:none;margin:0 calc(var(--pad)*-1);outline-offset:-3px}.wrap::-webkit-scrollbar{display:none}
+    .stairs{display:flex;gap:16px;width:max-content;padding:6px var(--pad) 4px}
+    li{width:min(78vw,320px);scroll-snap-align:start}
+    .step{padding:20px 4px 0}
+  }
+</style>

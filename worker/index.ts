@@ -21,7 +21,7 @@ const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
 const clean = (v: unknown, max: number) => String(v ?? '').replace(/\r/g, '').trim().slice(0, max);
 const oneLine = (v: unknown, max: number) => clean(v, max).replace(/\s+/g, ' ');
-const PLANS: Record<string, string> = { grace: 'Grace', start: 'Start', business: 'Business', pro: 'Pro' };
+const PLANS: Record<string, string> = { grace: 'Grace', start: 'Start', business: 'Business', pro: 'Pro', loyalty: 'Loyalty card' };
 
 export default {
   async fetch(req, env, ctx) {

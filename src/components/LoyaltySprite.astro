@@ -1,0 +1,17 @@
+---
+// Shapes used several times on the loyalty page: the code, the cup, the tick.
+import qr from '../data/loyalty-qr.json';
+const n = qr.length;
+const d = qr.flatMap((r, y) => r.map((v, x) => (v ? `M${x} ${y}h1v1h-1z` : ''))).join('');
+---
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="gl-qr" viewBox={`-2 -2 ${n + 4} ${n + 4}`}><rect x="-2" y="-2" width={n + 4} height={n + 4} fill="#fff" /><path d={d} fill="#1b1410" shape-rendering="crispEdges" /></symbol>
+  <symbol id="gl-tick" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+  <symbol id="gl-cup" viewBox="0 0 220 150">
+    <ellipse cx="100" cy="132" rx="96" ry="14" fill="#cbbd9f" /><ellipse cx="100" cy="128" rx="96" ry="13" fill="#faf6ee" /><ellipse cx="100" cy="127" rx="52" ry="6" fill="#ddd2bb" />
+    <path d="M160 52c30-8 46 4 42 24-4 19-26 28-52 26" fill="none" stroke="#ebe2ce" stroke-width="11" stroke-linecap="round" />
+    <path d="M30 38c0 52 22 88 48 88h44c26 0 48-36 48-88z" fill="#faf6ee" /><path d="M128 126c24-4 42-38 42-88h-22c0 50-10 80-34 88z" fill="#e0d5bd" />
+    <ellipse cx="100" cy="38" rx="70" ry="18" fill="#fffdf8" /><ellipse cx="100" cy="40" rx="62" ry="14" fill="#8a4b25" />
+    <path d="M100 51c-20-3-34-8-30-13 3-4 14-4 22-1 2-5 14-5 16 0 8-3 19-3 22 1 4 5-10 10-30 13z" fill="#f6dfb8" />
+  </symbol>
+</svg>

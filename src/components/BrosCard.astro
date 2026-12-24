@@ -1,0 +1,39 @@
+---
+// The Bros Cafe wallet card. Text is HTML in the page language, the strip (stamps + plant) is the real picture.
+// Several states can lie on top of each other: a parent with data-s="n" shows the one with that number.
+import { LOYALTY } from '../data/loyalty';
+import type { Lang } from '../data/site';
+export interface CardState { s?: number; strip: string; count: string; coffees: number; free: number; next?: number }
+interface Props { lang: Lang; level: 0 | 1 | 2 | 3 | 4; name: string; since: number; states: CardState[]; lazy?: boolean }
+const { lang, level, name, since, states, lazy = false } = Astro.props;
+const c = LOYALTY[lang].card;
+const key = ['member', 'bronze', 'silver', 'gold', 'diamond'][level];
+const full = lang === 'hu' ? name.split(' ').reverse().join(' ') : name;
+---
+<div class="bcw" aria-hidden="true"><div class:list={['bc', key]}>
+  <div class="hd"><i class="cup"></i><b>BROS<br />CAFE</b><span class="lv"><small>{c.levels[level]}</small>{states.map(x => <em data-st={x.s}>{x.count || <svg viewBox="0 0 10 14"><path d="M5 0l5 7-5 7-5-7z" /></svg>}</em>)}</span></div>
+  <div class="sp">{states.map(x => <img data-st={x.s} src={`/img/loyalty/strip-${x.strip}.webp`} width="760" height="249" alt="" loading={lazy ? 'lazy' : 'eager'} decoding="async" />)}
+    <p class="nm">{full}<small>{c.levels[level]} · {lang === 'hu' ? `${since} ${c.since}` : `${c.since} ${since}`}</small></p></div>
+  {states.map(x => <div class="vl" data-st={x.s}><span><small>{c.coffees}</small>{x.coffees}</span><span><small>{c.free}</small>{x.free}</span>
+    <span>{x.next ? <><small>{c.to[level]}</small>{x.next}</> : <><small>{c.level}</small>{c.levels[level]}</>}</span></div>)}
+  <svg class="qr"><use href="#gl-qr" /></svg>
+</div></div>
+<style>
+  .bcw{container-type:inline-size;width:100%}
+  .bc{--k:#f5f0e6;--l:#c8c8ac;position:relative;aspect-ratio:1/1.245;border-radius:4.4cqw;overflow:hidden;background:#4b5137;color:var(--k);font-family:'Inter Variable',sans-serif;text-align:left}
+  .bronze{--k:#e2a26c}.silver{--k:#d6dee8}.gold{--k:#f2ca6c}.diamond{--k:#b0d4ee;--l:#8ca0b6;background:#161920}
+  small{display:block;font-size:3.1cqw;line-height:1.3;font-weight:500;color:var(--l);text-transform:uppercase}
+  .hd{height:17.2cqw;display:flex;align-items:center;gap:2.4cqw;padding:0 3.8cqw 0 3.2cqw}
+  .hd b{font-weight:600;font-size:5cqw;line-height:1.05}
+  .cup{width:10.6cqw;aspect-ratio:6/7;background:var(--k);-webkit-mask:url(/img/loyalty/bros-cup.webp) center/contain no-repeat;mask:url(/img/loyalty/bros-cup.webp) center/contain no-repeat}
+  .lv{margin-left:auto;display:grid;justify-items:end;text-align:right}.lv small,.lv em{grid-column:1}.lv em{grid-row:2;font-style:normal;font-size:5.6cqw;line-height:1.15;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .lv svg{display:block;width:3.8cqw;fill:currentColor;margin-top:.6cqw}
+  .sp{position:relative;height:35cqw;overflow:hidden}.sp img{position:absolute;left:-6%;top:0;width:112%;height:auto;display:block}
+  .nm{position:absolute;left:4.3cqw;top:3.6cqw;font-size:8.6cqw;line-height:1;font-weight:300;letter-spacing:-.02em;white-space:nowrap}.nm small{letter-spacing:0;margin-top:1.4cqw}
+  .vl{position:absolute;left:4.3cqw;right:4.3cqw;top:55cqw;display:grid;grid-template-columns:1fr 1.3fr 1fr;font-size:5cqw;line-height:1.3;font-variant-numeric:tabular-nums}
+  .vl span:nth-child(2){text-align:center}.vl span:nth-child(3){text-align:right}
+  .qr{position:absolute;left:50%;bottom:4.4cqw;width:40cqw;height:40cqw;margin-left:-20cqw;border-radius:2.4cqw}
+  [data-st]{opacity:0;transition:opacity .35s cubic-bezier(.23,1,.32,1)}
+  :global([data-s="0"]) [data-st="0"],:global([data-s="1"]) [data-st="1"],:global([data-s="2"]) [data-st="2"],:global([data-s="3"]) [data-st="3"],:global([data-s="4"]) [data-st="4"]{opacity:1}
+  @media(prefers-reduced-motion:reduce){[data-st]{transition:none}}
+</style>
