@@ -4,7 +4,7 @@ import type { Lang } from './site';
 const en = {
   title: 'Loyalty card for your business · Grace Labs', desc: 'A digital stamp card in Apple Wallet and Google Wallet. No app for your customers, one price, everything included.',
   h1: 'Your regulars, in their phone.', lead: 'A stamp card that lives in Apple Wallet and Google Wallet. No app to download, and no paper card to lose.',
-  cta: 'Get your card', how: 'See how it works', from: 'CHF 12 a month. Everything included. First 14 days free.',
+  cta: 'Get your card', how: 'See how it works', from: 'Set up in about 3 minutes. First 14 days free, then CHF 12 a month.',
   shop: 'Bros Cafe', now: 'now', free: 'Free coffee!', added: 'Card added',
   msgT: 'We miss you!', msgB: 'Cake is on us this week.',
   phoneCap: 'Your customer’s phone', signT: 'Your stamp card', signB: 'Scan with your camera', stamped: 'Stamp added', all: 'Everyone', away: 'Not seen in a while', redeem: 'Redeem',
@@ -42,7 +42,7 @@ type T = typeof en;
 const de: T = {
   title: 'Treuekarte für dein Geschäft · Grace Labs', desc: 'Eine digitale Stempelkarte in Apple Wallet und Google Wallet. Keine App für deine Kunden, ein Preis, alles dabei.',
   h1: 'Deine Karte, auf jedem Handy.', lead: 'Eine Stempelkarte in Apple Wallet und Google Wallet. Keine App zum Herunterladen und keine Papierkarte, die verloren geht.',
-  cta: 'Hol dir deine Karte', how: 'So funktioniert’s', from: 'CHF 12 im Monat. Alles dabei. Die ersten 14 Tage gratis.',
+  cta: 'Hol dir deine Karte', how: 'So funktioniert’s', from: 'In etwa 3 Minuten eingerichtet. Die ersten 14 Tage gratis, dann CHF 12 im Monat.',
   shop: 'Bros Cafe', now: 'jetzt', free: 'Gratiskaffee!', added: 'Karte hinzugefügt',
   msgT: 'Wir vermissen dich!', msgB: 'Der Kuchen geht diese Woche auf uns.',
   phoneCap: 'Das Handy deiner Kundin', signT: 'Deine Stempelkarte', signB: 'Mit der Kamera scannen', stamped: 'Stempel ist drauf', all: 'Alle', away: 'Lange nicht da', redeem: 'Einlösen',
@@ -79,7 +79,7 @@ const de: T = {
 const hu: T = {
   title: 'Hűségkártya a vállalkozásodnak · Grace Labs', desc: 'Digitális pecsétkártya az Apple Walletben és a Google Walletben. A vendégeidnek nem kell app, egy ár, minden benne van.',
   h1: 'Pecsétkártya, ami nem marad otthon.', lead: 'A vendégeid az Apple Walletben vagy a Google Walletben gyűjtik a pecséteket. Nem kell hozzá külön app.',
-  cta: 'Kérem a kártyámat', how: 'Így működik', from: '4 900 Ft havonta. Minden benne van. Az első 14 nap ingyenes.',
+  cta: 'Kérem a kártyámat', how: 'Így működik', from: 'Nagyjából 3 perc a beállítás. Az első 14 nap ingyenes, utána havi 4 900 Ft.',
   shop: 'Bros Cafe', now: 'most', free: 'Ingyen kávé!', added: 'Kártya hozzáadva',
   msgT: 'Hiányzol!', msgB: 'Ezen a héten a vendégünk vagy egy sütire.',
   phoneCap: 'A vendéged telefonja', signT: 'A pecsétkártyád', signB: 'Olvasd be a kamerával', stamped: 'Új pecsét', all: 'Mindenki', away: 'Régen járt itt', redeem: 'Beváltás',
