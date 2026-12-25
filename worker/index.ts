@@ -112,6 +112,7 @@ async function contact(req: Request, env: Env, ctx: ExecutionContext) {
   const contactInfo = oneLine(body.contact, 200);
   const message = clean(body.message, 5000);
   const plan = Object.hasOwn(PLANS, String(body.plan)) ? PLANS[String(body.plan)] : '';
+  const from = body.from === 'instagram' ? 'Instagram' : '';
   const lang = ['en', 'de', 'hu'].includes(String(body.lang)) ? String(body.lang) : 'en';
   if (!contactInfo || !message) return json({ ok: false, error: 'missing' }, 400);
 
@@ -120,7 +121,7 @@ async function contact(req: Request, env: Env, ctx: ExecutionContext) {
     to: [env.MAIL_TO],
     reply_to: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contactInfo) ? contactInfo : undefined,
     subject: `New request${plan ? ` (${plan})` : ''} from ${name || 'someone'} · gracelabs.dev`,
-    text: `Name: ${name || '-'}\nContact: ${contactInfo}\nLanguage: ${lang}\nPlan: ${plan || '-'}\n\n${message}\n`,
+    text: `Name: ${name || '-'}\nContact: ${contactInfo}\nLanguage: ${lang}\nPlan: ${plan || '-'}\n${from ? `From: ${from}\n` : ''}\n${message}\n`,
   };
 
   if (env.DRY_RUN === '1') {

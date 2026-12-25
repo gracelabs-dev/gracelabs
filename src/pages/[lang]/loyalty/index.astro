@@ -70,6 +70,7 @@ const jsonLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntit
             <p class="yr">{t.year}</p>
           </div>
           <div class="deal">
+            <p class="first">{t.first}</p>
             <ul>{t.terms.map(x => <li><svg aria-hidden="true"><use href="#gl-tick" /></svg>{x}</li>)}</ul>
             <a class="btn dark" href="#get">{t.cta}</a>
           </div>
@@ -126,7 +127,7 @@ const jsonLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntit
       const btn = form.querySelector('button')!, err = form.querySelector<HTMLElement>('.err')!;
       btn.disabled = true; err.hidden = true;
       try {
-        const body = { ...Object.fromEntries(new FormData(form)), plan: 'loyalty', lang: form.dataset.langCode };
+        const body = { ...Object.fromEntries(new FormData(form)), plan: 'loyalty', lang: form.dataset.langCode, from: new URLSearchParams(location.search).get('from') ?? '' };
         const res = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout(15000) });
         if (!res.ok) throw new Error(String(res.status));
         btn.textContent = form.dataset.thanks!; form.reset(); nm.textContent = nm.dataset.name!;
@@ -193,6 +194,7 @@ const jsonLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntit
   .num{font-size:20px;font-weight:500;white-space:nowrap}.num b{font:300 clamp(96px,11vw,150px)/.95 'Fraunces Variable',serif;letter-spacing:-.04em;margin:0 4px}
   .ly:lang(hu) .num b{font-size:clamp(76px,9vw,124px);margin-left:0}
   .yr{font-size:18px}
+  .first{font:500 clamp(21px,2vw,26px)/1.25 'Fraunces Variable',serif;margin-bottom:18px;text-wrap:balance}
   .deal ul{display:grid;grid-template-columns:1fr 1.35fr;gap:12px 32px;font-size:17px;margin-bottom:24px}.deal li svg{color:inherit}
 
   /* Bros Cafe: photos up to both edges */

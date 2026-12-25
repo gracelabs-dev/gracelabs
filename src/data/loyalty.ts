@@ -1,17 +1,16 @@
 import type { Lang } from './site';
-// Prices and the points marked "to build" must be settled before this page goes live (see the note at `todo`).
-export const todo = ['messages', 'birthday gift', 'we miss you', 'owner page', 'customer list export'];
+// Prices, trial and features must match ../loyalty-app/src/config.ts and loyalty-wallet/plan/offer.md.
 
 const en = {
   title: 'Loyalty card for your business · Grace Labs', desc: 'A digital stamp card in Apple Wallet and Google Wallet. No app for your customers, one price, everything included.',
-  h1: 'Your regulars, in their phone.', lead: 'A stamp card that lives in Apple Wallet and Google Wallet. Nobody has to download an app, and nobody can lose it.',
-  cta: 'Get your card', how: 'See how it works', from: 'CHF 12 a month. Everything included. First 30 days free.',
+  h1: 'Your regulars, in their phone.', lead: 'A stamp card that lives in Apple Wallet and Google Wallet. No app to download, and no paper card to lose.',
+  cta: 'Get your card', how: 'See how it works', from: 'CHF 12 a month. Everything included. First 14 days free.',
   shop: 'Bros Cafe', now: 'now', free: 'Free coffee!', added: 'Card added',
   msgT: 'We miss you!', msgB: 'Cake is on us this week.',
   phoneCap: 'Your customer’s phone', signT: 'Your stamp card', signB: 'Scan with your camera', stamped: 'Stamp added', all: 'Everyone', away: 'Not seen in a while', redeem: 'Redeem',
   film: 'Play the film',
   card: { levels: ['Member', 'Bronze', 'Silver', 'Gold', 'Diamond'], to: ['To Bronze', 'To Silver', 'To Gold'], coffees: 'Coffees', free: 'Free coffees', level: 'Level', since: 'since' },
-  levT: 'The card grows with your regulars', levP: 'Each coffee grows the plant on the card, from an empty pot to a tree. Loyal customers move up a level.', levN: 'You decide the levels. These are the rules at Bros Cafe.',
+  levT: 'The card grows with your regulars', levP: 'Loyal customers move up a level and get their reward sooner. You decide whether your card has levels.', levN: 'This is our own card at Bros Cafe. Here a plant grows with each coffee.',
   lev: [['From the first coffee', 'Free coffee after 10 stamps'], ['From 50 coffees', 'Free coffee after 9 stamps'], ['From 150 coffees', 'Free coffee after 8 stamps'], ['From 300 coffees', 'Free coffee after 7 stamps'], ['Given by the owner', 'Every coffee is free']],
   stepsT: 'How it works', steps: [
     ['Your customer scans', 'They scan the small sign on your counter, enter name and email, and add the card to their phone.'],
@@ -26,10 +25,11 @@ const en = {
     ['From us', ['We set everything up with you', 'Help in English, German and Hungarian', 'Answer within one working day']],
   ],
   proofT: 'We use it ourselves', proof: 'My brothers and I run Bros Cafe in Budapest. Our own regulars collect their stamps with this card every day.', proofL: 'Visit broscafe.hu',
-  priceT: 'One price', price: '12', cur: 'CHF', per: 'a month', year: 'or CHF 120 a year', terms: ['First 30 days free', 'No setup fee', 'As many customers and stamps as you like', 'Cancel any time'],
+  priceT: 'One price', price: '12', cur: 'CHF', per: 'a month', year: 'or CHF 120 a year', first: 'The first 10 shops pay CHF 9.50 a month, for good.', terms: ['First 14 days free, no bank card', 'No setup fee', 'As many customers and stamps as you like', 'Cancel any time'],
   faqT: 'Good questions', faq: [
     ['Do my customers need an app?', 'No. The card goes into the wallet that is already on the phone, next to boarding passes and tickets.'],
     ['What do I need?', 'A phone with a camera for your team, and a spot on the counter for the sign. That’s all.'],
+    ['When do the 14 days start?', 'With your first customer, not when you sign up. So you can set everything up in peace.'],
     ['What happens to my paper cards?', 'You can swap them at the counter: your team adds the stamps your customer already has.'],
     ['Is it only for cafés?', 'No. It works for bakeries, hair salons, restaurants, shops: anywhere people come back.'],
     ['Who gets my messages?', 'Only customers who said yes to messages. They can change their mind at any time.'],
@@ -41,14 +41,14 @@ const en = {
 type T = typeof en;
 const de: T = {
   title: 'Treuekarte für dein Geschäft · Grace Labs', desc: 'Eine digitale Stempelkarte in Apple Wallet und Google Wallet. Keine App für deine Kunden, ein Preis, alles dabei.',
-  h1: 'Deine Karte, auf jedem Handy.', lead: 'Eine Stempelkarte in Apple Wallet und Google Wallet. Niemand muss eine App laden, und niemand kann sie verlieren.',
-  cta: 'Hol dir deine Karte', how: 'So funktioniert’s', from: 'CHF 12 im Monat. Alles dabei. Die ersten 30 Tage gratis.',
+  h1: 'Deine Karte, auf jedem Handy.', lead: 'Eine Stempelkarte in Apple Wallet und Google Wallet. Keine App zum Herunterladen und keine Papierkarte, die verloren geht.',
+  cta: 'Hol dir deine Karte', how: 'So funktioniert’s', from: 'CHF 12 im Monat. Alles dabei. Die ersten 14 Tage gratis.',
   shop: 'Bros Cafe', now: 'jetzt', free: 'Gratiskaffee!', added: 'Karte hinzugefügt',
   msgT: 'Wir vermissen dich!', msgB: 'Der Kuchen geht diese Woche auf uns.',
   phoneCap: 'Das Handy deiner Kundin', signT: 'Deine Stempelkarte', signB: 'Mit der Kamera scannen', stamped: 'Stempel ist drauf', all: 'Alle', away: 'Lange nicht da', redeem: 'Einlösen',
   film: 'Film abspielen',
   card: { levels: ['Mitglied', 'Bronze', 'Silber', 'Gold', 'Diamant'], to: ['Bis Bronze', 'Bis Silber', 'Bis Gold'], coffees: 'Kaffees', free: 'Gratiskaffees', level: 'Stufe', since: 'seit' },
-  levT: 'Die Karte wächst mit deinen Stammgästen', levP: 'Mit jedem Kaffee wächst die Pflanze auf der Karte, vom leeren Topf bis zum Baum. Treue Kunden steigen eine Stufe auf.', levN: 'Du bestimmst die Stufen. Das hier sind die Regeln im Bros Cafe.',
+  levT: 'Die Karte wächst mit deinen Stammgästen', levP: 'Treue Kunden steigen eine Stufe auf und werden früher belohnt. Stufen sind freiwillig.', levN: 'Unsere eigene Karte im Bros Cafe: Mit jedem Kaffee wächst eine Pflanze.',
   lev: [['Ab dem ersten Kaffee', 'Gratiskaffee nach 10 Stempeln'], ['Ab 50 Kaffees', 'Gratiskaffee nach 9 Stempeln'], ['Ab 150 Kaffees', 'Gratiskaffee nach 8 Stempeln'], ['Ab 300 Kaffees', 'Gratiskaffee nach 7 Stempeln'], ['Vergibt der Inhaber', 'Jeder Kaffee ist gratis']],
   stepsT: 'So funktioniert’s', steps: [
     ['Deine Kundin scannt', 'Sie scannt das kleine Schild auf deiner Theke, gibt Name und E-Mail ein und fügt die Karte auf dem Handy hinzu.'],
@@ -63,10 +63,11 @@ const de: T = {
     ['Von uns', ['Wir richten alles mit dir ein', 'Hilfe auf Deutsch, Englisch und Ungarisch', 'Antwort innert einem Arbeitstag']],
   ],
   proofT: 'Wir nutzen sie selbst', proof: 'Meine Brüder und ich führen das Bros Cafe in Budapest. Unsere eigenen Stammgäste sammeln ihre Stempel jeden Tag mit dieser Karte.', proofL: 'broscafe.hu ansehen',
-  priceT: 'Ein Preis', price: '12', cur: 'CHF', per: 'im Monat', year: 'oder CHF 120 im Jahr', terms: ['Die ersten 30 Tage gratis', 'Keine Einrichtungskosten', 'So viele Kunden und Stempel, wie du willst', 'Jederzeit kündbar'],
+  priceT: 'Ein Preis', price: '12', cur: 'CHF', per: 'im Monat', year: 'oder CHF 120 im Jahr', first: 'Die ersten 10 Geschäfte zahlen CHF 9.50 im Monat, und das bleibt so.', terms: ['Die ersten 14 Tage gratis, ohne Bankkarte', 'Keine Einrichtungskosten', 'So viele Kunden und Stempel, wie du willst', 'Jederzeit kündbar'],
   faqT: 'Gute Fragen', faq: [
     ['Brauchen meine Kunden eine App?', 'Nein. Die Karte kommt ins Wallet, das schon auf dem Handy ist, neben Bordkarten und Tickets.'],
     ['Was brauche ich?', 'Ein Handy mit Kamera für dein Team und einen Platz auf der Theke für das Schild. Das ist alles.'],
+    ['Wann beginnen die 14 Tage?', 'Mit deinem ersten Kunden, nicht mit der Anmeldung. Du kannst also alles in Ruhe einrichten.'],
     ['Was passiert mit meinen Papierkarten?', 'Du kannst sie an der Theke eintauschen: Dein Team trägt die Stempel ein, die deine Kunden schon haben.'],
     ['Ist das nur für Cafés?', 'Nein. Es passt für Bäckereien, Coiffeursalons, Restaurants, Läden: überall, wo Leute wiederkommen.'],
     ['Wer bekommt meine Nachrichten?', 'Nur Kunden, die Ja zu Nachrichten gesagt haben. Sie können sich jederzeit anders entscheiden.'],
@@ -77,14 +78,14 @@ const de: T = {
 };
 const hu: T = {
   title: 'Hűségkártya a vállalkozásodnak · Grace Labs', desc: 'Digitális pecsétkártya az Apple Walletben és a Google Walletben. A vendégeidnek nem kell app, egy ár, minden benne van.',
-  h1: 'A törzsvendégeid, a telefonjukon.', lead: 'Pecsétkártya az Apple Walletben és a Google Walletben. Senkinek nem kell appot letöltenie, és senki nem tudja elveszíteni.',
-  cta: 'Kérem a kártyámat', how: 'Így működik', from: '3 900 Ft havonta. Minden benne van. Az első 30 nap ingyenes.',
+  h1: 'Pecsétkártya, ami nem marad otthon.', lead: 'A vendégeid az Apple Walletben vagy a Google Walletben gyűjtik a pecséteket. Nem kell hozzá külön app.',
+  cta: 'Kérem a kártyámat', how: 'Így működik', from: '4 900 Ft havonta. Minden benne van. Az első 14 nap ingyenes.',
   shop: 'Bros Cafe', now: 'most', free: 'Ingyen kávé!', added: 'Kártya hozzáadva',
   msgT: 'Hiányzol!', msgB: 'Ezen a héten a vendégünk vagy egy sütire.',
   phoneCap: 'A vendéged telefonja', signT: 'A pecsétkártyád', signB: 'Olvasd be a kamerával', stamped: 'Új pecsét', all: 'Mindenki', away: 'Régen járt itt', redeem: 'Beváltás',
   film: 'Film lejátszása',
   card: { levels: ['Klubtag', 'Bronz', 'Ezüst', 'Arany', 'Gyémánt'], to: ['Bronzig', 'Ezüstig', 'Aranyig'], coffees: 'Kávék', free: 'Ingyen kávék', level: 'Szint', since: 'óta' },
-  levT: 'A kártya együtt nő a törzsvendégeiddel', levP: 'Minden kávéval nő a növény a kártyán, az üres cseréptől a fáig. A hűséges vendégek szintet lépnek.', levN: 'A szinteket te határozod meg. Ezek a Bros Cafe szabályai.',
+  levT: 'A kártya együtt nő a törzsvendégeiddel', levP: 'A hűséges vendégek szintet lépnek, és hamarabb jön a jutalmuk. Te döntöd el, legyenek-e szintek a kártyádon.', levN: 'Ez a saját kártyánk a Bros Cafében. Nálunk minden kávéval nő egy növény.',
   lev: [['Az első kávétól', '10 pecsét után ingyen kávé'], ['50 kávétól', '9 pecsét után ingyen kávé'], ['150 kávétól', '8 pecsét után ingyen kávé'], ['300 kávétól', '7 pecsét után ingyen kávé'], ['A tulajdonos adja', 'Minden kávé ingyenes']],
   stepsT: 'Így működik', steps: [
     ['A vendéged beolvassa a kódot', 'Beolvassa a kis táblát a pultodon, megadja a nevét és az e-mail-címét, és hozzáadja a kártyát a telefonjához.'],
@@ -99,10 +100,11 @@ const hu: T = {
     ['Tőlünk', ['Mindent veled együtt állítunk be', 'Segítség magyarul, németül és angolul', 'Válasz egy munkanapon belül']],
   ],
   proofT: 'Mi is ezt használjuk', proof: 'A testvéreimmel a budapesti Bros Cafét visszük. A saját törzsvendégeink nap mint nap ezzel a kártyával gyűjtik a pecséteket.', proofL: 'Irány a broscafe.hu',
-  priceT: 'Egy ár', price: '3 900', cur: 'Ft', per: 'havonta', year: 'vagy 39 000 Ft egy évre', terms: ['Az első 30 nap ingyenes', 'Nincs beállítási díj', 'Annyi vendég és pecsét, amennyit szeretnél', 'Bármikor lemondható'],
+  priceT: 'Egy ár', price: '4 900', cur: 'Ft', per: 'havonta', year: 'vagy 49 000 Ft egy évre', first: 'Az első 10 üzlet havi 3 900 Ft‑ot fizet, és ez később sem változik.', terms: ['Az első 14 nap ingyenes, bankkártya nélkül', 'Nincs beállítási díj', 'Annyi vendég és pecsét, amennyit szeretnél', 'Nincs hűségidő, bármikor lemondható'],
   faqT: 'Jó kérdések', faq: [
     ['Kell app a vendégeimnek?', 'Nem. A kártya a telefonon már meglévő Walletbe kerül, a beszállókártyák és jegyek mellé.'],
     ['Mire van szükségem?', 'Egy kamerás telefonra a csapatodnak, és egy kis helyre a pulton a táblának. Ennyi.'],
+    ['Mikor indul a 14 nap?', 'Az első vendégeddel, nem a regisztrációval. Így nyugodtan beállíthatsz mindent.'],
     ['Mi lesz a papírkártyáimmal?', 'A pultnál becserélheted őket: a csapatod beírja a már összegyűjtött pecséteket.'],
     ['Csak kávézóknak való?', 'Nem. Pékségeknek, fodrászatoknak, éttermeknek, boltoknak is jó: mindenhol, ahová visszajárnak.'],
     ['Ki kapja meg az üzeneteimet?', 'Csak az, aki igent mondott rá. Bármikor meggondolhatja magát.'],
