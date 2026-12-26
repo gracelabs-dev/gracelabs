@@ -26,6 +26,8 @@ const ft = (chf: number) => (Math.round(chf * data.hufRate / 1000) * 1000).toLoc
 // ?amount= makes the Muskathlon page send the donation form straight to checkout (custom code on that website)
 // the Muskathlon site has no Hungarian, and a Hungarian browser gets German there
 const MUSK = data.donateUrl.replace('.ch/', lang === 'de' ? '.ch/' : '.ch/en_US/');
+// donationsDown in kilimanjaro.json: notice on top, and the amount window shows it instead of the form
+const DOWN = data.donationsDown;
 const give = (a = AMT) => `${MUSK}?amount=${a}#event_donation_form`;
 const FLAG_CHF = 25, FLAG_M = Math.round(FLAG_CHF * TOP / data.goal);
 const CHIPS = [10, 25, 50, 62, 100];
@@ -39,6 +41,7 @@ const T = {
     h1: 'Ich steige für Mütter und Babys in Tansania.',
     sub: 'Komm mit auf diesen Weg.',
     cta: 'Jetzt unterstützen', how: 'Wie es funktioniert',
+    downH: 'Spenden ist gerade nicht möglich', down: 'Die Spendenseite ist vorübergehend nicht erreichbar. Bitte versuch es später nochmals.',
     ctaA: 'Mutter und Baby unterstützen',
     ctaSub: 'CHF 62 sichern einer Mutter und ihrem Baby einen Monat im Überlebensprogramm von Compassion.',
     hint: 'Im nächsten Schritt wählst du den Betrag. Bezahlt wird sicher bei Compassion Schweiz.',
@@ -121,6 +124,7 @@ const T = {
     h1: 'I am climbing for mothers and babies in Tanzania.',
     sub: 'Come along on this journey.',
     cta: 'Support now', how: 'How it works',
+    downH: 'Donations are not possible right now', down: 'The donation page is temporarily unavailable. Please try again later.',
     ctaA: 'Support a mum and her baby',
     ctaSub: 'CHF 62 keeps a mother and her baby in Compassion\'s survival programme for one month.',
     hint: 'Next you choose the amount. Payment is handled securely by Compassion Switzerland.',
@@ -203,6 +207,7 @@ const T = {
     h1: 'Tanzániai édesanyákért és babákért mászom meg a Kilimandzsárót.',
     sub: 'Tarts velem ezen az úton!',
     cta: 'Támogatom', how: 'Hogyan működik?',
+    downH: 'Most nem lehet adományozni', down: 'Az adományozási oldal átmenetileg nem elérhető. Kérlek, próbáld újra később.',
     ctaA: 'Támogatok egy anyát és a babáját',
     ctaSub: `Már ${FLAG_CHF} CHF (kb. ${ft(FLAG_CHF)} Ft) is segít. 62 CHF (kb. ${ft(62)} Ft) egy teljes hónapig biztosít helyet egy anyának és a babájának a Compassion túlélési programjában.`,
     hint: 'A következő lépésben kiválasztod az összeget. A fizetés biztonságosan, a svájci Compassion angol nyelvű oldalán történik.',
@@ -314,6 +319,7 @@ const UPDATES = ((data as { updates?: Update[] }).updates ?? []).map(u => ({ ...
 ---
 <Base lang={lang} title={T.title} description={T.desc} path="kilimanjaro/" langs={PAGE_LANGS} ogImage="/kilimanjaro/og.jpg">
   <main class="kili">
+    {DOWN && <p class="down-bar" role="status"><b>{T.downH}.</b> {T.down}</p>}
     <header class="hero">
       <div class="hero-bg" aria-hidden="true"></div>
       <nav class="top wrap">
@@ -561,11 +567,12 @@ const UPDATES = ((data as { updates?: Update[] }).updates ?? []).map(u => ({ ...
       <a class="btn primary" href={give()} target="_blank" rel="noopener" tabindex="-1" data-track="donate-bar">{T.barBtn} ↗</a>
     </div>
 
-    <dialog class="give" aria-labelledby="give-h">
+    <dialog class={`give${DOWN ? ' down' : ''}`} aria-labelledby="give-h">
       <form method="dialog" class="give-in">
         <button class="give-x" aria-label={T.close}>✕</button>
         <p class="k">{T.g.k}</p>
-        <h2 id="give-h">{T.g.h}</h2>
+        <h2 id="give-h">{DOWN ? T.downH : T.g.h}</h2>
+        {DOWN && <p class="down-txt">{T.down}</p>}
         <div class="chips" role="radiogroup" aria-labelledby="give-h">
           {CHIPS.map(c => (
             <button type="button" class="chip" role="radio" aria-checked="false" data-a={c}>
@@ -943,6 +950,9 @@ const UPDATES = ((data as { updates?: Update[] }).updates ?? []).map(u => ({ ...
   .give-in { position: relative; display: grid; gap: 14px; padding: 28px 24px 22px; }
   .give .k { color: #b56a12; margin: 0; }
   .give h2 { font-size: clamp(26px, 6vw, 32px); line-height: 1.1; margin: 0; padding-right: 40px; }
+  .give.down :is(.chips, .own, .impact, .go, .give-note, .give-alt) { display: none; }
+  .down-txt { margin: 0; }
+  .down-bar { margin: 0; padding: 12px 20px; background: var(--gold); color: #1a1208; font-size: 16px; line-height: 1.4; text-align: center; }
   .give-x { position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; border-radius: 50%; border: 0; background: rgba(43,38,34,.08); color: var(--dark-ink); font-size: 15px; cursor: pointer; }
   .chips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
   .chip { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 12px 6px; border-radius: 14px; border: 1.5px solid rgba(43,38,34,.18); background: #fff; color: var(--dark-ink); font: inherit; cursor: pointer; }
