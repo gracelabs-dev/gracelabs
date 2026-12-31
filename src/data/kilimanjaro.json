@@ -19,6 +19,40 @@
   ],
   "updates": [
     {
+      "date": "2026-12-31",
+      "image": "",
+      "video": "",
+      "de": {
+        "title": "Ihr seid super: über CHF 5000!",
+        "text": "Wir haben die 5000 geknackt, und damit die Hälfte des Weges geschafft. Das sind über 80 Monate Hilfe für eine Mutter und ihr Baby. Danke an jeden Einzelnen von euch!"
+      },
+      "en": {
+        "title": "You are amazing: over CHF 5,000!",
+        "text": "We passed the 5,000 mark, and with it we are halfway there. That is more than 80 months of help for a mother and her baby. Thank you to every single one of you!"
+      },
+      "hu": {
+        "title": "Szuperek vagytok: több mint 5000 frank!",
+        "text": "Átléptük az 5000 frankot, és ezzel már az út felénél járunk. Ez több mint 80 hónapnyi segítség egy anyának és a babájának. Köszönöm mindannyiótoknak!"
+      }
+    },
+    {
+      "date": "2026-12-31",
+      "image": "",
+      "video": "",
+      "de": {
+        "title": "Über CHF 4000 vor dem neuen Jahr",
+        "text": "Am letzten Tag des Jahres habe ich vielen von euch persönlich geschrieben, und ihr habt reagiert. Zusammen sind das schon über 70 Monate Hilfe für eine Mutter und ihr Baby. Was für ein Jahresabschluss. Danke!"
+      },
+      "en": {
+        "title": "Over CHF 4,000 before the new year",
+        "text": "On the last day of the year I wrote to many of you personally, and you responded. Together that is already more than 70 months of help for a mother and her baby. What a way to end the year. Thank you!"
+      },
+      "hu": {
+        "title": "Több mint 4000 frank az új év előtt",
+        "text": "Az év utolsó napján sokatoknak írtam személyesen, és ti válaszoltatok. Ez együtt már több mint 70 hónapnyi segítség egy anyának és a babájának. Micsoda évzárás! Köszönöm!"
+      }
+    },
+    {
       "date": "2026-12-14",
       "image": "",
       "video": "media/call-to-donate-en-wide.mp4",

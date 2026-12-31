@@ -4,6 +4,7 @@ import Base from '../../../layouts/Base.astro';
 import data from '../../../data/kilimanjaro.json';
 import KiliLive from '../../../components/KiliLive.astro';
 import profile from '../../../data/kili-profile.json';
+import { flagSvg } from '../../../scripts/kili-flag';
 
 type PL = 'de' | 'en' | 'hu';
 const PAGE_LANGS = ['de', 'en', 'hu'] as const;
@@ -92,7 +93,6 @@ const T = {
     ],
     flagK: 'Die Flagge', flagH: `Dein Name auf ${num(TOP)} Metern.`,
     flagP: 'Diese Flagge kommt mit bis ganz nach oben. Hier siehst du, wer schon mit dabei ist.',
-    flagEmpty: 'Noch ist sie leer. Dein Name kann der erste sein.',
     flagNote: 'Hier erscheinen nur Namen von Menschen, die damit einverstanden sind.',
     updK: 'Updates', updH: 'Unterwegs zum Gipfel.',
     updP: 'Hier poste ich regelmässig Bilder, Videos und News vom Training und von der Reise.',
@@ -175,7 +175,6 @@ const T = {
     ],
     flagK: 'The flag', flagH: `Your name at ${num(TOP)} metres.`,
     flagP: 'This flag comes with me all the way to the top. Here you can see who is already on board.',
-    flagEmpty: 'It is still empty. Your name could be the first.',
     flagNote: 'Only names of people who agreed to it are shown here.',
     updK: 'Updates', updH: 'On the way to the summit.',
     updP: 'I post photos, videos and news from training and from the trip here regularly.',
@@ -258,7 +257,6 @@ const T = {
     ],
     flagK: 'A zászló', flagH: `A neved ${num(TOP)} méteren.`,
     flagP: 'Ez a zászló velem jön egészen a csúcsig. Itt láthatod, kiknek a neve van már rajta.',
-    flagEmpty: 'Még üres. Lehet, hogy a te neved lesz rajta az első!',
     flagNote: 'Csak azok neve jelenik meg itt, akik ehhez hozzájárultak.',
     updK: 'Hírek', updH: 'Úton a csúcs felé.',
     updP: 'Itt rendszeresen megosztom a képeket, videókat és híreket az edzésekről és az útról.',
@@ -523,11 +521,7 @@ const UPDATES = ((data as { updates?: Update[] }).updates ?? []).map(u => ({ ...
         </div>
         <div class="cloth-wrap rv">
           <div class="pole"></div>
-          <div class="cloth">
-            {data.names.length
-              ? <ul>{(data.names as string[]).map((n, i) => <li style={`--r:${((i * 37) % 11) - 5}deg`}>{n}</li>)}</ul>
-              : <p class="empty">{T.flagEmpty}</p>}
-          </div>
+          <div class="cloth" data-names={JSON.stringify(data.names)} data-label={T.flagK} set:html={flagSvg(data.names, T.flagK)} />
         </div>
       </div>
     </section>
@@ -603,6 +597,7 @@ const UPDATES = ((data as { updates?: Update[] }).updates ?? []).map(u => ({ ...
 </Base>
 
 <script>
+  import { flagSvg } from '../../../scripts/kili-flag';
   // Day tabs under the elevation profile; the flyover plays only while on screen (poster + controls with reduced motion).
   {
     const tabs = [...document.querySelectorAll<HTMLButtonElement>('.days button')];
@@ -659,17 +654,8 @@ const UPDATES = ((data as { updates?: Update[] }).updates ?? []).map(u => ({ ...
   type KiliData = { raised?: { amount: number; at: number } | null; names?: string[] };
   const applyLive = (det: KiliData) => {
     // names added with /raised … Name or /name go on the flag after the ones baked into the page
-    const cloth = document.querySelector('.cloth');
-    if (cloth && det.names?.length) {
-      const cid = [...cloth.attributes].find(at => at.name.startsWith('data-astro-cid'))?.name; // scoped styles need it
-      let ul = cloth.querySelector('ul');
-      if (!ul) { cloth.querySelector('.empty')?.remove(); ul = document.createElement('ul'); if (cid) ul.setAttribute(cid, ''); cloth.append(ul); }
-      for (const nm of det.names) {
-        const li = document.createElement('li'), i = ul.children.length;
-        if (cid) li.setAttribute(cid, '');
-        li.textContent = nm; li.style.setProperty('--r', `${((i * 37) % 11) - 5}deg`); ul.append(li);
-      }
-    }
+    const cloth = document.querySelector<HTMLElement>('.cloth');
+    if (cloth && det.names?.length) cloth.innerHTML = flagSvg([...JSON.parse(cloth.dataset.names!), ...det.names], cloth.dataset.label!);
     const live = det.raised;
     if (!meter || !fill || !live || live.at < Date.parse(meter.dataset.updated!)) return;
     const d = meter.dataset, loc = d.locale!, goal = Number(d.goal), top = Number(d.top);
@@ -1066,15 +1052,12 @@ const UPDATES = ((data as { updates?: Update[] }).updates ?? []).map(u => ({ ...
   .card.dk { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.09); box-shadow: none; }
   .card.dk h3 { color: var(--ink); }
   .card.dk p { color: #d3cec6; }
-  .cloth-wrap { display: flex; align-items: flex-start; }
-  .pole { width: 9px; height: 320px; border-radius: 4px; background: linear-gradient(90deg, #6b6156, #c9bfae, #6b6156); flex: none; }
-  .cloth { flex: 1; min-height: 220px; margin-top: 12px; padding: 30px 32px; border-radius: 4px 12px 12px 4px; color: var(--dark-ink); transform-origin: left center;
-    background: linear-gradient(100deg, #fffdf8 0%, #f1eadb 18%, #fffaf0 36%, #ece4d2 58%, #fbf6ec 80%, #ede5d3 100%);
-    box-shadow: 0 24px 60px -24px rgba(43,38,34,.55); animation: wave 6s ease-in-out infinite; }
+  .cloth-wrap { display: flex; padding: 22px 0 64px; }
+  .pole { position: relative; width: 10px; margin: -14px 0 -64px; border-radius: 5px; background: linear-gradient(90deg, #6b6156, #d6ccbb 45%, #6b6156); flex: none; }
+  .pole::before { content: ''; position: absolute; left: 50%; top: -14px; width: 20px; height: 20px; border-radius: 50%; transform: translateX(-50%); background: radial-gradient(circle at 35% 30%, #fff0c4, #ffd06b 45%, #b8812a); }
+  .cloth { flex: 1; min-width: 0; transform-origin: left center; animation: wave 6s ease-in-out infinite; }
+  .cloth :global(.flag) { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 20px 22px rgba(43,38,34,.28)); }
   @keyframes wave { 50% { transform: skewY(-1.2deg) scaleX(.985); } }
-  .cloth ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px 22px; }
-  .cloth li { font: 700 clamp(22px, 2.4vw, 32px) 'Caveat Variable', cursive; transform: rotate(var(--r)); }
-  .cloth .empty { font: 700 clamp(26px, 2.8vw, 36px)/1.3 'Caveat Variable', cursive; color: var(--dark-mute); text-align: center; padding-top: 40px; }
   .steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
   .steps li { display: grid; grid-template-columns: 44px 1fr; gap: 16px; padding: 20px 22px; border-radius: 18px; background: #fff; box-shadow: 0 18px 36px -28px rgba(43,38,34,.45); }
   .steps .n { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--gold); color: #1a1208; font: 500 19px 'Fraunces Variable', serif; }
@@ -1136,7 +1119,6 @@ const UPDATES = ((data as { updates?: Update[] }).updates ?? []).map(u => ({ ...
   }
   @media (max-width: 560px) {
     .grid, .grid.four { grid-template-columns: 1fr; }
-    .pole { height: 300px; }
     .meter .st text { font-size: 21px; }
     section { padding: 48px 0; }
   }
