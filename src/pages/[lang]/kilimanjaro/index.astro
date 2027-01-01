@@ -5,6 +5,7 @@ import data from '../../../data/kilimanjaro.json';
 import KiliLive from '../../../components/KiliLive.astro';
 import profile from '../../../data/kili-profile.json';
 import { flagSvg } from '../../../scripts/kili-flag';
+import { peakFor, peakBelow } from '../../../scripts/kili-peaks';
 
 type PL = 'de' | 'en' | 'hu';
 const PAGE_LANGS = ['de', 'en', 'hu'] as const;
@@ -70,7 +71,7 @@ const T = {
     climbK: 'Der Aufstieg', climbH: 'So weit sind wir schon.',
     climbP: `Mein Ziel sind CHF ${num(data.goal)}. Jede Spende bringt uns ein Stück höher.`,
     raisedLine: (r: string, g: string) => `CHF ${r} von CHF ${g} gesammelt`,
-    asOf: 'Stand', peak: 'Gipfel', height: 'Das entspricht',
+    asOf: 'Stand', peak: 'Gipfel', height: 'Das entspricht', asHigh: 'Schon so hoch wie',
     routeK: 'Der Weg nach oben', routeH: 'Sieben Tage bis zum Dach Afrikas.',
     routeP: 'Sieben Tage, fünf Klimazonen: vom Regenwald bis zum Gletscher. Tippe auf einen Tag.',
     flyCap: '3D-Flug über die Machame-Route', profAria: 'Höhenprofil der Machame-Route', dayL: (n: number) => `Tag ${n}`, hrs: 'Std.',
@@ -152,7 +153,7 @@ const T = {
     climbK: 'The climb', climbH: 'How far we have come.',
     climbP: `My goal is CHF ${num(data.goal)}. Every donation takes us a bit higher.`,
     raisedLine: (r: string, g: string) => `CHF ${r} of CHF ${g} raised`,
-    asOf: 'As of', peak: 'Summit', height: 'That is',
+    asOf: 'As of', peak: 'Summit', height: 'That is', asHigh: 'Already as high as',
     routeK: 'The way up', routeH: 'Seven days to the roof of Africa.',
     routeP: 'Seven days, five climate zones: from rainforest to glacier. Tap a day.',
     flyCap: '3D flight over the Machame route', profAria: 'Elevation profile of the Machame route', dayL: (n: number) => `Day ${n}`, hrs: 'h',
@@ -234,7 +235,7 @@ const T = {
     climbK: 'A mászás', climbH: 'Itt tartunk most.',
     climbP: `A célom ${num(data.goal)} CHF. Minden adomány közelebb visz a csúcshoz.`,
     raisedLine: (r: string, g: string) => `Eddig összegyűlt: ${r} / ${g} CHF`,
-    asOf: 'Frissítve', peak: 'Csúcs', height: 'Ez nagyjából',
+    asOf: 'Frissítve', peak: 'Csúcs', height: 'Ez nagyjából', asHigh: 'Már olyan magas, mint',
     routeK: 'Az út felfelé', routeH: 'Hét nap Afrika tetejéig.',
     routeP: 'Hét nap, öt éghajlati öv: az esőerdőtől a gleccserig. Koppints egy napra.',
     flyCap: '3D repülés a Machame-útvonal fölött', profAria: 'A Machame-útvonal magassági profilja', dayL: (n: number) => `${n}. nap`, hrs: 'óra',
@@ -306,6 +307,7 @@ const WA = (data as { whatsappChannel?: string }).whatsappChannel;
 const MOUNTAIN = 'M0 300 L120 228 L170 205 L215 168 L250 120 L272 92 L300 80 L338 78 L362 86 L392 118 L430 160 L480 200 L540 240 L600 268 L600 300 Z';
 const BASE_Y = 300, PEAK_Y = 78;
 const levelY = BASE_Y - pct * (BASE_Y - PEAK_Y);
+const PEAK = peakFor(alt, locale, TOP);
 const STATIONS = [[1286, 'Weissenstein'], [2128, 'Pilatus'], [2971, 'Glacier 3000']] as const;
 const yFor = (m: number) => BASE_Y - (m / TOP) * (BASE_Y - PEAK_Y);
 
@@ -381,9 +383,13 @@ const UPDATES = ((data as { updates?: Update[] }).updates ?? []).map(u => ({ ...
                 <clipPath id="mtn"><path d={MOUNTAIN} /></clipPath>
                 <linearGradient id="fillg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd06b" /><stop offset="1" stop-color="#e58a2e" /></linearGradient>
               </defs>
+              <line class="wp-line" x1="0" x2="300" y1={levelY} y2={levelY} style={PEAK ? undefined : 'display:none'} />
               <path d={MOUNTAIN} fill="#1f1d24" stroke="rgba(255,255,255,.2)" stroke-width="1.5" />
               <rect class="fill" clip-path="url(#mtn)" x="0" y={levelY} width="600" height={BASE_Y - levelY} fill="url(#fillg)" />
               {STATIONS.map(([m, n]) => <g class="st"><line x1="0" x2="600" y1={yFor(m)} y2={yFor(m)} /><text x="596" y={yFor(m) - 6} text-anchor="end">{n} · {num(m)} m</text></g>)}
+              <g class:list={['wp', peakBelow(levelY) && 'below']} transform={`translate(4 ${levelY.toFixed(1)})`} style={PEAK ? undefined : 'display:none'}>
+                <text class="wp-k">{T.asHigh}</text><text class="wp-n">{PEAK?.name}</text><text class="wp-m">{PEAK && `${PEAK.country} · ${num(PEAK.m)} m`}</text>
+              </g>
               <g class="st peak"><text x="300" y={PEAK_Y - 12} text-anchor="middle">{T.peak} · {num(TOP)} m</text></g>
               <g class="eg-flag" aria-hidden="true"><line x1="318" y1="78" x2="318" y2="34" stroke="#f2efe9" stroke-width="2.5" /><path d="M318 35 L346 42 L318 50 Z" fill="#ffd06b" /></g>
               <circle class="eg-hit" cx="318" cy="84" r="34" fill="transparent" tabindex="0" role="button" aria-label={T.egHint} />
@@ -598,6 +604,7 @@ const UPDATES = ((data as { updates?: Update[] }).updates ?? []).map(u => ({ ...
 
 <script>
   import { flagSvg } from '../../../scripts/kili-flag';
+  import { peakFor, peakBelow } from '../../../scripts/kili-peaks';
   // Day tabs under the elevation profile; the flyover plays only while on screen (poster + controls with reduced motion).
   {
     const tabs = [...document.querySelectorAll<HTMLButtonElement>('.days button')];
@@ -669,6 +676,14 @@ const UPDATES = ((data as { updates?: Update[] }).updates ?? []).map(u => ({ ...
     meter.querySelector('figcaption small')!.textContent = pct > 0 ? small : small.slice(small.indexOf('·') + 2);
     const bar = document.querySelector('.give-bar b'); if (bar) bar.textContent = d.bar!.replace('{r}', n(live.amount));
     d.level = level.toFixed(1);
+    const peak = peakFor(Math.round(pct * top), loc, top), wp = meter.querySelector<SVGGElement>('.wp')!, wl = meter.querySelector<SVGLineElement>('.wp-line')!;
+    wp.style.display = wl.style.display = peak ? '' : 'none';
+    if (peak) {
+      wp.querySelector('.wp-n')!.textContent = peak.name;
+      wp.querySelector('.wp-m')!.textContent = `${peak.country} · ${n(peak.m)} m`;
+      wp.setAttribute('transform', `translate(4 ${d.level})`); wp.classList.toggle('below', peakBelow(level));
+      wl.setAttribute('y1', d.level); wl.setAttribute('y2', d.level);
+    }
     if (d.animated || reduce || !('IntersectionObserver' in window)) { fill.setAttribute('y', d.level); fill.setAttribute('height', String(300 - level)); }
   };
   const early = (window as unknown as { __kili?: KiliData }).__kili;
@@ -1012,6 +1027,11 @@ const UPDATES = ((data as { updates?: Update[] }).updates ?? []).map(u => ({ ...
   .meter svg { width: 100%; height: auto; display: block; }
   .meter .st line { stroke: rgba(255,255,255,.14); stroke-dasharray: 4 6; }
   .meter .st text { fill: #d8d2c8; font: 600 13px 'Inter Variable', sans-serif; letter-spacing: .03em; paint-order: stroke; stroke: #0c0b0f; stroke-width: 4px; stroke-linejoin: round; }
+  .wp-line { stroke: var(--gold); stroke-opacity: .7; stroke-width: 1.5; }
+  .wp text { font: 600 13px 'Inter Variable', sans-serif; fill: #d8d2c8; paint-order: stroke; stroke: #0c0b0f; stroke-width: 4px; stroke-linejoin: round; }
+  .wp .wp-n { font-size: 18px; fill: var(--gold); }
+  .wp .wp-k { font-weight: 500; transform: translateY(-48px); } .wp .wp-n { transform: translateY(-27px); } .wp .wp-m { transform: translateY(-9px); }
+  .wp.below .wp-k { transform: translateY(18px); } .wp.below .wp-n { transform: translateY(38px); } .wp.below .wp-m { transform: translateY(56px); }
   .meter .peak text { fill: var(--gold); }
   .meter figcaption { margin-top: 16px; font-size: 18px; color: #e2ddd5; }
   .meter figcaption b { color: var(--gold); font-size: 22px; font-weight: 600; }
@@ -1120,6 +1140,9 @@ const UPDATES = ((data as { updates?: Update[] }).updates ?? []).map(u => ({ ...
   @media (max-width: 560px) {
     .grid, .grid.four { grid-template-columns: 1fr; }
     .meter .st text { font-size: 21px; }
+    .wp text { font-size: 19px; } .wp .wp-n { font-size: 25px; }
+    .wp .wp-k { transform: translateY(-58px); } .wp .wp-n { transform: translateY(-32px); } .wp .wp-m { transform: translateY(-9px); }
+    .wp.below .wp-k { transform: translateY(23px); } .wp.below .wp-n { transform: translateY(49px); } .wp.below .wp-m { transform: translateY(72px); }
     section { padding: 48px 0; }
   }
   @media (prefers-reduced-motion: reduce) {
